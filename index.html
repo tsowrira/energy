@@ -85,6 +85,7 @@ textarea:focus,input:focus{ border-color:var(--orchid); }
 .tray.show{ opacity:1; transform:none; pointer-events:auto; } body:has(#save:not(:disabled)) .tray{ bottom:calc(86px + env(safe-area-inset-bottom)); }
 .tray .ok{ color:var(--mint); } .tray a{ color:var(--orchid); text-decoration:underline; text-underline-offset:3px; cursor:pointer; } .tray .ok + a{ margin-left:10px; }
 #trayX{ position:absolute; top:0; right:0; width:44px; height:44px; background:none; border:0; color:var(--mute); font:inherit; font-size:18px; cursor:pointer; }
+.now{ display:inline-block; margin:-10px 0 6px; padding:12px 12px 12px 0; font-size:14px; color:var(--mute); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .calm{ text-align:center; margin-top:4px; font-size:14px; color:var(--mute); } .calm a{ display:inline-block; padding:12px 10px; color:var(--mute); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .br{ position:fixed; inset:0; z-index:20; background:var(--bg); display:none; }
 .br.show{ display:block; }
@@ -163,6 +164,7 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
  <div><div class="when" id="when">—</div><h1 id="slot">energy</h1><canvas class="today" id="todayStrip" width="1" height="1" aria-label="check-ins today"></canvas></div>
  <div class="sync" id="syncDot"><svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" id="ringBg"/><circle cx="17" cy="17" r="15" id="ringFg"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 L12.4 7.6 L18.9 7.9 L13.8 12 L15.5 18.3 L10 14.8 L4.5 18.3 L6.2 12 L1.1 7.9 L7.6 7.6 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.6 2.2" stroke-linecap="round"/></svg><i></i><i></i></div>
 </div>
+<a class="now" id="goNow">need something now</a>
 
 <p class="q">how much energy is in you right now?</p>
 <div class="fieldWrap" id="fieldWrap">
@@ -829,6 +831,14 @@ function trayShow(kind, node, ms){ var t = document.getElementById('tray'), b = 
 function trayHide(){ clearTimeout(trayT); trayKind = ''; document.getElementById('tray').classList.remove('show'); }
 document.getElementById('todayStrip').addEventListener('click', function(){ if (trayKind === 'saved') return; var d = document.createElement('div'); d.textContent = 'one star for each check-in today, earliest first. the colour is the energy: violet low, blue middling, green good, gold high.'; trayShow('info', d, 7000); });
 document.getElementById('trayX').addEventListener('click', function(){ if (trayKind === 'ask') askSkip = document.getElementById('tray').dataset.t || ''; trayHide(); });
+// always there, outside the experiment, nothing is logged
+document.getElementById('goNow').addEventListener('click', function(){
+ var d = document.createElement('div'); d.className = 'try';
+ d.innerHTML = '<span>right now</span><p>which is closer?</p><button type="button" class="opt"><b>keyed up</b>anxious, panicky, too much.</button><button type="button" class="opt"><b>stuck</b>flat, heavy, cannot get going.</button>';
+ var bs = d.querySelectorAll('button'), go = function(k){ return function(){ var a = armOf(k); d.innerHTML = '<span>' + a.n + '</span><p>' + a.t + '.</p><p style="margin-top:10px;color:var(--mute)">or: ' + a.l + '.</p>'; }; };
+ bs[0].addEventListener('click', go('push')); bs[1].addEventListener('click', go('nice'));
+ trayShow('info', d, 0);
+});
 function tryText(tr){ var a = armOf(tr.a); return tr.len === 'l' && a.l ? a.l : tr.alt && a.alt ? a.alt : a.t; }
 function tryCard(af, e, arm){
  var d = document.createElement('div'), hd = '<span>a small experiment</span>'; d.className = 'try';
