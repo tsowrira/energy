@@ -790,17 +790,21 @@ paintQuiet();
 // was drawn, never by what was done, so picking on good days cannot tilt it.
 // each option has a short and a long way to do it; which one is her call. old: kept only so earlier draws still read.
 var ARMS = [
- { k:'move', n:'move', t:'two minutes: a lap of the building, or one easy warm-up set', l:'a ten to twenty minute walk, outside if you can' },
- { k:'drink', n:'a drink', t:'a big glass of water, with electrolytes if they are around', l:'make tea or a small coffee and sit with it. herbal after mid-afternoon' },
- { k:'food', n:'food', t:'a few bites of something with protein', l:'a real snack or small meal, sitting down, no screen' },
- { k:'rest', n:'rest', t:'two minutes, eyes closed, wherever you are', l:'lie down or sit back with an alarm for fifteen minutes' },
- { k:'warm', n:'warmth', t:'get cozy: a blanket, a heat pack, a warm layer', l:'a hot shower, or ten minutes somewhere properly warm' },
- { k:'breath', n:'breath', t:'one minute: two breaths in, one long sigh out', l:'five minutes of the same, or hum a slow tune on every out-breath' },
- { k:'music', n:'a song', t:'one song you love, and only listen', l:'three songs. sing along, or sway' },
- { k:'people', n:'people', t:'send one warm message to someone you like', l:'call or find someone for ten minutes, or a long hug' },
- { k:'thread', n:'one thread', t:'close every tab and session but one', l:'ten minutes: write down every open thread, pick one, park the rest' },
- { k:'tap', n:'tapping', t:'two minutes: tap with your fingertips on the collarbone, then the side of the hand, breathing slow', l:'five minutes, a full round: brow, beside the eye, under the eye, chin, collarbone, under the arm, top of the head' },
+ { k:'push', n:'push it out', w:1, o:['standing', 'sitting'], t:'push hard into a wall for five seconds, shake it out, one breath. three rounds', l:'squeeze the chair arms, or press your palms together, hard for five seconds. let go, one breath. three rounds' },
+ { k:'nice', n:'one nice thing', f:1, o:['tiny', 'small'], t:'right where you are: wiggle your toes, or reach for something soft', l:'light a candle you like, or make this spot a little nicer' },
+ { k:'warm', n:'warmth', f:1, t:'pull on a blanket or a warm layer', l:'a heat pack, or a hot drink held in both hands' },
+ { k:'rest', n:'rest', f:1, t:'one minute, eyes closed, right where you are', l:'ten minutes, eyes closed, with an alarm' },
+ { k:'sip', n:'a sip or a bite', f:1, o:['sip', 'bite'], t:'a few sips of water', l:'a bite or two of something you like' },
+ { k:'breath', n:'breath', w:1, f:1, t:'three rounds: two breaths in, one long sigh out', l:'two minutes of the same' },
+ { k:'music', n:'a song', w:1, f:1, t:'one song you love', l:'three songs, and sway if you feel like it' },
+ { k:'people', n:'people', w:1, f:1, t:'send a heart or one line to someone you like', l:'a hug, or a five minute call' },
+ { k:'air', n:'air', w:1, f:1, t:'open a window or the door, three breaths of outside air', l:'two minutes outside, or at the window' },
+ { k:'thread', n:'one thread', w:1, t:'close one tab or session you do not need', l:'write the open threads down, pick one, park the rest' },
+ { k:'tap', n:'tapping', w:1, t:'thirty seconds: fingertips tapping on the collarbone', l:'two minutes: collarbone, then the side of the hand' },
  { k:'nothing', n:'nothing', t:'' }, { k:'silent', n:'no card', t:'' },
+ { k:'move', n:'move', t:'two minutes: a lap of the building, or one easy warm-up set', l:'a ten to twenty minute walk, outside if you can' , old:1 },
+ { k:'drink', n:'a drink', t:'a big glass of water, with electrolytes if they are around', l:'make tea or a small coffee and sit with it. herbal after mid-afternoon' , old:1 },
+ { k:'food', n:'food', t:'a few bites of something with protein', l:'a real snack or small meal, sitting down, no screen' , old:1 },
  { k:'walk', n:'a walk', t:'a ten minute walk', old:1 }, { k:'tea', n:'tea', t:'a cup of tea', old:1 }, { k:'nap', n:'a lie-down', t:'a fifteen minute lie-down', old:1 }, { k:'light', n:'daylight', t:'ten minutes of daylight', old:1 },
  { k:'outside', n:'outside', t:'ten minutes outside', alt:'ten minutes somewhere else: another room, a different chair, a window', old:1 },
  { k:'warmth', n:'warmth (old)', t:'something warm: a drink, a blanket, a shower', old:1 }];
@@ -812,7 +816,9 @@ function tryPick(e){
  var r; try { var u = new Uint32Array(1); crypto.getRandomValues(u); r = u[0] / 4294967296; } catch(_){ r = Math.random(); }
  // at most three suggestion cards a day; odds: 70% a suggestion (even across them), 20% no card, 10% the nothing card
  var td = todayStr(), shown = readLog().filter(function(o){ return o.try && dayOf(o.t) === td && o.try.a !== 'nothing' && o.try.a !== 'silent'; }).length; if (shown >= 3) return null;
- var act = ARMS.filter(function(a){ return !a.old && a.k !== 'nothing' && a.k !== 'silent'; });
+ // the pool follows the check-in: keyed-up words draw from the settling set, everything else from the gentle set
+ var wd = /anxi|panic|overwhelm|overload|thread|session|unfair|stress|angry|anger|wired|racing|on edge/i.test((e.drainChips || []).join(' ') + ' ' + (e.note || '')); tryPick.s = wd ? 'w' : 'f';
+ var act = ARMS.filter(function(a){ return !a.old && (wd ? a.w : a.f); });
  if (r < .2){ tryPick.p = .2; return armOf('silent'); } if (r < .3){ tryPick.p = .1; return armOf('nothing'); }
  tryPick.p = +(.7 / act.length).toFixed(4); return act[Math.min(act.length - 1, Math.floor((r - .3) / .7 * act.length))];
 }
@@ -827,7 +833,7 @@ function tryText(tr){ var a = armOf(tr.a); return tr.len === 'l' && a.l ? a.l : 
 function tryCard(af, e, arm){
  var d = document.createElement('div'), hd = '<span>a small experiment</span>'; d.className = 'try';
  if (arm.k === 'nothing'){ d.innerHTML = hd + 'this time, nothing. carry on as you are.'; af.appendChild(d); return; }
- d.innerHTML = hd + '<p>' + arm.n + '. pick a size:</p><button type="button" class="opt"><b>short</b>' + arm.t + '.</button><button type="button" class="opt"><b>long</b>' + arm.l + '.</button><a>not now</a>';
+ d.innerHTML = hd + '<p>' + arm.n + '. pick one:</p><button type="button" class="opt"><b>' + (arm.o ? arm.o[0] : 'short') + '</b>' + arm.t + '.</button><button type="button" class="opt"><b>' + (arm.o ? arm.o[1] : 'long') + '</b>' + arm.l + '.</button><a>not now</a>';
  af.appendChild(d); var bs = d.querySelectorAll('button');
  var done = function(m, ms){ d.innerHTML = hd + m; clearTimeout(trayT); trayT = setTimeout(trayHide, ms); };
  var pick = function(len){ return function(){ var x = readLog().filter(function(o){ return o.t === e.t; })[0]; if (x && x.try) x.try.len = len; trySet(e.t, 'ok', 1); done((len === 'l' ? arm.l : arm.t) + '. no rush.', 9000); }; };
@@ -872,7 +878,7 @@ document.getElementById('save').addEventListener('click', function(){
  var dc = picked('drain'), ac = picked('add'), bc = picked('body');
  if (dc.length) e.drainChips = dc; if (ac.length) e.addChips = ac; if (bc.length) e.body = bc;
  var cy = cycPicked(); if (cy) e.cyc = cy;
- var wh = whisper(d), arm = tryPick(e); if (arm) e.try = { a:arm.k, p:tryPick.p, v:4 };
+ var wh = whisper(d), arm = tryPick(e); if (arm) e.try = { a:arm.k, p:tryPick.p, v:5, s:tryPick.s };
  var a = readLog(); a.push(e); writeLog(a); this.disabled = true;
  var box = document.createElement('div'), h = '<span class="ok">saved.</span>';
  if (bc.indexOf('a long breath') >= 0 && !(arm && arm.k === 'breath')) h += '<a data-go="breath">breathe?</a>';
