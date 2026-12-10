@@ -143,6 +143,7 @@ textarea:focus,input:focus{ border-color:var(--orchid); }
 html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ margin-top:22px; }
 .glance{ color:var(--mute); font-size:12.5px; line-height:1.7; margin:10px 0 0; min-height:0; } .glance b{ color:var(--ink); font-weight:400; }
 .gh{ margin-top:16px; border-top:1px solid var(--line2); font-size:15px; }
+.gh .how summary{ padding:4px 0 8px; font-size:13px; text-decoration:underline; text-underline-offset:4px; justify-content:flex-start; }
 .gh summary{ cursor:pointer; color:var(--mute); list-style:none; display:flex; justify-content:space-between; padding:14px 0; font-size:14px; }
 .gh summary::-webkit-details-marker{ display:none; }
 .gh summary em{ font-style:normal; color:var(--orchid); }
@@ -178,6 +179,7 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 .anch span{ border-top:0; padding-top:0; white-space:nowrap; font-size:12.5px; color:var(--mute); transition:border-color .5s, color .5s, opacity .5s; }
 .anch span::before{ content:''; display:inline-block; width:7px; height:7px; border-radius:50%; border:1px solid var(--mute); margin-right:6px; vertical-align:1px; } .anch span.cur::before{ border-color:var(--orchid); } .anch span.done::before{ background:var(--mint); border-color:var(--mint); }
 .act .calm{ font-size:13px; } .act .calm a{ padding:12px 5px; }
+html:not(.has) .owS, html:not(.has) .tags{ display:none; } html.has .hint{ visibility:hidden; } .hint{ color:var(--orchid); letter-spacing:0; }
 .q small{ font:400 11px var(--mono); color:var(--mute); margin-left:6px; font-style:normal; }
 .anch span.done{ border-top-color:var(--mint); color:var(--mint); opacity:1; }
 .anch span.cur{ border-top-color:var(--orchid); color:var(--ink); opacity:1; } .anch span.cur.done{ border-top-color:var(--mint); color:var(--mint); }
@@ -213,17 +215,16 @@ html.quiet .owS{ display:none; }
 .try div.lv5{ display:grid; grid-template-columns:repeat(5,1fr); gap:5px; } .try div.lv5 button{ padding:10px 2px; border-radius:6px; font-size:11.5px; line-height:1.2; border-color:var(--line); }
 /* a wide screen is its own page: a header across the top, the check-in on the left, the sky and what it has taught on the right */
 @media (min-width:1000px){
- body{ max-width:1520px; padding:34px 56px 72px; display:grid; grid-template-columns:minmax(400px,450px) minmax(0,1fr); column-gap:80px; align-items:start; }
- .top{ grid-column:1 / -1; display:grid; grid-template-columns:auto 1fr auto; align-items:end; column-gap:48px; margin-bottom:30px; padding-bottom:22px; border-bottom:1px solid var(--line2); }
- .top .anch{ order:0; justify-self:start; width:auto; margin:0 0 6px; gap:22px; } .top .sync{ align-self:start; }
+ body{ max-width:1280px; padding:40px 56px 80px; display:grid; grid-template-columns:460px minmax(0,1fr); column-gap:104px; align-items:start; }
+ .top{ grid-column:1 / -1; display:grid; grid-template-columns:1fr auto; align-items:start; column-gap:48px; margin-bottom:34px; }
+ .top .anch{ order:3; grid-column:1 / -1; justify-self:start; justify-content:flex-start; width:auto; margin:14px 0 0; gap:26px; } .top .sync{ align-self:start; }
  h1{ font-size:42px; } .when{ font-size:15px; } .q{ font-size:26px; } .sec .q{ font-size:21px; }
  .fieldWrap{ height:230px; }
- .act{ display:block; position:sticky; bottom:0; z-index:3; padding:26px 0 16px; background:linear-gradient(transparent, var(--bg) 34%); } .chip{ padding:10px 13px; } .sec{ margin-top:28px; }
- .colB .sky{ margin-top:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:64px; }
- .sky > *{ grid-column:1 / -1; } .sky > #insFold{ grid-column:1; } .sky > #skFold{ grid-column:2; }
+ .act{ display:contents; } .save:not(:disabled){ bottom:20px; box-shadow:0 0 0 14px var(--bg); } .chip{ padding:10px 13px; } .sec{ margin-top:28px; }
+ .colB .sky{ margin-top:0; }
  .sky .k, .glance, .ribbon p{ font-size:13.5px; } .cap{ font-size:18px; } .fold summary, .gh summary{ font-size:15px; }
- .colB > .cyc, .colB > .gh{ max-width:560px; }
- .tray, .note{ left:56px; margin:0; width:450px; max-width:450px; } .toast{ left:281px; }
+ .tray{ position:static; display:none; width:auto; max-width:none; margin:0 0 26px; transform:none; transition:none; } .tray.show{ display:block; }
+ .note{ left:auto; right:max(56px, calc(50vw - 584px)); margin:0; width:420px; max-width:420px; bottom:28px; }
  .chip:hover, .skc:hover, .owTwo button:hover, .sk .pl:hover, .now:hover{ border-color:var(--orchid); } .sk .wr:hover{ background:rgba(189,166,255,.08); } .calm a:hover{ color:var(--ink); }
  .owIn{ max-width:980px; padding-top:calc(72px + env(safe-area-inset-top)); } .owIn > .q{ font-size:34px; } .owIn .owStrip{ height:260px; } .owIn .owLv button{ font-size:14px; padding:14px 4px; }
  .owIn > .save, .owIn > .owTwo, .owIn > .owIf, .owIn > .owHow, .owIn > .owMeta, .owIn > .owSum{ max-width:520px; } .owHow{ font-size:23px; }
@@ -231,14 +232,6 @@ html.quiet .owS{ display:none; }
  .ow .calm{ text-align:left; } .owFx{ height:260px; max-width:520px; }
  .sesWord{ font-size:28px; width:min(46vmin,320px); } .ses.scene .sesWord{ font-size:32px; }
 }
-/* wider: the tags sit beside the dial, so a whole check-in is on one screen */
-@media (min-width:1280px){
- body{ grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); column-gap:56px; }
- .colA{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:52px; grid-template-areas:"dial tags" "act act"; align-items:start; }
- .dial{ display:block; grid-area:dial; } .tags{ display:block; grid-area:tags; } .act{ grid-area:act; } .tags > .sec:first-child{ margin-top:0; }
- .colB .sky{ display:block; }
-}
-@media (min-width:1640px){ body{ max-width:1800px; column-gap:72px; } .colB .sky{ display:grid; } }
 #sesC{ touch-action:none; }
 </style>
 </head>
@@ -262,7 +255,7 @@ html.quiet .owS{ display:none; }
 </div>
 <div class="word" id="word"></div>
 <div class="dots" id="dots" role="slider" aria-valuemin="0" aria-valuemax="10" aria-label="Energy, 0 empty to 10 full"></div>
-<div class="ends"><span>empty</span><span>full</span></div>
+<div class="ends"><span>empty</span><span class="hint">drag the dot</span><span>full</span></div>
 <div class="sec owS" id="owS">
  <p class="q">and how overwhelmed?</p>
  <canvas class="owStrip sm" id="ciStrip" aria-hidden="true"></canvas>
@@ -307,10 +300,12 @@ html.quiet .owS{ display:none; }
  <div class="nav"><button id="prev">‹ earlier</button><div class="ttl" id="skyTtl"></div><button id="next" disabled>later ›</button></div>
  <canvas id="skyC"></canvas>
  <div class="skyBar"><button id="hlBar" type="button" hidden></button><button id="skyPlay" type="button">▸ play the month</button></div>
- <p class="cap" id="cap">each dot is one check-in. left to right is the day, top to bottom is the time of day. colour is energy: violet low, green good, gold high.</p>
  <div class="note" id="note"></div>
+ <details class="fold" id="moreFold"><summary>how to read it, and the year so far</summary>
+ <p class="cap" id="cap">each dot is one check-in. left to right is the day, top to bottom is the time of day. colour is energy: violet low, green good, gold high.</p>
  <p class="glance" id="glance"></p>
  <div class="ribbon" id="ribbon"></div>
+ </details>
  <details class="fold" id="insFold"><summary>what goes with what</summary><div class="insight" id="insight"></div></details>
  <details class="fold" id="skFold"><summary>things to try <em id="skState"></em></summary><div class="sk" id="skBox"></div></details>
 </div>
@@ -324,14 +319,14 @@ html.quiet .owS{ display:none; }
 
 <details id="ghBox" class="gh">
  <summary>sync <em id="ghState">not connected</em></summary>
- <p>There is no server. Entries live in this browser and in a private repo of yours named <strong>energyLog</strong>. Make a <strong>fine-grained</strong> token with <strong>Contents: read and write</strong> on that one repo and nothing else.</p>
+ <p>Optional backup. Your check-ins stay on this device unless you connect your own private store, which also lets your phone and computer share them.</p><details class="how"><summary>how to connect</summary><p>Make a private GitHub repo named <strong>energyLog</strong>, then a <strong>fine-grained</strong> token with <strong>Contents: read and write</strong> on that one repo and nothing else. Paste it below.</p></details>
  <form id="ghForm" autocomplete="on">
  <input type="text" name="username" autocomplete="username" value="energy" readonly tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
  <label>token<input id="ghTok" type="password" name="password" autocomplete="current-password" placeholder="github_pat_…"></label>
  <div class="row"><button id="ghSave" type="submit">Connect</button><button id="ghNow" type="button">Sync now</button><button id="ghOff" type="button">Disconnect</button></div>
  </form>
  <div class="row"><button id="exportBtn" type="button">Export file</button><button id="reportBtn" type="button" hidden>A report to share</button></div>
- <div class="row"><button id="quietBtn" type="button">Quiet week</button><button id="expBtn" type="button">Experiment</button></div>
+ <div class="row"><button id="quietBtn" type="button">Quiet week</button><button id="expBtn" type="button">Random suggestions</button></div>
  <div class="row"><button id="pushBtn" type="button">Reminders: off</button></div>
  <div class="st" id="ghNote"></div>
 </details>
@@ -351,7 +346,7 @@ var _log = null;
 // Every touch and every screen the page shows, with its millisecond, kept apart from the log:
 // rows of [ms, session, code, a, b]. One file a month per device in the private repo, under trace/.
 // Typed text is never traced. This is the raw material for a model of what happens between entries.
-var VER = 65, SID = Date.now().toString(36), TRQ = null, trT = 0;
+var VER = 66, SID = Date.now().toString(36), TRQ = null, trT = 0;
 function trDev(){ var d = store.get('en-dev'); if (!d){ d = Math.random().toString(36).slice(2, 8); store.set('en-dev', d); } return d; }
 function trLoad(){ if (TRQ) return TRQ; try { TRQ = JSON.parse(store.get('en-tr') || 'null'); } catch(_){ TRQ = null; } if (!TRQ || !Array.isArray(TRQ.rows)) TRQ = { m:'', rows:[], n:0 }; return TRQ; }
 function trKeep(){ if (!store.set('en-tr', JSON.stringify(TRQ))){ TRQ.rows = TRQ.rows.slice(-4000); store.set('en-tr', JSON.stringify(TRQ)); } }
@@ -657,7 +652,7 @@ field.thumb(document.getElementById('dThumb'));
 function tint(v){ var r = document.documentElement.style; if (v === null){ r.removeProperty('--a'); r.removeProperty('--a-ink'); return; } r.setProperty('--a', shade(v)); r.setProperty('--a-ink', INKS[step(v)]); }
 function setVal(v, quiet){
  v = Math.max(0, Math.min(10, v)); if (v === val) return; val = v;
- dots.classList.add('set'); document.getElementById('dFill').style.width = (v * 10) + '%'; document.getElementById('dThumb').style.left = (v * 10) + '%';
+ dots.classList.add('set'); document.documentElement.classList.add('has'); document.getElementById('dFill').style.width = (v * 10) + '%'; document.getElementById('dThumb').style.left = (v * 10) + '%';
  tint(v);
  tr('val', v);
  var num = document.getElementById('num'); num.textContent = v; num.classList.remove('none');
@@ -684,11 +679,13 @@ document.getElementById('fieldWrap').addEventListener('pointerleave', function()
 var CYC = { flow:['none','spotting','light','medium','heavy'], cramp:['none','mild','strong'], sx:['headache','bloated','sore','cravings','low mood','achey','acne','libido up','libido down'] };
 function cycToday(){ var t = todayStr(), r = null; readLog().forEach(function(e){ if (dayOf(e.t) === t && e.cyc) r = e.cyc; }); return r; }
 function cycDay(){ var days = {}; readLog().forEach(function(e){ if (e.cyc && e.cyc.flow >= 2) days[dayOf(e.t)] = 1; }); var ks = Object.keys(days).sort(); if (!ks.length) return null; var last = ks[ks.length - 1]; for (var i = ks.length - 2; i >= 0; i--){ if ((new Date(ks[i + 1] + 'T12:00:00') - new Date(ks[i] + 'T12:00:00')) / 864e5 <= 2) last = ks[i]; else break; } var d = Math.round((new Date(todayStr() + 'T12:00:00') - new Date(last + 'T12:00:00')) / 864e5) + 1; return d > 90 ? null : d; }
+var cycOwn = [], cycNew = [];
 function paintCyc(){
  var cur = {};
  function row(id, list, sel, one){ var box = document.getElementById(id); box.innerHTML = list.map(function(w, i){ var on = one ? sel === i : (sel || []).indexOf(w) >= 0; return '<span class="chip' + (on ? ' on' : '') + '" data-i="' + i + '" data-w="' + esc(w) + '">' + esc(w) + '</span>'; }).join('');
-  Array.prototype.forEach.call(box.children, function(c){ c.addEventListener('click', function(){ if (one){ var was = c.classList.contains('on'); Array.prototype.forEach.call(box.children, function(o){ o.classList.remove('on'); }); if (!was) c.classList.add('on'); } else c.classList.toggle('on'); cycKeep(); paintCycState(); }); }); }
- row('cycFlow', CYC.flow, cur.flow, true); row('cycCramp', CYC.cramp, cur.cramp, true); row('cycSx', CYC.sx, cur.sx, false);
+  Array.prototype.forEach.call(box.children, function(c){ c.addEventListener('click', function(){ if (c.dataset.own) return; if (one){ var was = c.classList.contains('on'); Array.prototype.forEach.call(box.children, function(o){ o.classList.remove('on'); }); if (!was) c.classList.add('on'); } else c.classList.toggle('on'); cycKeep(); paintCycState(); }); }); }
+ row('cycFlow', CYC.flow, cur.flow, true); row('cycCramp', CYC.cramp, cur.cramp, true); var sxAll = CYC.sx.concat(cycOwn); readLog().forEach(function(e){ ((e.cyc && e.cyc.sx) || []).forEach(function(w){ if (sxAll.indexOf(w) < 0) sxAll.push(w); }); }); var sxOn = []; Array.prototype.forEach.call(document.querySelectorAll('#cycSx .chip.on'), function(x){ sxOn.push(x.dataset.w); }); row('cycSx', sxAll, sxOn.concat(cycNew), false); cycNew = [];
+ var sxB = document.getElementById('cycSx'); sxB.insertAdjacentHTML('beforeend', OWN_CHIP); sxB.lastChild.addEventListener('click', function(){ ownAsk(this, function(w){ if (w && sxAll.indexOf(w) < 0) cycOwn.push(w); if (w) cycNew = [w]; paintCyc(); if (w) cycKeep(); }); });
  paintCycState();
 }
 // picked down here, it lands on today's latest check-in straight away; with none yet, it rides along with the next one
@@ -719,7 +716,7 @@ function tally(kind){
 }
 function learned(kind){
  var t = tally(kind), cnt = t.cnt, last = t.last, week = localISO(new Date(Date.now() - 7 * 864e5));
- return Object.keys(cnt).filter(function(w){ return START[kind].indexOf(w) < 0 && (cnt[w] >= 2 || last[w] >= week); }).sort(function(a,b){ return cnt[b] - cnt[a] || (last[b] > last[a] ? 1 : -1); }).slice(0, 4);
+ return Object.keys(cnt).filter(function(w){ return START[kind].indexOf(w) < 0 && cnt[w] >= 1; }).sort(function(a,b){ return cnt[b] - cnt[a] || (last[b] > last[a] ? 1 : -1); }).slice(0, 16);
 }
 function recent(kind){ var cut = localISO(new Date(Date.now() - 30 * 864e5)), cnt = {}; readLog().forEach(function(e){ if (e.t < cut) return; (kind === 'body' ? (e.body || []) : (e[kind + 'Chips'] || [])).forEach(function(w){ w = String(w).trim().toLowerCase(); cnt[w] = (cnt[w] || 0) + 1; }); }); return cnt; }
 function usage(kind){ var cnt = {}; readLog().forEach(function(e){ (e[kind + 'Chips'] || []).forEach(function(w){ cnt[w] = (cnt[w] || 0) + 1; }); }); return cnt; }
@@ -773,7 +770,7 @@ function wireOwn(kind, box, list, kept){
      ws.forEach(function(w){ if (list.indexOf(w) < 0 && own[kind].indexOf(w) < 0) own[kind].push(w); });
      if (ws.some(function(w){ return list.indexOf(w) >= 6; })) openKinds[kind] = 1;
      ownOpen[kind] = again ? 1 : 0; paintChips(); ws.forEach(function(w){ Array.prototype.forEach.call(box.querySelectorAll('.chip'), function(c){ if (c.dataset.w === w) c.classList.add('on'); }); }); };
- inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter'){ ev.preventDefault(); done(true); } });
+ inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter'){ ev.preventDefault(); done(false); } });
  inp.addEventListener('blur', function(){ setTimeout(function(){ if (inp.isConnected && document.activeElement !== inp) done(false); }, 120); });
 }
 function picked(kind){ var a = []; Array.prototype.forEach.call(document.querySelectorAll('#' + kind + 'Chips .chip.on'), function(c){ a.push(c.dataset.w); }); return a; }
@@ -1066,9 +1063,13 @@ var SKILLS0 = [
  { k:'near', f:'people', nd:1, n:'near someone', lv:[3,4], ev:0, how:'sit near someone you trust. no talking needed.', open:300, cue:'just near' }];
 var EVW = ['worth a try', 'some evidence', 'tested in trials'];
 function prof(){ try { var p = JSON.parse(store.get('en-prof') || 'null'); return p && typeof p === 'object' ? p : {}; } catch(e){ return {}; } }
+var ownSigns = {}, OWN_CHIP = '<span class="chip own" data-own="1">+ your own</span>';
+// turns the "+ your own" chip into a box; the word comes back once, on return or on leaving the box
+function ownAsk(c, cb){ if (c.querySelector('input')) return; c.innerHTML = '<input type="text" placeholder="your word" autocapitalize="off" enterkeyhint="done">'; var inp = c.querySelector('input'), fin = 0, done = function(){ if (fin) return; fin = 1; cb(inp.value.trim().toLowerCase().slice(0, 30)); };
+ try { inp.focus({ preventScroll:true }); } catch(_){ inp.focus(); } inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter'){ ev.preventDefault(); done(); } }); inp.addEventListener('blur', done); }
 function signsOf(lv){ var p = prof().signs, base = p && Array.isArray(p[lv]) && p[lv].length ? p[lv] : SIGNS0[lv], cut = Date.now() - 30 * 864e5, n = {};
- var add = function(sg, t){ (sg || []).forEach(function(w){ n[w] = (n[w] || 0) + (t >= cut ? 4 : 1); }); };
- readEv().forEach(function(e){ if (e.pre) add(e.pre.signs, at(e)); }); readLog().forEach(function(e){ if (e.ow) add(e.ow.signs, at(e)); });
+ var mine = (ownSigns[lv] || []).slice(), add = function(sg, t, l){ (sg || []).forEach(function(w){ n[w] = (n[w] || 0) + (t >= cut ? 4 : 1); if (l === lv && base.indexOf(w) < 0 && mine.indexOf(w) < 0) mine.push(w); }); };
+ readEv().forEach(function(e){ if (e.pre) add(e.pre.signs, at(e), e.pre.lv); }); readLog().forEach(function(e){ if (e.ow) add(e.ow.signs, at(e), e.ow.lv); }); base = base.concat(mine.filter(function(w){ return base.indexOf(w) < 0; }));
  return base.map(function(w, i){ return { w:w, i:i, n:n[w] || 0 }; }).sort(function(a, b){ return b.n - a.n || a.i - b.i; }).map(function(o){ return o.w; }); }
 function skills(){ var x = (prof().skills || []).filter(function(s){ return s && s.k && s.n && Array.isArray(s.lv) && (s.open || s.ph) && !SKILLS0.some(function(o){ return o.k === s.k; }); }); return SKILLS0.concat(x); }
 function skillOf(k){ return skills().filter(function(s){ return s.k === k; })[0]; }
@@ -1336,7 +1337,7 @@ var ow = (function(){
   function paintSigns(lv){
    var sb = document.getElementById('owSigns'); if (!sb) return;
    document.getElementById('owK').textContent = 'what are you noticing? tap any, or none'; document.getElementById('owCtx').hidden = false; var pl = lv === 1 ? store.get('en-ifthen') : ''; document.getElementById('owPlan').textContent = pl ? 'your plan: if I drift, then I ' + pl : '';
-   sb.innerHTML = signsOf(lv).map(function(w){ return '<span class="chip' + (st.signs.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + h(w) + '">' + h(w) + '</span>'; }).join('');
+   sb.innerHTML = signsOf(lv).map(function(w){ return '<span class="chip' + (st.signs.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + h(w) + '">' + h(w) + '</span>'; }).join('') + OWN_CHIP;
   }
   function onSet(v){
    var lv = lvOf(v), ch = !cur || cur.lv !== lv; cur = { lv:lv, x:+v.toFixed(3) }; if (!ch) return; tr('lv', lv, cur.x);
@@ -1346,7 +1347,7 @@ var ow = (function(){
   }
   if (strip) strip.stop(); strip = owStrip(document.getElementById('owStrip'), onSet);
   document.getElementById('owLv').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) strip.set((+b.dataset.i + .5) / 5, true); });
-  var sb = document.getElementById('owSigns'); if (sb) sb.addEventListener('click', function(e){ var cp = e.target.closest('.chip'); if (!cp) return; var w = cp.dataset.w, i = st.signs.indexOf(w); if (i >= 0) st.signs.splice(i, 1); else { st.signs.push(w); spark(cp, 'body'); } cp.classList.toggle('on', i < 0); });
+  var sb = document.getElementById('owSigns'); if (sb) sb.addEventListener('click', function(e){ var cp = e.target.closest('.chip'); if (!cp) return; if (cp.dataset.own){ ownAsk(cp, function(w){ if (w){ (ownSigns[cur.lv] = ownSigns[cur.lv] || []).push(w); if (st.signs.indexOf(w) < 0) st.signs.push(w); } paintSigns(cur.lv); }); return; } var w = cp.dataset.w, i = st.signs.indexOf(w); if (i >= 0) st.signs.splice(i, 1); else { st.signs.push(w); spark(cp, 'body'); } cp.classList.toggle('on', i < 0); });
   var fs = document.getElementById('owFast'); if (fs) fs.addEventListener('click', function(){ st.fast = !st.fast; fs.classList.toggle('on', !!st.fast); });
   function take(){ var r = { lv:cur.lv, x:cur.x }; if (!isPost){ if (st.signs.length) r.signs = st.signs.slice(); if (st.fast) r.fast = 1; r.ms = Date.now() - t1; } return r; }
   go.addEventListener('click', function(){
@@ -1452,13 +1453,14 @@ var owIn = (function(){
  lvB.innerHTML = LV.map(function(n, i){ return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '">' + n + '</button>'; }).join('');
  function paint(){ var lv = cur ? cur.lv : -1; sec.style.setProperty('--lc', lv < 0 ? css('--orchid') : css(LVC[lv]));
   Array.prototype.forEach.call(lvB.children, function(b, i){ b.classList.toggle('on', i === lv); b.setAttribute('aria-checked', i === lv); });
-  document.getElementById('ciSignsK').hidden = lv < 0; sgB.innerHTML = lv < 0 ? '' : signsOf(lv).map(function(w){ return '<span class="chip' + (sg.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + esc(w) + '">' + esc(w) + '</span>'; }).join(''); }
+  document.getElementById('ciSignsK').hidden = lv < 0; sgB.innerHTML = lv < 0 ? '' : signsOf(lv).map(function(w){ return '<span class="chip' + (sg.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + esc(w) + '">' + esc(w) + '</span>'; }).join('') + OWN_CHIP; }
  var strip = owStrip(document.getElementById('ciStrip'), function(v){ var lv = lvOf(v), ch = !cur || cur.lv !== lv; cur = { lv:lv, x:+v.toFixed(3) }; if (ch){ tr('ci-lv', lv, cur.x); paint(); } });
  lvB.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; if (cur && cur.lv === +b.dataset.i){ clear(); return; } strip.set((+b.dataset.i + .5) / 5, true); });
- sgB.addEventListener('click', function(e){ var c = e.target.closest('.chip'); if (!c) return; var w = c.dataset.w, i = sg.indexOf(w); if (i >= 0) sg.splice(i, 1); else { sg.push(w); spark(c, 'body'); } c.classList.toggle('on', i < 0); });
+ sgB.addEventListener('click', function(e){ var c = e.target.closest('.chip'); if (!c) return; if (c.dataset.own){ ownAsk(c, function(w){ if (w){ (ownSigns[cur.lv] = ownSigns[cur.lv] || []).push(w); if (sg.indexOf(w) < 0) sg.push(w); } paint(); }); return; } var w = c.dataset.w, i = sg.indexOf(w); if (i >= 0) sg.splice(i, 1); else { sg.push(w); spark(c, 'body'); } c.classList.toggle('on', i < 0); });
  function clear(){ cur = null; sg = []; strip.clear(); paint(); }
  return { get:function(){ if (!cur) return null; var o = { lv:cur.lv, x:cur.x }; if (sg.length) o.signs = sg.slice(); return o; }, clear:clear };
 })();
+if (matchMedia('(min-width:1000px)').matches){ var cA = document.querySelector('.colA'); cA.insertBefore(document.getElementById('tray'), cA.firstChild); }
 document.getElementById('goNow').addEventListener('click', function(){ ow.open(); });
 document.getElementById('goPmr').addEventListener('click', function(){ ow.open('pmr'); });
 document.getElementById('goSafe').addEventListener('click', function(){ ow.open('safe'); });
@@ -1550,7 +1552,7 @@ document.getElementById('save').addEventListener('click', function(){
  markDirty(); ghPush(1); trPush();
 });
 function resetForm(){
- val = null; tint(null); dots.classList.remove('set'); document.getElementById('dFill').style.width = 0; document.getElementById('dThumb').style.left = '50%';
+ val = null; tint(null); dots.classList.remove('set'); document.documentElement.classList.remove('has'); document.getElementById('dFill').style.width = 0; document.getElementById('dThumb').style.left = '50%';
  var num = document.getElementById('num'); num.textContent = '–'; num.classList.add('none');
  document.getElementById('word').classList.remove('show'); stars.set(null);
  own = { drain:[], add:[], body:[] }; owIn.clear();
@@ -1680,6 +1682,7 @@ function dayCard(ds){
  }, 'image/png');
 }
 // one small point per day, up to a year; tap a week to jump the sky there
+document.getElementById('moreFold').addEventListener('toggle', function(){ if (this.open) paintRibbon(readLog()); });
 function paintRibbon(log){
  var box = document.getElementById('ribbon'); if (!log.length){ box.innerHTML = ''; return; }
  var m = {}; log.forEach(function(e){ (m[dayOf(e.t)] = m[dayOf(e.t)] || []).push(e.e); });
@@ -1895,7 +1898,7 @@ paintPush();
 
 dirtySeq = +(store.get('en-dirty') || 0);
 paintHead(); paintChips(); paintCyc(); paintDial(); paintSky(); paintGH(); paintExp(); paintSkills(); skAsk();
-if (matchMedia('(min-width:1000px)').matches){ document.getElementById('insFold').open = true; document.getElementById('skFold').open = true; }
+
 addEventListener('pageshow', function(e){ if (e.persisted){ document.getElementById('jot').value = ''; document.getElementById('noteState').textContent = ''; } });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ paintDial(); paintSky(); });
 (function(){
