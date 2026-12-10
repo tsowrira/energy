@@ -95,8 +95,8 @@ textarea:focus,input:focus{ border-color:var(--orchid); }
 .brSub i{ display:block; font-style:normal; font-size:12px; letter-spacing:.06em; margin-top:14px; opacity:.6; }
 .brX{ position:absolute; left:0; right:0; bottom:calc(30px + env(safe-area-inset-bottom)); text-align:center; font-size:14px; color:var(--mute); }
 .fold{ margin-top:22px; } .fold.cyc{ margin-top:16px; border-top:1px solid var(--line2); } #insFold{ border-top:1px solid var(--line2); }
-.fold summary{ cursor:pointer; color:var(--mute); list-style:none; display:flex; justify-content:space-between; padding:14px 0; font-size:14px; }
-.fold summary::-webkit-details-marker{ display:none; } .fold summary em{ font-style:normal; color:var(--orchid); }
+.fold summary{ cursor:pointer; color:var(--mute); list-style:none; display:flex; justify-content:flex-start; padding:14px 0; font-size:14px; }
+.fold summary::-webkit-details-marker{ display:none; } .fold > summary::before{ content:'▸'; margin-right:8px; color:var(--orchid); } .fold[open] > summary::before{ content:'▾'; } .fold > summary em{ margin-left:auto; } .fold summary em{ font-style:normal; color:var(--orchid); }
 .fold .k2{ color:var(--mute); font-size:12px; letter-spacing:.06em; margin:10px 0 6px; }
 .cyc .chip.on{ background:rgba(255,110,156,.16); border-color:var(--rose); color:var(--ink); }
 
@@ -174,8 +174,11 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 .owTwo{ display:flex; gap:8px; } .owTwo button{ flex:1; padding:15px; border:1px solid var(--line); border-radius:6px; background:none; color:var(--ink); font:inherit; font-size:15px; cursor:pointer; } .owTwo button:first-child{ border-color:var(--lc); }
 .owIf{ margin:0 0 16px; }
 .top > div:first-child{ flex:1; min-width:0; }
-.anch{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:14px 0 4px; flex-basis:100%; order:3; }
-.anch span{ border-top:2px solid var(--line2); padding-top:8px; font-size:13px; color:var(--mute); transition:border-color .5s, color .5s, opacity .5s; }
+.anch{ display:flex; justify-content:space-between; gap:6px; margin:14px 0 4px; flex-basis:100%; order:3; }
+.anch span{ border-top:0; padding-top:0; white-space:nowrap; font-size:12.5px; color:var(--mute); transition:border-color .5s, color .5s, opacity .5s; }
+.anch span::before{ content:''; display:inline-block; width:7px; height:7px; border-radius:50%; border:1px solid var(--mute); margin-right:6px; vertical-align:1px; } .anch span.cur::before{ border-color:var(--orchid); } .anch span.done::before{ background:var(--mint); border-color:var(--mint); }
+.act .calm{ font-size:13px; } .act .calm a{ padding:12px 5px; }
+.q small{ font:400 11px var(--mono); color:var(--mute); margin-left:6px; font-style:normal; }
 .anch span.done{ border-top-color:var(--mint); color:var(--mint); opacity:1; }
 .anch span.cur{ border-top-color:var(--orchid); color:var(--ink); opacity:1; } .anch span.cur.done{ border-top-color:var(--mint); color:var(--mint); }
 .top{ flex-wrap:wrap; }
@@ -200,6 +203,7 @@ html.quiet .owS{ display:none; }
 .sk .wr{ display:grid; grid-template-columns:minmax(0,40%) 1fr auto; gap:10px; align-items:center; padding:9px 6px; margin:0 -6px; font-size:14px; border-radius:6px; cursor:pointer; } .sk .wr:active{ background:rgba(189,166,255,.08); }
 .sk .wr .tal{ display:flex; gap:3.5px; align-items:center; overflow:hidden; } .sk .wr .tal i{ flex:none; width:5.5px; height:5.5px; border-radius:50%; background:var(--c); } .sk .wr .at{ font-size:12px; color:var(--mute); white-space:nowrap; } .sk .wr .at b{ font-weight:400; color:var(--mint); }
 .sk h4{ font:inherit; color:var(--mute); font-size:12px; letter-spacing:.06em; margin:22px 0 8px; } .sk .pls{ display:flex; flex-wrap:wrap; gap:6px; } .sk .pl{ border:1px solid var(--line); border-radius:999px; padding:7px 12px; font-size:13px; background:none; color:#cdc4e6; font-family:inherit; cursor:pointer; }
+.sk .sg{ border-top:1px solid var(--line); } .sk .sg summary{ list-style:none; cursor:pointer; padding:13px 0; font:italic 300 18px/1.3 var(--serif); display:flex; justify-content:space-between; align-items:baseline; } .sk .sg summary::-webkit-details-marker{ display:none; } .sk .sg summary em{ font:400 12px var(--mono); color:var(--mute); font-style:normal; } .sk .sg[open] summary{ color:var(--orchid); } .sk .sg .sr:first-of-type{ border-top:0; }
 .sk h5{ font:italic 300 17px/1.3 var(--serif); color:var(--ink); margin:20px 0 4px; }
 .sk .sr{ display:grid; grid-template-columns:1fr auto; gap:2px 12px; width:100%; text-align:left; padding:11px 8px; margin:0 -8px; width:calc(100% + 16px); border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; cursor:pointer; border-radius:0; }
 .sk h5 + .sr{ border-top:0; } .sk .sr:hover, .sk .sr:active{ background:rgba(189,166,255,.07); }
@@ -211,7 +215,7 @@ html.quiet .owS{ display:none; }
 @media (min-width:1000px){
  body{ max-width:1520px; padding:34px 56px 72px; display:grid; grid-template-columns:minmax(400px,450px) minmax(0,1fr); column-gap:80px; align-items:start; }
  .top{ grid-column:1 / -1; display:grid; grid-template-columns:auto 1fr auto; align-items:end; column-gap:48px; margin-bottom:30px; padding-bottom:22px; border-bottom:1px solid var(--line2); }
- .top .anch{ order:0; justify-self:start; width:420px; margin:0 0 6px; gap:10px; } .top .sync{ align-self:start; }
+ .top .anch{ order:0; justify-self:start; width:auto; margin:0 0 6px; gap:22px; } .top .sync{ align-self:start; }
  h1{ font-size:42px; } .when{ font-size:15px; } .q{ font-size:26px; } .sec .q{ font-size:21px; }
  .fieldWrap{ height:230px; }
  .act{ display:block; position:sticky; bottom:0; z-index:3; padding:26px 0 16px; background:linear-gradient(transparent, var(--bg) 34%); } .chip{ padding:10px 13px; } .sec{ margin-top:28px; }
@@ -263,7 +267,7 @@ html.quiet .owS{ display:none; }
  <p class="q">and how overwhelmed?</p>
  <canvas class="owStrip sm" id="ciStrip" aria-hidden="true"></canvas>
  <div class="owLv" id="ciLv" role="radiogroup" aria-label="overwhelm"></div>
- <div class="chips" id="ciSigns"></div>
+ <p class="k" id="ciSignsK" hidden>what are you noticing? optional</p><div class="chips" id="ciSigns"></div>
 </div>
 </div>
 <div class="tags">
@@ -274,12 +278,12 @@ html.quiet .owS{ display:none; }
 </div>
 
 <div class="sec add">
- <p class="q">what lifted it?</p>
+ <p class="q">what lifted it? <small>optional</small></p>
  <div class="chips" id="addChips"></div>
 </div>
 
 <div class="sec body">
- <p class="q">is your body asking for anything?</p>
+ <p class="q">what does your body need? <small>optional</small></p>
  <div class="chips" id="bodyChips"></div>
 </div>
 
@@ -291,28 +295,28 @@ html.quiet .owS{ display:none; }
 
 </div>
 <div class="act">
-<button class="save" id="save" disabled>save</button>
-<div class="calm"><a id="goBreath">breathe</a>·<a id="goStill">a minute of nothing</a>·<a id="goPmr">muscle release</a>·<a id="goSafe">safe place</a></div>
+<button class="save" id="save" disabled>set your energy to save</button>
+<div class="calm"><span style="display:block;margin-bottom:-6px">quick calm</span><a id="goBreath">breathe</a><a id="goStill">be still</a><a id="goPmr">muscle release</a><a id="goSafe">safe place</a></div>
 </div>
 <div class="br" id="br"><canvas id="brC"></canvas><div class="brWord" id="brWord"></div><div class="brSub" id="brSub"></div><div class="brX">tap anywhere to stop</div></div>
 
 </div>
 <div class="colB">
 <div class="sky">
- <p class="k">the sky</p>
+ <p class="k">your energy, day by day</p>
  <div class="nav"><button id="prev">‹ earlier</button><div class="ttl" id="skyTtl"></div><button id="next" disabled>later ›</button></div>
  <canvas id="skyC"></canvas>
  <div class="skyBar"><button id="hlBar" type="button" hidden></button><button id="skyPlay" type="button">▸ play the month</button></div>
- <p class="cap" id="cap">four weeks, folded by the hour. midnight at the top, every point a check-in.</p>
+ <p class="cap" id="cap">each dot is one check-in. left to right is the day, top to bottom is the time of day. colour is energy: violet low, green good, gold high.</p>
  <div class="note" id="note"></div>
  <p class="glance" id="glance"></p>
  <div class="ribbon" id="ribbon"></div>
- <details class="fold" id="insFold"><summary>patterns</summary><div class="insight" id="insight"></div></details>
- <details class="fold" id="skFold"><summary>skills <em id="skState"></em></summary><div class="sk" id="skBox"></div></details>
+ <details class="fold" id="insFold"><summary>what goes with what</summary><div class="insight" id="insight"></div></details>
+ <details class="fold" id="skFold"><summary>things to try <em id="skState"></em></summary><div class="sk" id="skBox"></div></details>
 </div>
 
 <details class="fold cyc" id="cyc">
- <summary>cycle <em id="cycState"></em></summary>
+ <summary>period and cycle <em id="cycState"></em></summary>
  <p class="k2">flow</p><div class="chips one" id="cycFlow"></div>
  <p class="k2">cramps</p><div class="chips one" id="cycCramp"></div>
  <p class="k2">also</p><div class="chips" id="cycSx"></div>
@@ -324,11 +328,11 @@ html.quiet .owS{ display:none; }
  <form id="ghForm" autocomplete="on">
  <input type="text" name="username" autocomplete="username" value="energy" readonly tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
  <label>token<input id="ghTok" type="password" name="password" autocomplete="current-password" placeholder="github_pat_…"></label>
- <div class="row"><button id="ghSave" type="submit">Connect</button><button id="ghNow" type="button">Sync now</button><button id="ghOff" type="button">Forget</button></div>
+ <div class="row"><button id="ghSave" type="submit">Connect</button><button id="ghNow" type="button">Sync now</button><button id="ghOff" type="button">Disconnect</button></div>
  </form>
  <div class="row"><button id="exportBtn" type="button">Export file</button><button id="reportBtn" type="button" hidden>A report to share</button></div>
  <div class="row"><button id="quietBtn" type="button">Quiet week</button><button id="expBtn" type="button">Experiment</button></div>
- <div class="row"><button id="pushBtn" type="button">Reminders off</button></div>
+ <div class="row"><button id="pushBtn" type="button">Reminders: off</button></div>
  <div class="st" id="ghNote"></div>
 </details>
 </div>
@@ -347,7 +351,7 @@ var _log = null;
 // Every touch and every screen the page shows, with its millisecond, kept apart from the log:
 // rows of [ms, session, code, a, b]. One file a month per device in the private repo, under trace/.
 // Typed text is never traced. This is the raw material for a model of what happens between entries.
-var VER = 64, SID = Date.now().toString(36), TRQ = null, trT = 0;
+var VER = 65, SID = Date.now().toString(36), TRQ = null, trT = 0;
 function trDev(){ var d = store.get('en-dev'); if (!d){ d = Math.random().toString(36).slice(2, 8); store.set('en-dev', d); } return d; }
 function trLoad(){ if (TRQ) return TRQ; try { TRQ = JSON.parse(store.get('en-tr') || 'null'); } catch(_){ TRQ = null; } if (!TRQ || !Array.isArray(TRQ.rows)) TRQ = { m:'', rows:[], n:0 }; return TRQ; }
 function trKeep(){ if (!store.set('en-tr', JSON.stringify(TRQ))){ TRQ.rows = TRQ.rows.slice(-4000); store.set('en-tr', JSON.stringify(TRQ)); } }
@@ -922,7 +926,7 @@ function shareReport(){
 document.getElementById('reportBtn').addEventListener('click', shareReport);
 // quiet mode hides the words for seven days; the number and the shape stay. The log keeps its structure.
 function quietUntil(){ var u = +store.get('en-quiet') || 0; return u > Date.now() ? u : 0; }
-function paintQuiet(){ var u = quietUntil(), b = document.getElementById('quietBtn'); document.documentElement.classList.toggle('quiet', !!u); b.textContent = u ? 'End quiet (until ' + new Date(u).toLocaleDateString(undefined, { month:'short', day:'numeric' }) + ')' : 'Quiet week'; }
+function paintQuiet(){ var u = quietUntil(), b = document.getElementById('quietBtn'); document.documentElement.classList.toggle('quiet', !!u); b.textContent = u ? 'Quiet week: on (until ' + new Date(u).toLocaleDateString(undefined, { month:'short', day:'numeric' }) + ')' : 'Quiet week: off'; }
 document.getElementById('quietBtn').addEventListener('click', function(){ if (quietUntil()){ store.del('en-quiet'); toast('words are back'); } else { store.set('en-quiet', String(Date.now() + 7 * 864e5)); toast('quiet for a week. just the number.'); } paintQuiet(); });
 paintQuiet();
 
@@ -993,22 +997,22 @@ function paintTryAsk(){
  var key = p.t + (needF ? 'f' : 'd'); if (trayKind === 'ask' && tr.dataset.k === key) return;
  var d = document.createElement('div'), t = p.t; d.className = 'try';
  if (needF){
-  var h = '<span>a quick follow-up</span>energy right now?<div class="sc">'; for (var v = 0; v <= 10; v++) h += '<button type="button">' + v + '</button>'; d.innerHTML = h + '</div>';
+  var h = '<span>a quick follow-up</span>how much energy now? 0 empty, 10 full<div class="sc">'; for (var v = 0; v <= 10; v++) h += '<button type="button">' + v + '</button>'; d.innerHTML = h + '</div>';
   Array.prototype.forEach.call(d.querySelectorAll('button'), function(bt, v){ bt.addEventListener('click', function(){ trySet(t, 'f', { e:v, m:Math.round((Date.now() - at(p)) / 6e4) }); trayHide(); paintTryAsk(); }); });
  } else {
-  d.innerHTML = '<span>earlier</span>' + tryText(p.try) + '. did it happen?<div><button type="button">yes</button><button type="button">no</button></div>';
+  d.innerHTML = '<span>earlier I suggested</span>' + tryText(p.try) + '. did you do it?<div><button type="button">yes</button><button type="button">no</button></div>';
   var bs = d.querySelectorAll('button');
   bs[0].addEventListener('click', function(){ trySet(t, 'did', 1); trayHide(); }); bs[1].addEventListener('click', function(){ trySet(t, 'did', 0); trayHide(); });
  }
  tr.dataset.t = t; tr.dataset.k = key; trayShow('ask', d, 0);
 }
-function paintExp(){ document.getElementById('expBtn').textContent = expOn() ? 'Experiment on' : 'Experiment off'; }
+function paintExp(){ document.getElementById('expBtn').textContent = expOn() ? 'Random suggestions: on' : 'Random suggestions: off'; }
 document.getElementById('expBtn').addEventListener('click', function(){ store.set('en-exp', expOn() ? '0' : '1'); paintExp(); paintTryAsk(); toast(expOn() ? 'after a low check-in, one small thing at random' : 'experiment paused'); });
 // ── the spectrum ─────────────────────────────────────────────────────
 // Where on the overwhelm map, a short skill for it, and where afterwards. Each visit is one event:
 // what was offered and in what order, how it was chosen and at what odds, planned and actual time,
 // the reading before, right after, and once more later. Events sit beside the check-ins in the log.
-var LV = ['not overwhelmed', 'small', 'medium', 'very', 'shut down'], LVC = ['--mint', '--ice', '--gold', '--rose', '--violet'];
+var LV = ['calm', 'small', 'medium', 'very', 'shut down'], LVC = ['--mint', '--ice', '--gold', '--rose', '--violet'];
 var LVP = ['a good stretch', 'small overwhelm', 'medium overwhelm', 'very overwhelmed', 'shut down'];
 var POLICY = 2, CTL_P = { 1:.25, 2:.2 }, FOLLOW = 15, ACTIVE = 6, ROT = 15;
 // plain default signs; her own wording comes from spectrum.json in the private log repo
@@ -1027,9 +1031,9 @@ var SKILLS0 = [
  { k:'pmr', f:'body', n:'muscle release', lv:[2,3], ev:2, scene:'body', how:'squeeze one part hard, then let it go: hands, arms, shoulders, face, belly, legs. tap a part of the figure to go straight to it.', ph:[['squeeze your hands', 5, 1], ['let go', 10, 0], ['tighten your arms', 5, 1], ['let go', 10, 0], ['shoulders up to your ears', 5, 1], ['let go', 10, 0], ['scrunch your face', 5, 1], ['let go', 10, 0], ['pull your belly in', 5, 1], ['let go', 10, 0], ['tighten your legs', 5, 1], ['let go', 10, 0]] },
  { k:'cold', f:'sense', n:'cold water', lv:[2,3], ev:0, how:'cold water over your hands for a minute. or hold ice, or put it on your neck.', ph:[['cold on your hands or neck', 60, 1]] },
  { k:'hands', f:'body', n:'hands and light', lv:[2,3], ev:1, scene:'light', how:'hands with some pressure where it aches. then let light fill your body. tap the figure where your hands are.', ph:[['hands where it aches, some pressure', 30, 1], ['light, in your favourite colour', 50, 0], ['let it reach everywhere', 40, 0]] },
- { k:'press', f:'body', n:'something heavy', lv:[2,3,4], ev:1, how:'a heavy blanket on your lap or shoulders, or wrap your arms round yourself and squeeze.', open:300, cue:'heavy and held' },
+ { k:'press', f:'body', n:'heavy blanket or squeeze', lv:[2,3,4], ev:1, how:'a heavy blanket on your lap or shoulders, or wrap your arms round yourself and squeeze.', open:300, cue:'heavy and held' },
  { k:'safe', f:'image', n:'safe place', lv:[2,3], ev:0, scene:'place', how:'go to the place where nothing is asked of you. eyes closed, or stay in this one and touch the sky or the water.', ph:[['go there', 30, 0], ['what do you see', 40, 0], ['what do you hear', 40, 0], ['what is the air like', 40, 0], ['stay a little', 30, 0]] },
- { k:'bilat', f:'music', n:'bilateral music', lv:[2,3], ev:0, how:'headphones on. music that moves from ear to ear.', open:300, cue:'left, right, left' },
+ { k:'bilat', f:'music', n:'ear-to-ear music', lv:[2,3], ev:0, how:'headphones on. music that moves from ear to ear.', open:300, cue:'left, right, left' },
  { k:'fidget', f:'sense', n:'fidget', lv:[1,2], ev:0, how:'something for your hands. carry on with what you were doing.', open:180, cue:'hands busy' },
  { k:'gum', f:'sense', n:'strong gum', lv:[1,2], ev:0, how:'a piece with real flavour. carry on with what you were doing.', open:300, cue:'chew' },
  { k:'create', f:'make', n:'make something', lv:[0,1,2], ev:1, how:'ten minutes on one small, complicated thing. rough on purpose. stop when the time is up.', open:600, cue:'make the thing' },
@@ -1038,16 +1042,16 @@ var SKILLS0 = [
  { k:'hum', f:'voice', n:'hum or sing', lv:[2,3,4], ev:1, how:'long low hums on the out-breath, or a song you know by heart.', open:120, cue:'hum it out' },
  { k:'brk', f:'move', n:'move break', lv:[1,2,4], ev:2, how:'stand up and move for two minutes. stairs, a lap, a stretch, a dance.', ph:[['up, and move', 120, 1]] },
  { k:'out', f:'move', n:'outside air', lv:[1,4], ev:1, how:'two minutes outside, or at an open window, in daylight if there is any.', ph:[['outside, or at the open window', 120, 0]] },
- { k:'tiny', f:'start', n:'five minutes of it', lv:[4], ev:0, how:'pick the smallest piece of the thing. do only the first five minutes. you may stop when it ends.', ph:[['only the first five minutes', 300, 1]] },
- { k:'rest', f:'rest', n:'real rest', lv:[4], ev:1, how:'ten minutes lying down, eyes closed, no screen. this counts as doing something.', ph:[['eyes closed. nothing to do', 600, 0]] },
+ { k:'tiny', f:'start', n:'just five minutes', lv:[4], ev:0, how:'pick the smallest piece of the thing. do only the first five minutes. you may stop when it ends.', ph:[['only the first five minutes', 300, 1]] },
+ { k:'rest', f:'rest', n:'lie down', lv:[4], ev:1, how:'ten minutes lying down, eyes closed, no screen. this counts as doing something.', ph:[['eyes closed. nothing to do', 600, 0]] },
  { k:'rock', f:'body', n:'slow rocking', lv:[2,3], ev:1, how:'rock or sway slowly, sitting or standing, about one sway every few seconds.', open:300, cue:'slow, side to side' },
- { k:'jaw', f:'body', n:'jaw and hands', lv:[2,3], ev:0, how:'unclench your jaw, open your hands, shake them out, let your shoulders drop.', ph:[['jaw loose', 15, 0], ['open your fists wide', 10, 1], ['shake out your hands', 15, 0], ['shoulders down', 10, 0]] },
- { k:'dive', f:'sense', n:'cold face', lv:[3], ev:1, how:'a cold wet cloth over eyes and cheeks. hold your breath while it is on. three rounds. skip this one with a heart condition.', ph:[['breathe', 8, 0], ['cold on your face, hold', 15, 1]], r:3 },
+ { k:'jaw', f:'body', n:'unclench', lv:[2,3], ev:0, how:'unclench your jaw, open your hands, shake them out, let your shoulders drop.', ph:[['jaw loose', 15, 0], ['open your fists wide', 10, 1], ['shake out your hands', 15, 0], ['shoulders down', 10, 0]] },
+ { k:'dive', f:'sense', n:'cold cloth on your face', lv:[3], ev:1, how:'a cold wet cloth over eyes and cheeks. hold your breath while it is on. three rounds. skip this one with a heart condition.', ph:[['breathe', 8, 0], ['cold on your face, hold', 15, 1]], r:3 },
  { k:'scent', f:'sense', n:'a scent', lv:[2,3,4], ev:1, how:'lavender or a smell you love to settle. mint to wake up. slow breaths through the nose.', ph:[['breathe it in, slowly', 60, 0]] },
- { k:'name', f:'mind', n:'name it', lv:[1,2], ev:1, how:'say what this is, out loud, in a few plain words. "this is ..."', ph:[['say it: this is ...', 30, 0]] },
- { k:'dist', f:'mind', n:'by your own name', lv:[2], ev:2, how:'talk to yourself by name, as you would to a friend. what is going on, and what would you tell her?', ph:[['use your name. what is going on?', 30, 0], ['what would you tell a friend?', 30, 0]] },
- { k:'park', f:'mind', n:'park the threads', lv:[1], ev:1, how:'write every open thread down. circle one. the rest are parked, not lost.', open:120, cue:'all of them, on paper' },
- { k:'ifthen', f:'mind', n:'one if-then', lv:[1], ev:1, how:'one sentence: "if I catch myself drifting, then I ..." say it once, out loud.', ph:[['if I drift, then I ...', 40, 0]] },
+ { k:'name', f:'mind', n:'say what this is', lv:[1,2], ev:1, how:'say what this is, out loud, in a few plain words. "this is ..."', ph:[['say it: this is ...', 30, 0]] },
+ { k:'dist', f:'mind', n:'talk to yourself as a friend', lv:[2], ev:2, how:'talk to yourself by name, as you would to a friend. what is going on, and what would you tell her?', ph:[['use your name. what is going on?', 30, 0], ['what would you tell a friend?', 30, 0]] },
+ { k:'park', f:'mind', n:'list what is open', lv:[1], ev:1, how:'write every open thread down. circle one. the rest are parked, not lost.', open:120, cue:'all of them, on paper' },
+ { k:'ifthen', f:'mind', n:'an if-then plan', lv:[1], ev:1, how:'one sentence: "if I catch myself drifting, then I ..." say it once, out loud.', ph:[['if I drift, then I ...', 40, 0]] },
  { k:'noise', f:'sense', n:'steady noise', lv:[1], ev:1, how:'pink or white noise in headphones while you work.', open:600, cue:'one thing, with the noise on' },
  { k:'far', f:'rest', n:'look far away', lv:[1,2], ev:0, how:'eyes off the screen. find the furthest thing you can see and rest on it.', ph:[['the furthest thing you can see', 20, 0]] },
  { k:'fact', f:'mind', n:'write it down', lv:[2], ev:1, how:'write the thought down, just as it is. nothing else to do with it.', open:120, cue:'the thought, on paper' },
@@ -1324,21 +1328,21 @@ var ow = (function(){
  // the reading: before (with the signs noticed) and after (just the map, with a mark where it started)
  function rate(isPost){
   var cur = null; tr('ow', isPost ? 'post' : 'pre');
-  inn.innerHTML = '<p class="q">' + (isPost ? 'and now?' : 'where are you right now?') + '</p><canvas class="owStrip" id="owStrip" aria-hidden="true"></canvas>'
+  inn.innerHTML = '<p class="q">' + (isPost ? 'and how overwhelmed now?' : 'how overwhelmed are you right now?') + '</p>' + (isPost ? '' : '<p class="owMeta" style="margin:-6px 0 10px">tap a level and you get three things to try.</p>') + '<canvas class="owStrip" id="owStrip" aria-hidden="true"></canvas>'
    + '<div class="owLv" id="owLv" role="radiogroup" aria-label="overwhelm">' + LV.map(function(n, i){ return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '">' + n + '</button>'; }).join('') + '</div>'
    + '<div class="word" id="owWord"></div>' + (isPost ? '' : '<p class="k" id="owK"></p><div class="chips" id="owSigns"></div><p class="owMeta" id="owPlan"></p><div class="chips" id="owCtx" hidden><span class="chip" id="owFast">nothing to eat or drink in a while</span></div>')
-   + '<button class="save" id="owGo" type="button" disabled>' + (isPost ? 'save' : 'tap or drag the map') + '</button>' + (isPost ? '' : '<div class="calm"><a id="owLog">just log it</a></div>');
+   + '<button class="save" id="owGo" type="button" disabled>' + 'tap a level first</button>' + (isPost ? '' : '<div class="calm"><a id="owLog">just log it, nothing needed</a></div>');
   var go = document.getElementById('owGo'), wd = document.getElementById('owWord'), t1 = Date.now();
   function paintSigns(lv){
    var sb = document.getElementById('owSigns'); if (!sb) return;
-   document.getElementById('owK').textContent = 'anything you notice?'; document.getElementById('owCtx').hidden = false; var pl = lv === 1 ? store.get('en-ifthen') : ''; document.getElementById('owPlan').textContent = pl ? 'your plan: if I drift, then I ' + pl : '';
+   document.getElementById('owK').textContent = 'what are you noticing? tap any, or none'; document.getElementById('owCtx').hidden = false; var pl = lv === 1 ? store.get('en-ifthen') : ''; document.getElementById('owPlan').textContent = pl ? 'your plan: if I drift, then I ' + pl : '';
    sb.innerHTML = signsOf(lv).map(function(w){ return '<span class="chip' + (st.signs.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + h(w) + '">' + h(w) + '</span>'; }).join('');
   }
   function onSet(v){
    var lv = lvOf(v), ch = !cur || cur.lv !== lv; cur = { lv:lv, x:+v.toFixed(3) }; if (!ch) return; tr('lv', lv, cur.x);
    tintLv(lv); wd.textContent = LV[lv]; wd.classList.add('show');
    Array.prototype.forEach.call(document.querySelectorAll('#owLv button'), function(b, i){ b.classList.toggle('on', i === lv); b.setAttribute('aria-checked', i === lv); });
-   paintSigns(lv); go.disabled = false; go.textContent = isPost ? 'save' : lv === 0 ? 'something to keep it going' : 'something for this';
+   paintSigns(lv); go.disabled = false; go.textContent = isPost ? 'save' : lv === 0 ? 'show me ways to keep it' : 'show me three things to try';
   }
   if (strip) strip.stop(); strip = owStrip(document.getElementById('owStrip'), onSet);
   document.getElementById('owLv').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) strip.set((+b.dataset.i + .5) / 5, true); });
@@ -1352,7 +1356,7 @@ var ow = (function(){
    if (st.preset){ var s = skillOf(st.preset); if (s){ st.how = 'all'; ready(s); return; } }
    next(cur.lv);
   });
-  var lg = document.getElementById('owLog'); if (lg) lg.addEventListener('click', function(){ if (!cur){ toast('tap the map first'); return; } st.pre = take(); saveEv(base('ow', 'log')); close(); toast('logged.'); });
+  var lg = document.getElementById('owLog'); if (lg) lg.addEventListener('click', function(){ if (!cur){ toast('tap a level first'); return; } st.pre = take(); saveEv(base('ow', 'log')); close(); toast('logged.'); });
  }
  function base(k, how){ var d = new Date(st.t0), e = { k:k, v:1, pv:POLICY, t:localISO(d), z:-d.getTimezoneOffset(), slot:SLOTS[slotFor(d)], pre:st.pre, how:how }; if (st.ctl) e.ctl = st.ctl; if (st.offer){ e.offer = st.offer; e.pool = st.pool; } if (st.dealt) e.dealt = st.dealt; if (st.ep){ e.ep = st.ep; e.step = st.step; } if (st.pin) e.pin = st.pin; if (st.fix) e.fix = 1; if (st.ci) e.ci = st.ci; return e; }
 
@@ -1364,7 +1368,7 @@ var ow = (function(){
  }
  function wait(){
   tr('ow', 'wait');
-  inn.innerHTML = '<p class="q">this time, let us just watch.</p><p class="owHow">carry on as you are. in fifteen minutes, tell me where you are.</p><p class="owMeta">now and then, only at small and medium. it is what lets the skills be compared with anything.</p><button class="save" id="owOk" type="button">ok, fifteen minutes</button><div class="calm"><a id="owNo">I would like one now</a></div>';
+  inn.innerHTML = '<p class="q">nothing to try this time. just wait and see.</p><p class="owHow">carry on as you are. in 15 minutes I will ask how overwhelmed you are.</p><p class="owMeta">this happens now and then, so the app can tell whether the things you try help more than simply waiting.</p><button class="save" id="owOk" type="button">ok, ask me in 15 minutes</button><div class="calm"><a id="owNo">I need something now</a></div>';
   document.getElementById('owOk').addEventListener('click', function(){ var e = base('ow', 'wait'); e.fd = FOLLOW; saveEv(e); close(); toast('see you in fifteen.'); });
   document.getElementById('owNo').addEventListener('click', function(){ st.ctl.over = 1; pick(); });
  }
@@ -1378,7 +1382,7 @@ var ow = (function(){
   if (st.pre.br === 't'){ three = ['rest', 'shower', 'press'].map(skillOf).filter(Boolean); st.fix = 1; }
   else if (st.pre.fast && (pin = skillOf('sipbite')) && pin.lv.indexOf(lv) >= 0){ three = [pin].concat(sh.slice(0, 2)); st.pin = pin.k; }
   st.offer = three.map(function(s){ return s.k; }); st.pool = pl.map(function(s){ return s.k; }); st.tPick = Date.now(); tr('ow', 'pick', st.offer.join(','));
-  inn.innerHTML = '<p class="q">' + (lv === 0 ? 'three ways to keep it' : 'three for ' + LVP[lv]) + '</p><div id="owCards">' + three.map(function(s){ return card(s); }).join('') + '</div><div class="calm"><a id="owDeal">deal me one</a>·<a id="owAll">see all</a>·<a id="owNone">not now</a></div>';
+  inn.innerHTML = '<p class="q">' + (lv === 0 ? 'three ways to keep it' : 'three things to try for ' + LVP[lv]) + '</p><div id="owCards">' + three.map(function(s){ return card(s); }).join('') + '</div><div class="calm"><a id="owDeal">pick one for me</a>·<a id="owAll">see all</a>·<a id="owNone">not now</a></div>';
   box.scrollTop = 0;
   document.getElementById('owCards').addEventListener('click', function(e){ var b = e.target.closest('.skc'); if (!b) return; st.how = 'pick'; st.p = null; ready(skillOf(b.dataset.k)); });
   document.getElementById('owDeal').addEventListener('click', function(){ var s = pl[Math.floor(rnd01() * pl.length)]; st.how = 'deal'; st.p = +(1 / pl.length).toFixed(4); st.dealt = s.k; ready(s); });
@@ -1396,9 +1400,9 @@ var ow = (function(){
  function ready(s){
   tr('ow', 'ready', s.k);
   var url = (prof().links || {})[s.k], snd = store.get('en-snd') !== '0';
-  inn.innerHTML = '<p class="q">' + h(s.n) + '</p><p class="owHow">' + h(s.how) + '</p><p class="owMeta">' + (s.open ? 'about ' + durW(s.open) + ', you say when' : durW(planOf(s))) + (st.how === 'deal' ? ' · dealt' : '') + (url ? '<br><a href="' + h(url) + '" target="_blank" rel="noopener">the video for this one</a>' : '') + '</p>'
+  inn.innerHTML = '<p class="q">' + h(s.n) + '</p><p class="owHow">' + h(s.how) + '</p><p class="owMeta">' + (s.open ? 'about ' + durW(s.open) + ', you say when' : durW(planOf(s))) + (st.how === 'deal' ? ' · picked for you' : '') + (url ? '<br><a href="' + h(url) + '" target="_blank" rel="noopener">the video for this one</a>' : '') + '</p>'
    + (s.k === 'ifthen' ? '<input class="owIf" id="owIf" type="text" placeholder="then I ..." value="' + h(store.get('en-ifthen') || '') + '" autocomplete="off">' : '')
-   + '<button class="save" id="owStart" type="button">start</button><div class="calm"><a id="owDid">already did it</a>·<a id="owSnd">' + (snd ? 'sound on' : 'sound off') + '</a>' + (st.preset ? '' : '·<a id="owBack">back</a>') + '</div>';
+   + '<button class="save" id="owStart" type="button">start</button><div class="calm"><a id="owDid">already did it</a>·<a id="owSnd">' + (snd ? 'sound is on' : 'sound is off') + '</a>' + (st.preset ? '' : '·<a id="owBack">back</a>') + '</div>';
   box.scrollTop = 0;
   function make(){ var e = base('sk', st.how); e.p = st.how === 'deal' ? st.p : null; e.s = s.k; if (s.f) e.fam = s.f; e.plan = planOf(s); if (st.tPick) e.lat = Date.now() - st.tPick; st.ev = e; return e; }
   document.getElementById('owStart').addEventListener('click', function(){
@@ -1406,14 +1410,14 @@ var ow = (function(){
    ses.start(s, st.pre.lv, function(r){ if (!st) return; e.dur = r.dur; e.done = r.done; if (r.taps) e.taps = r.taps; st.endAt = Date.now(); rate(true); });
   });
   document.getElementById('owDid').addEventListener('click', function(){ var e = make(); e.logd = 1; e.done = 1; st.endAt = Date.now(); rate(true); });
-  document.getElementById('owSnd').addEventListener('click', function(){ var on = store.get('en-snd') === '0'; store.set('en-snd', on ? '1' : '0'); this.textContent = on ? 'sound on' : 'sound off'; if (on) blip(587, .4); });
+  document.getElementById('owSnd').addEventListener('click', function(){ var on = store.get('en-snd') === '0'; store.set('en-snd', on ? '1' : '0'); this.textContent = on ? 'sound is on' : 'sound is off'; if (on) blip(587, .4); });
   var fi = document.getElementById('owIf'); if (fi) fi.addEventListener('input', function(){ var v = fi.value.trim().slice(0, 80); if (v) store.set('en-ifthen', v); else store.del('en-ifthen'); });
   var bk = document.getElementById('owBack'); if (bk) bk.addEventListener('click', function(){ if (st.how === 'all') all(); else repick(); });
  }
  // back to the same three: the deal is not redrawn, so backing out cannot fish for a better hand
  function repick(){
   var lv = st.pre.lv; tr('ow', 'repick');
-  inn.innerHTML = '<p class="q">' + (lv === 0 ? 'three ways to keep it' : 'three for ' + LVP[lv]) + '</p><div id="owCards">' + st.offer.map(function(k){ return card(skillOf(k), st.dealt === k ? ' dealt' : ''); }).join('') + '</div><div class="calm"><a id="owAll">see all</a>·<a id="owNone">not now</a></div>';
+  inn.innerHTML = '<p class="q">' + (lv === 0 ? 'three ways to keep it' : 'three things to try for ' + LVP[lv]) + '</p><div id="owCards">' + st.offer.map(function(k){ return card(skillOf(k), st.dealt === k ? ' dealt' : ''); }).join('') + '</div><div class="calm"><a id="owAll">see all</a>·<a id="owNone">not now</a></div>';
   document.getElementById('owCards').addEventListener('click', function(e){ var b = e.target.closest('.skc'); if (!b) return; st.how = 'pick'; st.p = null; ready(skillOf(b.dataset.k)); });
   document.getElementById('owAll').addEventListener('click', all);
   document.getElementById('owNone').addEventListener('click', function(){ saveEv(base('ow', 'none')); close(); toast('logged. nothing is a fine answer.'); });
@@ -1445,10 +1449,10 @@ var ow = (function(){
 // the same map, small, inside every check-in. optional: one tap, and the signs for that level appear.
 var owIn = (function(){
  var sec = document.getElementById('owS'), lvB = document.getElementById('ciLv'), sgB = document.getElementById('ciSigns'), cur = null, sg = [];
- lvB.innerHTML = LV.map(function(n, i){ return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '">' + (i ? n : 'calm') + '</button>'; }).join('');
+ lvB.innerHTML = LV.map(function(n, i){ return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '">' + n + '</button>'; }).join('');
  function paint(){ var lv = cur ? cur.lv : -1; sec.style.setProperty('--lc', lv < 0 ? css('--orchid') : css(LVC[lv]));
   Array.prototype.forEach.call(lvB.children, function(b, i){ b.classList.toggle('on', i === lv); b.setAttribute('aria-checked', i === lv); });
-  sgB.innerHTML = lv < 0 ? '' : signsOf(lv).map(function(w){ return '<span class="chip' + (sg.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + esc(w) + '">' + esc(w) + '</span>'; }).join(''); }
+  document.getElementById('ciSignsK').hidden = lv < 0; sgB.innerHTML = lv < 0 ? '' : signsOf(lv).map(function(w){ return '<span class="chip' + (sg.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + esc(w) + '">' + esc(w) + '</span>'; }).join(''); }
  var strip = owStrip(document.getElementById('ciStrip'), function(v){ var lv = lvOf(v), ch = !cur || cur.lv !== lv; cur = { lv:lv, x:+v.toFixed(3) }; if (ch){ tr('ci-lv', lv, cur.x); paint(); } });
  lvB.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; if (cur && cur.lv === +b.dataset.i){ clear(); return; } strip.set((+b.dataset.i + .5) / 5, true); });
  sgB.addEventListener('click', function(e){ var c = e.target.closest('.chip'); if (!c) return; var w = c.dataset.w, i = sg.indexOf(w); if (i >= 0) sg.splice(i, 1); else { sg.push(w); spark(c, 'body'); } c.classList.toggle('on', i < 0); });
@@ -1463,7 +1467,7 @@ function back(p){
  if (trayKind === 'ask2') return;
  var d = document.createElement('div'), s = p.s ? skillOf(p.s) : null, dt = new Date(p.t), days = Math.round((new Date(todayStr() + 'T12:00:00') - new Date(dayOf(p.t) + 'T12:00:00')) / 864e5);
  var wh = (days === 0 ? 'earlier today' : days === 1 ? 'yesterday' : dt.toLocaleDateString(undefined, { weekday:'long' }).toLowerCase()) + ', ' + dt.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' }).toLowerCase();
- d.className = 'try'; d.innerHTML = '<span>' + wh + '</span>' + (s ? 'you did ' + esc(s.n) + '. looking back, did it help?' : 'you waited it out. looking back, how did it go?') + '<div class="lv5" style="grid-template-columns:repeat(4,1fr)">' + (s ? ['helped', 'no change', 'worse', 'not sure'] : ['eased', 'the same', 'worse', 'not sure']).map(function(n){ return '<button type="button">' + n + '</button>'; }).join('') + '</div>';
+ d.className = 'try'; d.innerHTML = '<span>' + wh + '</span>' + (s ? 'you did ' + esc(s.n) + '. did it help?' : 'you waited it out. how did it go?') + '<div class="lv5" style="grid-template-columns:repeat(4,1fr)">' + (s ? ['helped', 'no change', 'worse', 'not sure'] : ['eased', 'the same', 'worse', 'not sure']).map(function(n){ return '<button type="button">' + n + '</button>'; }).join('') + '</div>';
  Array.prototype.forEach.call(d.querySelectorAll('button'), function(b, v){ b.addEventListener('click', function(){ p.r = { v:v, h:+((Date.now() - at(p)) / 36e5).toFixed(1) }; saveEv(p); trayHide(); toast('thanks.'); setTimeout(skAsk, 600); }); });
  document.getElementById('tray').dataset.t2 = p.t; trayShow('ask2', d, 0);
 }
@@ -1477,7 +1481,7 @@ function skAsk(){
  if (!p){ if (trayKind === 'ask2') trayHide(); return; }
  if (trayKind === 'ask2') return;
  var d = document.createElement('div'), s = p.s ? skillOf(p.s) : null; d.className = 'try';
- d.innerHTML = '<span>' + (s ? 'a while after ' + esc(s.n) : 'after the wait') + '</span>how are you now?<div class="lv5">' + LV.map(function(n){ return '<button type="button">' + n + '</button>'; }).join('') + '</div>';
+ d.innerHTML = '<span>' + (s ? 'a while after ' + esc(s.n) : 'after the wait') + '</span>how overwhelmed are you now?<div class="lv5">' + LV.map(function(n){ return '<button type="button">' + n + '</button>'; }).join('') + '</div>';
  Array.prototype.forEach.call(d.querySelectorAll('button'), function(b, lv){ b.addEventListener('click', function(){ p.f = { lv:lv, m:Math.round((Date.now() - at(p)) / 6e4) }; saveEv(p); trayHide(); paintSkills(); toast('thanks.'); }); });
  document.getElementById('tray').dataset.t2 = p.t; trayShow('ask2', d, 0);
 }
@@ -1489,22 +1493,22 @@ function paintSkills(){
  var ev = readEv().filter(function(e){ return e.k === 'sk' && e.post; }), by = {}, MIN = 5;
  ev.forEach(function(e){ (by[e.s] = by[e.s] || []).push(e); });
  var used = Object.keys(by).sort(function(a, b){ return by[b].length - by[a].length; }), all = skills();
- stt.textContent = used.length ? used.length + ' of ' + all.length + ' found' : '';
+ stt.textContent = used.length ? 'tried ' + used.length + ' of ' + all.length : '';
  var secs = 0; ev.forEach(function(e){ secs += e.dur || 0; });
  var h = '<p class="lead">' + (ev.length ? '<b>' + ev.length + '</b> ' + (ev.length === 1 ? 'time' : 'times') + ' you reached for something' + (secs >= 60 ? ', <b>' + Math.round(secs / 60) + '</b> minutes in all.' : '.') : 'nothing here yet. the first one is a tap away.') + '</p>';
  var wk = Date.now() - 7 * 864e5, first = {}, tal = {}; readEv().forEach(function(e){ var sg = e.pre && e.pre.signs; if (sg && sg.length && at(e) >= wk && !first[dayOf(e.t)]){ first[dayOf(e.t)] = 1; sg.forEach(function(w){ tal[w] = (tal[w] || 0) + 1; }); } });
- var fs = Object.keys(tal).sort(function(a, b){ return tal[b] - tal[a]; }).slice(0, 3); if (fs.length) h += '<p class="foot" style="margin-top:-6px">first signs this week: ' + fs.map(esc).join(', ') + '</p>';
+ var fs = Object.keys(tal).sort(function(a, b){ return tal[b] - tal[a]; }).slice(0, 3); if (fs.length) h += '<p class="foot" style="margin-top:-6px">what you noticed this week: ' + fs.map(esc).join(', ') + '</p>';
  used.forEach(function(k){ var s = skillOf(k), a = by[k], n = a.length, m = 0; a.forEach(function(e){ m += (e.post.x - e.pre.x) * 5; }); m /= n;
   var dots = ''; for (var i = 0; i < Math.min(n, 14); i++) dots += '<i></i>';
-  h += '<div class="wr" data-k="' + esc(k) + '" style="--c:' + css(m <= 0 ? '--mint' : '--violet') + '"><span>' + esc(s ? s.n : k) + '</span><span class="tal">' + dots + '</span><span class="at">' + (n >= MIN ? '<b>' + (m <= 0 ? '−' : '+') + Math.abs(m).toFixed(1) + '</b> steps' : (MIN - n) + ' more to see') + '</span></div>'; });
+  h += '<div class="wr" data-k="' + esc(k) + '" style="--c:' + css(m <= 0 ? '--mint' : '--violet') + '"><span>' + esc(s ? s.n : k) + '</span><span class="tal">' + dots + '</span><span class="at">' + (n >= MIN ? '<b>' + (m <= 0 ? '−' : '+') + Math.abs(m).toFixed(1) + '</b> ' + (m <= 0 ? 'lighter' : 'heavier') : 'try ' + (MIN - n) + ' more to know') + '</span></div>'; });
  var un = all.filter(function(s){ return !by[s.k]; });
- if (un.length){ h += '<h4>not tried yet. tap one to start it</h4>';
+ if (un.length){ h += '<h4>' + (used.length ? 'not tried yet' : 'everything there is') + '. open a group, tap one to start it</h4>';
   var GR = [['with your body', ['body', 'move']], ['breath and voice', ['breath', 'voice']], ['through the senses', ['sense', 'fuel']], ['sound and pictures', ['music', 'image']], ['for a busy head', ['mind', 'start', 'make']], ['rest', ['rest']], ['good things and people', ['good', 'people']]], seen = {};
-  var row = function(s){ seen[s.k] = 1; return '<button type="button" class="sr" data-k="' + s.k + '"><b>' + esc(s.n) + '</b><em>' + durW(planOf(s)) + '</em><span>' + esc(s.how || '') + '</span><i>' + (s.lv || []).map(function(l){ return '<u style="background:' + css(LVC[l]) + '" title="' + LV[l] + '"></u>'; }).join('') + '</i></button>'; };
-  GR.forEach(function(g){ var a = un.filter(function(s){ return g[1].indexOf(s.f) >= 0; }); if (a.length) h += '<h5>' + g[0] + '</h5>' + a.map(row).join(''); });
-  var rest = un.filter(function(s){ return !seen[s.k]; }); if (rest.length) h += '<h5>other</h5>' + rest.map(row).join('');
-  h += '<p class="foot">the dots show which levels of overwhelm each one is dealt for: ' + LV.map(function(n, l){ return '<u class="key" style="background:' + css(LVC[l]) + '"></u> ' + (l ? n : 'calm'); }).join(' &nbsp;') + '</p>'; }
- if (used.length) h += '<p class="foot">steps are levels on the map, right after against right before, shown once a skill has ' + MIN + ' goes. the ones you choose on rough days start further out, so the dealt ones and the waits are the fair comparison. that reading is done off the phone.</p>';
+  var row = function(s){ seen[s.k] = 1; return '<button type="button" class="sr" data-k="' + s.k + '"><b>' + esc(s.n) + '</b><em>' + durW(planOf(s)) + '</em><span>' + esc(s.how || '') + '</span></button>'; };
+  var grp = function(n, a){ return a.length ? '<details class="sg"><summary>' + n + ' <em>' + a.length + '</em></summary>' + a.map(row).join('') + '</details>' : ''; };
+  GR.forEach(function(g){ h += grp(g[0], un.filter(function(s){ return g[1].indexOf(s.f) >= 0; })); });
+  h += grp('other', un.filter(function(s){ return !seen[s.k]; })); }
+ if (used.length) h += '<p class="foot">the number is how many levels your overwhelm moved right after, on average. it shows once you have done one ' + MIN + ' times.</p>';
  box.innerHTML = h;
 }
 document.getElementById('skBox').addEventListener('click', function(e){ var b = e.target.closest('[data-k]'); if (b) ow.open(b.dataset.k); });
@@ -1516,8 +1520,8 @@ function ghProf(c){ return fetch(GH_API + '/repos/' + c.repo + '/contents/spectr
 function whisper(d){
  var sl = slotFor(d), log = readLog(), f = function(back){ var x = new Date(d); x.setDate(x.getDate() - back); var ds = localISO(x).slice(0,10), m = log.filter(function(e){ return dayOf(e.t) === ds && slotOf(e) === sl; }); return m.length ? { v:m[m.length-1].e, x:x } : null; };
  var w = f(7), y = f(1), nm = SLOTS[sl];
- if (w) return 'last ' + w.x.toLocaleDateString(undefined, { weekday:'long' }).toLowerCase() + ' ' + nm + ' you were at ' + w.v + '.';
- if (y) return (sl === 0 ? 'last night' : 'yesterday ' + nm) + ' you were at ' + y.v + '.';
+ if (w) return 'last ' + w.x.toLocaleDateString(undefined, { weekday:'long' }).toLowerCase() + ' ' + nm + ' your energy was ' + w.v + '.';
+ if (y) return (sl === 0 ? 'last night' : 'yesterday ' + nm) + ' your energy was ' + y.v + '.';
  return '';
 }
 // ── save ─────────────────────────────────────────────────────────────
@@ -1534,8 +1538,8 @@ document.getElementById('save').addEventListener('click', function(){
  var a = readLog(); a.push(e); writeLog(a); this.disabled = true;
  var box = document.createElement('div'), h = '<span class="ok">saved.</span>';
  if (bc.indexOf('a long breath') >= 0 && !(arm && arm.k === 'breath')) h += '<a data-go="breath">breathe?</a>';
- else if (bc.indexOf('slow down') >= 0) h += '<a data-go="still">a minute of nothing?</a>';
- if (owv && owv.lv >= 1) h += '<a data-ow="1">something for ' + LVP[owv.lv] + '?</a>';
+ else if (bc.indexOf('slow down') >= 0) h += '<a data-go="still">sit still for a minute?</a>';
+ if (owv && owv.lv >= 1) h += '<a data-ow="1">see three things to try for ' + LVP[owv.lv] + '</a>';
  box.innerHTML = h;
  var oa = box.querySelector('a[data-ow]'); if (oa) oa.addEventListener('click', function(){ ow.openWith({ lv:owv.lv, x:owv.x, signs:owv.signs, from:'checkin' }, e.t); });
  if (wh){ var ws = document.createElement('span'); ws.className = 'wh'; ws.textContent = wh; box.appendChild(ws); }
@@ -1550,7 +1554,7 @@ function resetForm(){
  var num = document.getElementById('num'); num.textContent = '–'; num.classList.add('none');
  document.getElementById('word').classList.remove('show'); stars.set(null);
  own = { drain:[], add:[], body:[] }; owIn.clear();
- var sv = document.getElementById('save'); sv.disabled = true; sv.textContent = 'save';
+ var sv = document.getElementById('save'); sv.disabled = true; sv.textContent = 'set your energy to save';
  ownOpen = {};
  document.querySelectorAll('.sec .chip.on').forEach(function(x){ x.classList.remove('on'); });
  document.getElementById('jot').value = ''; document.getElementById('noteState').textContent = '';
@@ -1618,7 +1622,7 @@ function paintHL(scroll){
  box.querySelectorAll('[data-w]').forEach(function(el){ el.classList.toggle('on', !!hl && el.dataset.k === hl.k && el.dataset.w === hl.w); });
  b.hidden = !hl; if (hl){ b.style.setProperty('--c', css(KCOL[hl.k])); b.innerHTML = esc(hl.w) + '<i>clear ×</i>'; }
  paintSky(undefined, true); skyGo();
- if (hl && scroll && document.getElementById('skyC').getBoundingClientRect().bottom < 80){ var d = document.createElement('div'); d.innerHTML = '<span class="ok"></span><a>see it in the sky</a>'; d.firstChild.textContent = hl.w + ' is lit.'; d.querySelector('a').addEventListener('click', function(){ trayHide(); document.querySelector('.sky').scrollIntoView({ behavior:'smooth', block:'start' }); }); if (trayKind !== 'saved') trayShow('hl', d, 5000); }
+ if (hl && scroll && document.getElementById('skyC').getBoundingClientRect().bottom < 80){ var d = document.createElement('div'); d.innerHTML = '<span class="ok"></span><a>see it in the chart</a>'; d.firstChild.textContent = hl.w + ' is lit.'; d.querySelector('a').addEventListener('click', function(){ trayHide(); document.querySelector('.sky').scrollIntoView({ behavior:'smooth', block:'start' }); }); if (trayKind !== 'saved') trayShow('hl', d, 5000); }
  if (!hl && trayKind === 'hl') trayHide();
 }
 document.getElementById('hlBar').addEventListener('click', function(){ hl = null; paintHL(); });
@@ -1704,7 +1708,7 @@ function paintInsight(log){
  var box = document.getElementById('insight'), cut = new Date(); cut.setDate(cut.getDate() - 28);
  var rec = log.filter(function(e){ return new Date(e.t) >= cut; });
  paintGlance(log); paintRibbon(log);
- if (rec.length < 8){ box.innerHTML = rec.length ? 'the sky fills in as you go.' : ''; return; }
+ if (rec.length < 8){ box.innerHTML = rec.length ? 'this fills in as you go.' : ''; return; }
  var by = SLOTS.map(function(){ return []; }); rec.forEach(function(e){ by[SLOTS.indexOf(slotName(e))].push(e.e); });
  var mean = function(a){ return a.reduce(function(x, y){ return x + y; }, 0) / a.length; };
  var ms = by.map(function(a, i){ return a.length ? { i:i, s:SLOTS[i], m:mean(a), n:a.length } : null; }).filter(Boolean);
@@ -1734,7 +1738,7 @@ function paintInsight(log){
  for (var q = 1; q < rec.length; q++){ var a0 = rec[q-1], a1 = rec[q]; if ((new Date(a1.t) - new Date(a0.t)) / 36e5 > 24) continue;
   if (a1.e - a0.e >= 2){ nu++; (a1.addChips || []).forEach(function(w){ up[w] = (up[w] || 0) + 1; }); } else if (a0.e - a1.e >= 2){ nd++; (a1.drainChips || []).forEach(function(w){ dn[w] = (dn[w] || 0) + 1; }); } }
  var turns = function(c, n, title, col, key){ var top = Object.keys(c).sort(function(a, b){ return c[b] - c[a]; }).slice(0, 5); if (n < 2 || !top.length || c[top[0]] < 2) return;
-  H.push('<h4 style="--c:' + col + '">' + title + ' <small>· ' + n + ' jumps of two or more</small></h4><div class="pls">' + top.map(function(w){ return '<button type="button" class="pl" data-k="' + key + '" data-w="' + esc(w) + '" style="--c:' + col + '">' + esc(w) + '<em>' + c[w] + '</em></button>'; }).join('') + '</div>'); };
+  H.push('<h4 style="--c:' + col + '">' + title + ' <small>· ' + n + ' times energy moved 2 or more</small></h4><div class="pls">' + top.map(function(w){ return '<button type="button" class="pl" data-k="' + key + '" data-w="' + esc(w) + '" style="--c:' + col + '">' + esc(w) + '<em>×' + c[w] + '</em></button>'; }).join('') + '</div>'); };
  turns(up, nu, 'on the way up', css('--mint'), 'addChips'); turns(dn, nd, 'on the way down', css('--violet'), 'drainChips');
  var tr = {}, all = readLog(), any = 0; all.forEach(function(e, i){ if (!e.try || !armOf(e.try.a)) return; var o = tr[e.try.a] = tr[e.try.a] || { n:0, d:[] }, nx = all[i + 1]; o.n++; any++; if (e.try.f && typeof e.try.f.e === 'number') o.d.push(e.try.f.e - e.e); else if (nx){ var gap = (at(nx) - at(e)) / 36e5; if (gap >= .25 && gap <= 12) o.d.push(nx.e - e.e); } });
  if (any){ var er = '<h4 style="--c:' + css('--orchid') + '">the small experiment <small>· ' + any + ' so far</small></h4>';
@@ -1743,8 +1747,8 @@ function paintInsight(log){
   if (pl['any suggestion'].length && pl.none.length) er += '<p style="margin:0 0 8px">any suggestion <b>' + sg(mean(pl['any suggestion'])) + '</b> · none <b>' + sg(mean(pl.none)) + '</b></p>';
   ARMS.forEach(function(a){ var o = tr[a.k]; if (!o) return; var dd = ''; for (var j = 0; j < Math.min(o.n, 12); j++) dd += '<i style="--i:' + j + '"></i>'; var m = o.d.length ? mean(o.d) : null;
    er += '<div class="wr" style="--c:' + css('--orchid') + '"><span class="w">' + a.n + '</span><span class="tal">' + dd + (o.n > 12 ? '<em>+' + (o.n - 12) + '</em>' : '') + '</span><span class="at">' + o.n + '× · <b>' + (m === null ? '–' : (m >= 0 ? '+' : '−') + Math.abs(m).toFixed(1)) + '</b></span></div>'; });
-  H.push(er + '<p class="foot" style="margin-top:8px">after a low check-in, one is drawn at random, and sometimes no card is shown at all. the number is the average change by the next check-in. the top line pools them and fills fastest. too early to read until each has about thirty.</p>'); }
- H.push('<p class="foot">last four weeks · ' + rec.length + ' check-ins. every dot is one. the number beside a word is the average energy when it was picked. tap a word to light it in the sky. counts only, no causes.</p>');
+  H.push(er + '<p class="foot" style="margin-top:8px">after a low check-in the app sometimes suggests one small thing, picked at random, and sometimes nothing, to see whether suggesting helps. the number is the average energy change by your next check-in. too early to trust until each has about thirty.</p>'); }
+ H.push('<p class="foot">last four weeks · ' + rec.length + ' check-ins. the number beside a word is your average energy when you picked it. tap a word to light up its dots in the chart above. this shows what goes together, not what causes what.</p>');
  box.innerHTML = H.join('');
  box.querySelectorAll('[data-w]').forEach(function(el){ el.addEventListener('click', function(){ var k = el.dataset.k, w = el.dataset.w; hl = (hl && hl.k === k && hl.w === w) ? null : { k:k, w:w }; paintHL(true); }); });
  box.classList.toggle('has', !!hl); if (hl) box.querySelectorAll('[data-w]').forEach(function(el){ el.classList.toggle('on', el.dataset.k === hl.k && el.dataset.w === hl.w); });
@@ -1779,7 +1783,7 @@ function paintGH(){
  if (!c){ st.textContent = 'not connected'; n.textContent = ''; return; }
  if (c.err){ st.textContent = 'needs attention'; n.textContent = c.err; return; }
  var ago = c.at ? Math.round((Date.now() - c.at) / 6e4) : null;
- st.textContent = ago === null ? 'on' : ago < 1 ? 'just now' : ago < 60 ? ago + 'm ago' : Math.round(ago / 60) + 'h ago';
+ st.textContent = ago === null ? 'on' : ago < 1 ? 'just now' : ago < 60 ? ago + 'm ago' : ago < 2880 ? Math.round(ago / 60) + 'h ago' : Math.round(ago / 1440) + ' days ago';
  n.textContent = c.repo + '/' + FILE + (c.at ? ' · last write ' + new Date(c.at).toLocaleString() : '');
 }
 function ghErr(c, m){ c.err = m; writeGH(c); paintGH(); }
@@ -1866,7 +1870,7 @@ document.getElementById('ghOff').addEventListener('click', function(){ if (!read
 // knows this device's push address, kept in push.json there; the message itself says nothing personal.
 var PUSH_KEY = 'BNFtCYtawY9bAIv0PhD7CEzUIWJLsAV6WjCd64DCrWzw8CKMziCmqLn3xciMnozNAhKCBBZKx5dgha3OsA4MBOA';
 function pushOn(){ return store.get('en-push') === '1'; }
-function paintPush(){ document.getElementById('pushBtn').textContent = pushOn() ? 'Reminders on' : 'Reminders off'; }
+function paintPush(){ document.getElementById('pushBtn').textContent = pushOn() ? 'Reminders: on' : 'Reminders: off'; }
 function pushFile(c, change){ var u = GH_API + '/repos/' + c.repo + '/contents/push.json';
  return fetch(u, { headers:ghHead(c), cache:'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
   var cur = { subs:[] }; if (j && j.content){ try { cur = JSON.parse(b64dec(j.content)); } catch(_){} } if (!Array.isArray(cur.subs)) cur.subs = [];
