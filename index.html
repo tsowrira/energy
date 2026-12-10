@@ -178,8 +178,11 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 .anch{ display:flex; justify-content:space-between; gap:6px; margin:14px 0 4px; flex-basis:100%; order:3; }
 .anch span{ border-top:0; padding-top:0; white-space:nowrap; font-size:12.5px; color:var(--mute); transition:border-color .5s, color .5s, opacity .5s; }
 .anch span::before{ content:''; display:inline-block; width:7px; height:7px; border-radius:50%; border:1px solid var(--mute); margin-right:6px; vertical-align:1px; } .anch span.cur::before{ border-color:var(--orchid); } .anch span.done::before{ background:var(--mint); border-color:var(--mint); }
-.act .calm{ font-size:13px; } .act .calm a{ padding:12px 5px; }
 html:not(.has) .owS, html:not(.has) .tags{ display:none; } html.has .hint{ visibility:hidden; } .hint{ color:var(--orchid); letter-spacing:0; }
+.menuBtn{ background:none; border:1px solid var(--line); border-radius:999px; color:var(--mute); font:inherit; font-size:13px; padding:7px 14px; margin:6px 10px 0 auto; cursor:pointer; align-self:flex-start; }
+.menu{ position:fixed; inset:0; z-index:17; background:var(--bg); display:none; overflow-y:auto; -webkit-overflow-scrolling:touch; } .menu.show{ display:block; }
+.menuIn{ max-width:520px; margin:0 auto; padding:calc(56px + env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom)); } .menuIn .calm{ text-align:left; margin:0 0 18px -5px; font-size:14px; } .menuIn .calm a{ padding:10px 5px; margin-right:8px; } .menuIn .k{ margin-top:22px; }
+body{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } input, textarea{ -webkit-user-select:text; user-select:text; } a, button, summary, .chip, label{ touch-action:manipulation; }
 .q small{ font:400 11px var(--mono); color:var(--mute); margin-left:6px; font-style:normal; }
 .anch span.done{ border-top-color:var(--mint); color:var(--mint); opacity:1; }
 .anch span.cur{ border-top-color:var(--orchid); color:var(--ink); opacity:1; } .anch span.cur.done{ border-top-color:var(--mint); color:var(--mint); }
@@ -215,16 +218,15 @@ html.quiet .owS{ display:none; }
 .try div.lv5{ display:grid; grid-template-columns:repeat(5,1fr); gap:5px; } .try div.lv5 button{ padding:10px 2px; border-radius:6px; font-size:11.5px; line-height:1.2; border-color:var(--line); }
 /* a wide screen is its own page: a header across the top, the check-in on the left, the sky and what it has taught on the right */
 @media (min-width:1000px){
- body{ max-width:1280px; padding:40px 56px 80px; display:grid; grid-template-columns:460px minmax(0,1fr); column-gap:104px; align-items:start; }
- .top{ grid-column:1 / -1; display:grid; grid-template-columns:1fr auto; align-items:start; column-gap:48px; margin-bottom:34px; }
+ body{ max-width:800px; padding:52px 40px 110px; }
+ .top{ display:grid; grid-template-columns:1fr auto auto; align-items:start; column-gap:6px; margin-bottom:40px; }
  .top .anch{ order:3; grid-column:1 / -1; justify-self:start; justify-content:flex-start; width:auto; margin:14px 0 0; gap:26px; } .top .sync{ align-self:start; }
- h1{ font-size:42px; } .when{ font-size:15px; } .q{ font-size:26px; } .sec .q{ font-size:21px; }
- .fieldWrap{ height:230px; }
- .act{ display:contents; } .save:not(:disabled){ bottom:20px; box-shadow:0 0 0 14px var(--bg); } .chip{ padding:10px 13px; } .sec{ margin-top:28px; }
- .colB .sky{ margin-top:0; }
+ h1{ font-size:46px; } .when{ font-size:15px; } .q{ font-size:30px; } .sec .q{ font-size:23px; }
+ .fieldWrap{ height:300px; }
+ .act{ display:contents; } .save:not(:disabled){ bottom:20px; box-shadow:0 0 0 14px var(--bg); } .sec{ margin-top:34px; }
+ .colB .sky{ margin-top:72px; }
  .sky .k, .glance, .ribbon p{ font-size:13.5px; } .cap{ font-size:18px; } .fold summary, .gh summary{ font-size:15px; }
  .tray{ position:static; display:none; width:auto; max-width:none; margin:0 0 26px; transform:none; transition:none; } .tray.show{ display:block; }
- .note{ left:auto; right:max(56px, calc(50vw - 584px)); margin:0; width:420px; max-width:420px; bottom:28px; }
  .chip:hover, .skc:hover, .owTwo button:hover, .sk .pl:hover, .now:hover{ border-color:var(--orchid); } .sk .wr:hover{ background:rgba(189,166,255,.08); } .calm a:hover{ color:var(--ink); }
  .owIn{ max-width:980px; padding-top:calc(72px + env(safe-area-inset-top)); } .owIn > .q{ font-size:34px; } .owIn .owStrip{ height:260px; } .owIn .owLv button{ font-size:14px; padding:14px 4px; }
  .owIn > .save, .owIn > .owTwo, .owIn > .owIf, .owIn > .owHow, .owIn > .owMeta, .owIn > .owSum{ max-width:520px; } .owHow{ font-size:23px; }
@@ -242,6 +244,7 @@ html.quiet .owS{ display:none; }
 <div class="top">
  <div><div class="when" id="when">—</div><h1 id="slot">energy</h1><canvas class="today" id="todayStrip" width="1" height="1" aria-label="check-ins today"></canvas></div>
  <div class="anch" id="anch" aria-label="the parts of today"></div>
+ <button class="menuBtn" id="menuBtn" type="button">menu</button>
  <div class="sync" id="syncDot"><svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" id="ringBg"/><circle cx="17" cy="17" r="15" id="ringFg"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 L12.4 7.6 L18.9 7.9 L13.8 12 L15.5 18.3 L10 14.8 L4.5 18.3 L6.2 12 L1.1 7.9 L7.6 7.6 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.6 2.2" stroke-linecap="round"/></svg><i></i><i></i></div>
 </div>
 <div class="colA">
@@ -289,7 +292,7 @@ html.quiet .owS{ display:none; }
 </div>
 <div class="act">
 <button class="save" id="save" disabled>set your energy to save</button>
-<div class="calm"><span style="display:block;margin-bottom:-6px">quick calm</span><a id="goBreath">breathe</a><a id="goStill">be still</a><a id="goPmr">muscle release</a><a id="goSafe">safe place</a></div>
+
 </div>
 <div class="br" id="br"><canvas id="brC"></canvas><div class="brWord" id="brWord"></div><div class="brSub" id="brSub"></div><div class="brX">tap anywhere to stop</div></div>
 
@@ -310,14 +313,18 @@ html.quiet .owS{ display:none; }
  <details class="fold" id="skFold"><summary>things to try <em id="skState"></em></summary><div class="sk" id="skBox"></div></details>
 </div>
 
-<details class="fold cyc" id="cyc">
+<div class="menu" id="menu" role="dialog" aria-label="menu"><button class="owX" id="menuX" type="button" aria-label="close">×</button><div class="menuIn">
+<p class="q">menu</p>
+<p class="k">quick calm</p>
+<div class="calm"><a id="goBreath">breathe</a><a id="goStill">be still</a><a id="goPmr">muscle release</a><a id="goSafe">safe place</a></div>
+<details class="fold cyc" id="cyc" open>
  <summary>period and cycle <em id="cycState"></em></summary>
  <p class="k2">flow</p><div class="chips one" id="cycFlow"></div>
  <p class="k2">cramps</p><div class="chips one" id="cycCramp"></div>
  <p class="k2">also</p><div class="chips" id="cycSx"></div>
 </details>
 
-<details id="ghBox" class="gh">
+<details id="ghBox" class="gh" open>
  <summary>sync <em id="ghState">not connected</em></summary>
  <p>Optional backup. Your check-ins stay on this device unless you connect your own private store, which also lets your phone and computer share them.</p><details class="how"><summary>how to connect</summary><p>Make a private GitHub repo named <strong>energyLog</strong>, then a <strong>fine-grained</strong> token with <strong>Contents: read and write</strong> on that one repo and nothing else. Paste it below.</p></details>
  <form id="ghForm" autocomplete="on">
@@ -330,6 +337,7 @@ html.quiet .owS{ display:none; }
  <div class="row"><button id="pushBtn" type="button">Reminders: off</button></div>
  <div class="st" id="ghNote"></div>
 </details>
+</div></div>
 </div>
 
 <div class="ow" id="ow" role="dialog" aria-label="the overwhelm spectrum"><button class="owX" id="owX" type="button" aria-label="close">×</button><div class="owIn" id="owIn"></div></div>
@@ -346,7 +354,7 @@ var _log = null;
 // Every touch and every screen the page shows, with its millisecond, kept apart from the log:
 // rows of [ms, session, code, a, b]. One file a month per device in the private repo, under trace/.
 // Typed text is never traced. This is the raw material for a model of what happens between entries.
-var VER = 66, SID = Date.now().toString(36), TRQ = null, trT = 0;
+var VER = 67, SID = Date.now().toString(36), TRQ = null, trT = 0;
 function trDev(){ var d = store.get('en-dev'); if (!d){ d = Math.random().toString(36).slice(2, 8); store.set('en-dev', d); } return d; }
 function trLoad(){ if (TRQ) return TRQ; try { TRQ = JSON.parse(store.get('en-tr') || 'null'); } catch(_){ TRQ = null; } if (!TRQ || !Array.isArray(TRQ.rows)) TRQ = { m:'', rows:[], n:0 }; return TRQ; }
 function trKeep(){ if (!store.set('en-tr', JSON.stringify(TRQ))){ TRQ.rows = TRQ.rows.slice(-4000); store.set('en-tr', JSON.stringify(TRQ)); } }
@@ -989,7 +997,7 @@ function paintTryAsk(){
  for (var i = log.length - 1; i >= 0 && i >= log.length - 6; i--){ var e = log[i]; if (e.try && armOf(e.try.a)){ p = e; last = i === log.length - 1; break; } }
  if (trayKind === 'saved') return;
  var tr = document.getElementById('tray'), age = p ? (Date.now() - at(p)) / 6e4 : 0, real = p && p.try.a !== 'nothing' && p.try.a !== 'silent';
- var needF = p && last && p.try.f == null && age >= 30 && age <= 240, needDid = real && p.try.did == null && age >= 15 && age <= 18 * 60;
+ var needF = false, needDid = real && p.try.did == null && age >= 15 && age <= 18 * 60;
  if ((!needF && !needDid) || !expOn() || askSkip === p.t){ if (trayKind === 'ask') trayHide(); return; }
  var key = p.t + (needF ? 'f' : 'd'); if (trayKind === 'ask' && tr.dataset.k === key) return;
  var d = document.createElement('div'), t = p.t; d.className = 'try';
@@ -1475,6 +1483,7 @@ function back(p){
 }
 // later, once: where are you now? the delay was drawn when the skill was saved
 var skSkip = '';
+function skDue(){ var a = readEv(), now = Date.now(); for (var i = a.length - 1; i >= 0 && i >= a.length - 4; i--){ var e = a[i]; if (e.f == null && e.fd && (e.k === 'ow' || e.post)){ var due = Math.max(at(e) + e.fd * 6e4, e.t1 ? Date.parse(e.t1) + ((e.dur || 0) + 300) * 1000 : 0); return now >= due && now <= due + 3 * 36e5 ? e : null; } } return null; }
 function skAsk(){
  if (trayKind && trayKind !== 'ask2') return; if (document.getElementById('ow').classList.contains('show')) return;
  var a = readEv(), p = null, now = Date.now();
@@ -1537,7 +1546,9 @@ document.getElementById('save').addEventListener('click', function(){
  var cy = cycPicked(); if (cy) e.cyc = cy;
  var owv = owIn.get(); if (owv) e.ow = owv;
  var wh = whisper(d), arm = tryPick(e); if (arm) e.try = { a:arm.k, p:tryPick.p, v:5, s:tryPick.s };
- var a = readLog(); a.push(e); writeLog(a); this.disabled = true;
+ var a = readLog(), lt = a[a.length - 1], gap = lt ? (Date.now() - at(lt)) / 6e4 : 0; if (lt && lt.try && lt.try.f == null && gap >= 30 && gap <= 240) lt.try.f = { e:val, m:Math.round(gap), ci:1 };
+ if (owv){ var due = skDue(); if (due){ due.f = { lv:owv.lv, m:Math.round((Date.now() - at(due)) / 6e4), ci:1 }; saveEv(due); if (trayKind === 'ask2') trayHide(); } }
+ a.push(e); writeLog(a); this.disabled = true;
  var box = document.createElement('div'), h = '<span class="ok">saved.</span>';
  if (bc.indexOf('a long breath') >= 0 && !(arm && arm.k === 'breath')) h += '<a data-go="breath">breathe?</a>';
  else if (bc.indexOf('slow down') >= 0) h += '<a data-go="still">sit still for a minute?</a>';
@@ -1849,7 +1860,11 @@ document.addEventListener('visibilitychange', function(){ if (document.visibilit
 // the clock moves on without a save: the day name and slot follow it
 var _hk = todayStr() + slotFor(new Date());
 setInterval(function(){ if (document.hidden) return; var k = todayStr() + slotFor(new Date()); if (k !== _hk){ _hk = k; paintHead(); paintCyc(); paintSky(); } else { paintTryAsk(); skAsk(); } }, 60000);
-document.getElementById('syncDot').addEventListener('click', function(){ var b = document.getElementById('ghBox'); b.open = true; b.scrollIntoView({ behavior:'smooth' }); });
+function menuShow(on){ document.getElementById('menu').classList.toggle('show', on); tr('menu', on ? 1 : 0); }
+document.getElementById('menuBtn').addEventListener('click', function(){ menuShow(true); });
+document.getElementById('syncDot').addEventListener('click', function(){ menuShow(true); document.getElementById('ghBox').scrollIntoView(); });
+document.getElementById('menuX').addEventListener('click', function(){ menuShow(false); });
+document.getElementById('menu').addEventListener('click', function(e){ if (e.target.closest('.calm a')) menuShow(false); });
 window.addEventListener('pagehide', flush);
 window.addEventListener('online', flush);
 
