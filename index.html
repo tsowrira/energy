@@ -95,7 +95,7 @@ textarea:focus,input:focus{ border-color:var(--orchid); }
 .brSub b{ font-weight:400; opacity:.35; transition:opacity .2s, color .2s; } .brSub b.on{ opacity:1; color:var(--ink); }
 .brSub i{ display:block; font-style:normal; font-size:12px; letter-spacing:.06em; margin-top:14px; opacity:.6; }
 .brX{ position:absolute; left:0; right:0; bottom:calc(30px + env(safe-area-inset-bottom)); text-align:center; font-size:14px; color:var(--mute); }
-.fold{ margin-top:22px; } .fold.cyc{ margin-top:0; } #insFold{ border-top:1px solid var(--line2); }
+.fold{ margin-top:22px; } .fold.cyc{ margin-top:16px; border-top:1px solid var(--line2); } #insFold{ border-top:1px solid var(--line2); }
 .fold summary{ cursor:pointer; color:var(--mute); list-style:none; display:flex; justify-content:space-between; padding:14px 0; font-size:14px; }
 .fold summary::-webkit-details-marker{ display:none; } .fold summary em{ font-style:normal; color:var(--orchid); }
 .fold .k2{ color:var(--mute); font-size:12px; letter-spacing:.06em; margin:10px 0 6px; }
@@ -154,6 +154,41 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 .gh .st{ color:var(--mute); font-size:13px; margin-top:12px; word-break:break-all; }
 .toast{ position:fixed; left:50%; bottom:calc(28px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:6px; font-size:15px; opacity:0; pointer-events:none; transition:.18s; white-space:nowrap; z-index:30; }
 .toast.show{ opacity:1; transform:translateX(-50%); }
+/* the spectrum: a full-screen sheet, tinted by the level picked */
+.ow{ position:fixed; inset:0; z-index:18; background:var(--bg); display:none; overflow-y:auto; -webkit-overflow-scrolling:touch; --lc:var(--orchid); }
+.ow.show{ display:block; } html.owOn, html.owOn body{ overflow:hidden; }
+.owIn{ max-width:520px; margin:0 auto; padding:calc(60px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom)); }
+.owX{ position:fixed; top:max(6px,env(safe-area-inset-top)); right:6px; width:48px; height:48px; background:none; border:0; color:var(--mute); font:inherit; font-size:22px; z-index:19; cursor:pointer; }
+.owStrip{ width:100%; height:170px; touch-action:none; cursor:pointer; border-radius:6px; }
+.owLv{ display:grid; grid-template-columns:repeat(5,1fr); margin:6px 0 2px; }
+.owLv button{ background:none; border:0; border-top:2px solid var(--line2); color:var(--mute); font:inherit; font-size:11.5px; line-height:1.25; padding:10px 2px 12px; min-height:52px; cursor:pointer; transition:color .3s, border-color .3s; }
+.owLv button.on{ color:var(--ink); border-top-color:var(--lc); }
+.ow .word{ color:var(--lc); margin:6px 0 14px; } .ow .save{ background:var(--lc); border-color:var(--lc); color:#0a0118; } .ow .save:disabled{ background:transparent; color:var(--mute); border-color:var(--line); }
+.ow .chip.on{ background:color-mix(in srgb, var(--lc) 16%, transparent); border-color:var(--lc); color:var(--ink); }
+.ow .k{ margin-top:4px; } .ow .calm a{ color:var(--mute); }
+.skc{ display:block; position:relative; width:100%; text-align:left; margin:0 0 10px; padding:14px 16px; border:1px solid var(--line); border-radius:6px; background:none; color:var(--ink); font:inherit; cursor:pointer; transition:transform .18s, border-color .25s; }
+.skc b{ display:block; font:italic 400 21px/1.2 var(--serif); padding-right:60px; } .skc span{ display:block; color:var(--mute); font-size:13.5px; line-height:1.5; margin-top:5px; } .skc em{ position:absolute; right:14px; top:17px; font-style:normal; font-size:12px; color:var(--lc); }
+.skc:active{ transform:scale(.985); border-color:var(--lc); } .skc.dealt{ border-color:var(--lc); animation:chipPop .55s cubic-bezier(.3,1.4,.5,1); }
+.skc.sm{ padding:11px 14px; margin-bottom:6px; } .skc.sm b{ font-size:17px; } .skc.sm em{ top:13px; }
+.owHow{ font:300 20px/1.5 var(--serif); margin:0 0 14px; } .owMeta{ color:var(--mute); font-size:13px; line-height:1.7; margin:0 0 8px; } .owMeta a{ color:var(--orchid); text-underline-offset:3px; }
+.owFx{ width:100%; height:190px; } .owSum{ color:var(--mute); font-size:14px; line-height:1.7; margin:-4px 0 18px; } .owSum b{ color:var(--lc); font-weight:400; }
+.owTwo{ display:flex; gap:8px; } .owTwo button{ flex:1; padding:15px; border:1px solid var(--line); border-radius:6px; background:none; color:var(--ink); font:inherit; font-size:15px; cursor:pointer; } .owTwo button:first-child{ border-color:var(--lc); }
+.owIf{ margin:0 0 16px; } .anch{ display:flex; gap:14px; margin-top:6px; font-size:12px; letter-spacing:.06em; color:var(--mute); } .anch span{ opacity:.55; } .anch span.done{ opacity:1; color:var(--mint); } .anch span.now{ opacity:1; color:var(--ink); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--orchid); }
+.ses{ position:fixed; inset:0; z-index:21; background:var(--bg); display:none; --lc:var(--orchid); } .ses.show{ display:block; }
+#sesC{ position:absolute; inset:0; width:100%; height:100%; }
+.sesName{ position:absolute; left:0; right:0; top:calc(24px + env(safe-area-inset-top)); text-align:center; color:var(--mute); font-size:13px; letter-spacing:.06em; }
+.sesWord{ position:absolute; left:50%; top:50%; width:min(52vmin,250px); transform:translate(-50%,-50%); text-align:center; font:italic 300 23px/1.25 var(--serif); color:var(--ink); pointer-events:none; }
+.sesSub{ position:absolute; left:0; right:0; top:calc(50% + min(40vmin,190px)); text-align:center; font:300 34px/1 var(--serif); color:var(--lc); font-variant-numeric:tabular-nums; pointer-events:none; }
+.sesSub i{ display:block; font:400 12px/1.5 var(--mono); letter-spacing:.06em; color:var(--mute); margin-top:10px; }
+.sesBar{ position:absolute; left:0; right:0; bottom:calc(26px + env(safe-area-inset-bottom)); text-align:center; }
+.ses.scene .sesWord{ top:calc(58px + env(safe-area-inset-top)); transform:translateX(-50%); width:min(86vw,440px); } .ses.scene .sesSub{ top:auto; bottom:calc(92px + env(safe-area-inset-bottom)); font-size:26px; } .ses.scene .sesSub i{ margin-top:4px; }
+.sesBar button{ min-width:150px; padding:14px 22px; border:1px solid var(--lc); border-radius:999px; background:none; color:var(--ink); font:inherit; font-size:15px; cursor:pointer; }
+.sk .lead{ font:italic 300 19px/1.4 var(--serif); margin:4px 0 14px; } .sk .lead b{ font-weight:300; color:var(--mint); }
+.sk .wr{ display:grid; grid-template-columns:minmax(0,40%) 1fr auto; gap:10px; align-items:center; padding:9px 6px; margin:0 -6px; font-size:14px; border-radius:6px; cursor:pointer; } .sk .wr:active{ background:rgba(189,166,255,.08); }
+.sk .wr .tal{ display:flex; gap:3.5px; align-items:center; overflow:hidden; } .sk .wr .tal i{ flex:none; width:5.5px; height:5.5px; border-radius:50%; background:var(--c); } .sk .wr .at{ font-size:12px; color:var(--mute); white-space:nowrap; } .sk .wr .at b{ font-weight:400; color:var(--mint); }
+.sk h4{ font:inherit; color:var(--mute); font-size:12px; letter-spacing:.06em; margin:22px 0 8px; } .sk .pls{ display:flex; flex-wrap:wrap; gap:6px; } .sk .pl{ border:1px solid var(--line); border-radius:999px; padding:7px 12px; font-size:13px; background:none; color:#cdc4e6; font-family:inherit; cursor:pointer; }
+.sk .foot{ color:var(--mute); font-size:12px; line-height:1.6; margin:18px 0 6px; }
+.try div.lv5{ display:grid; grid-template-columns:repeat(5,1fr); gap:5px; } .try div.lv5 button{ padding:10px 2px; border-radius:6px; font-size:11.5px; line-height:1.2; border-color:var(--line); }
 </style>
 </head>
 <body>
@@ -161,7 +196,7 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 <canvas id="fieldBg" aria-hidden="true"></canvas>
 
 <div class="top">
- <div><div class="when" id="when">—</div><h1 id="slot">energy</h1><canvas class="today" id="todayStrip" width="1" height="1" aria-label="check-ins today"></canvas></div>
+ <div><div class="when" id="when">—</div><h1 id="slot">energy</h1><canvas class="today" id="todayStrip" width="1" height="1" aria-label="check-ins today"></canvas><div class="anch" id="anch" aria-label="today's three check-ins"></div></div>
  <div class="sync" id="syncDot"><svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" id="ringBg"/><circle cx="17" cy="17" r="15" id="ringFg"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 L12.4 7.6 L18.9 7.9 L13.8 12 L15.5 18.3 L10 14.8 L4.5 18.3 L6.2 12 L1.1 7.9 L7.6 7.6 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.6 2.2" stroke-linecap="round"/></svg><i></i><i></i></div>
 </div>
 <a class="now" id="goNow">need something now</a>
@@ -195,15 +230,9 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
  <textarea id="jot" rows="3" placeholder="anything on your mind" enterkeyhint="done" autocomplete="off"></textarea>
 </details>
 
-<details class="fold cyc" id="cyc">
- <summary>cycle <em id="cycState"></em></summary>
- <p class="k2">flow</p><div class="chips one" id="cycFlow"></div>
- <p class="k2">cramps</p><div class="chips one" id="cycCramp"></div>
- <p class="k2">also</p><div class="chips" id="cycSx"></div>
-</details>
 
 <button class="save" id="save" disabled>save</button>
-<div class="calm"><a id="goBreath">breathe</a>·<a id="goStill">a minute of nothing</a></div>
+<div class="calm"><a id="goBreath">breathe</a>·<a id="goStill">a minute of nothing</a>·<a id="goPmr">muscle release</a>·<a id="goSafe">safe place</a></div>
 <div class="br" id="br"><canvas id="brC"></canvas><div class="brWord" id="brWord"></div><div class="brSub" id="brSub"></div><div class="brX">tap anywhere to stop</div></div>
 
 <div class="sky">
@@ -216,7 +245,15 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
  <p class="glance" id="glance"></p>
  <div class="ribbon" id="ribbon"></div>
  <details class="fold" id="insFold"><summary>patterns</summary><div class="insight" id="insight"></div></details>
+ <details class="fold" id="skFold"><summary>skills <em id="skState"></em></summary><div class="sk" id="skBox"></div></details>
 </div>
+
+<details class="fold cyc" id="cyc">
+ <summary>cycle <em id="cycState"></em></summary>
+ <p class="k2">flow</p><div class="chips one" id="cycFlow"></div>
+ <p class="k2">cramps</p><div class="chips one" id="cycCramp"></div>
+ <p class="k2">also</p><div class="chips" id="cycSx"></div>
+</details>
 
 <details id="ghBox" class="gh">
  <summary>sync <em id="ghState">not connected</em></summary>
@@ -231,6 +268,8 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
  <div class="st" id="ghNote"></div>
 </details>
 
+<div class="ow" id="ow" role="dialog" aria-label="the overwhelm spectrum"><button class="owX" id="owX" type="button" aria-label="close">×</button><div class="owIn" id="owIn"></div></div>
+<div class="ses" id="ses"><canvas id="sesC"></canvas><div class="sesName" id="sesName"></div><div class="sesWord" id="sesWord"></div><div class="sesSub" id="sesSub"></div><div class="sesBar"><button id="sesEnd" type="button">done</button></div></div>
 <div class="tray" id="tray" role="status"><div id="trayIn"></div><button id="trayX" type="button" aria-label="close">×</button></div>
 <div class="toast" id="toast"></div>
 
@@ -326,7 +365,16 @@ var stars = (function(){
 })();
 
 // ── header ───────────────────────────────────────────────────────────
-function paintHead(){ paintTryAsk();
+// three anchors a day: morning, afternoon, evening. the small hours belong to the evening before.
+var ANCH = ['morning', 'afternoon', 'evening'], VIA = (function(){ try { return (new URLSearchParams(location.search).get('via') || '').slice(0, 12); } catch(_){ return ''; } })();
+function anchOf(d){ var h = d.getHours(), x = new Date(d); if (h < 5) x.setDate(x.getDate() - 1); return { day:localISO(x).slice(0, 10), w:h < 5 ? 2 : h < 12 ? 0 : h < 20 ? 1 : 2 }; }
+function anchDone(day){ var got = [0, 0, 0]; readLog().forEach(function(e){ var a = anchOf(new Date(e.t)); if (a.day === day) got[a.w] = 1; }); return got; }
+function paintAnch(){
+ var a = anchOf(new Date()), got = anchDone(a.day);
+ document.getElementById('anch').innerHTML = ANCH.map(function(n, i){ return '<span class="' + (got[i] ? 'done' : i === a.w ? 'now' : '') + '">' + n + '</span>'; }).join('');
+ try { if (got[a.w]){ if (navigator.clearAppBadge) navigator.clearAppBadge(); } else if (navigator.setAppBadge) navigator.setAppBadge(1); } catch(_){}
+}
+function paintHead(){ paintTryAsk(); paintAnch();
  var d = new Date(), s = slotFor(d);
  document.getElementById('slot').textContent = d.toLocaleDateString(undefined, { weekday:'long' }).toLowerCase() + ' ' + SLOTS[s];
  document.getElementById('when').textContent = d.toLocaleDateString(undefined, { month:'long', day:'numeric' }).toLowerCase();
@@ -456,23 +504,24 @@ var field = (function(){
 function paintDial(){ field.set(val); }
 
 
-// ── breath: four in, seven out, four rounds. Or one still minute. ────
+// ── breath: four in, a soft hold for two, six out, five rounds: five breaths a minute. Or one still minute. ────
 var breath = (function(){
  var box = document.getElementById('br'), c = document.getElementById('brC'), x = c.getContext('2d'), word = document.getElementById('brWord'), sub = document.getElementById('brSub');
  var N = 1400, P = [], on = false, t0 = 0, mode = 'breath', W = 0, H = 0, rad = .3, seed = 5, fade = -1;
  function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
  for (var i = 0; i < N; i++){ var th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1); P.push({ a:th, b:ph, k:rnd(), j:rnd() * Math.PI * 2 }); }
  function size(){ W = innerWidth; H = innerHeight; var r = dpr(); c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); }
- var IN = 4, OUT = 7, ROUNDS = 4, STILL = 60;
+ var IN = 4, HOLD = 2, OUT = 6, ROUNDS = 5, STILL = 60;
  function frame(now){
   if (!on) return;
   var el = (now - t0) / 1000, target, label, note;
   if (mode === 'breath'){
-   var cyc = IN + OUT, n = Math.floor(el / cyc), ph = el - n * cyc;
+   var cyc = IN + HOLD + OUT, n = Math.floor(el / cyc), ph = el - n * cyc;
    if (n >= ROUNDS){ if (fade < 0) fade = el; n = ROUNDS - 1; ph = cyc; }
    var cnt, tot;
    if (ph < IN){ var u = ph / IN; target = .3 + .55 * (1 - Math.cos(u * Math.PI)) / 2; label = 'in'; cnt = Math.min(IN, Math.floor(ph) + 1); tot = IN; }
-   else { var v = (ph - IN) / OUT; target = .85 - .55 * (1 - Math.cos(v * Math.PI)) / 2; label = 'out'; cnt = Math.min(OUT, Math.floor(ph - IN) + 1); tot = OUT; }
+   else if (ph < IN + HOLD){ target = .85; label = 'hold'; cnt = Math.min(HOLD, Math.floor(ph - IN) + 1); tot = HOLD; }
+   else { var v = (ph - IN - HOLD) / OUT; target = .85 - .55 * (1 - Math.cos(v * Math.PI)) / 2; label = 'out'; cnt = Math.min(OUT, Math.floor(ph - IN - HOLD) + 1); tot = OUT; }
    note = ''; for (var q = 1; q <= tot; q++) note += '<b' + (q === cnt ? ' class="on"' : '') + '>' + q + '</b>';
    note += '<i>' + (n + 1) + ' of ' + ROUNDS + '</i>';
   } else {
@@ -480,7 +529,7 @@ var breath = (function(){
    target = .5 + .05 * Math.sin(el * .5); label = ''; note = Math.ceil(STILL - el) + '';
   }
   var f = fade < 0 ? 0 : Math.min(1, (el - fade) / 2.2);
-  if (f >= 1){ stop(mode === 'breath' ? 'four rounds.' : 'a minute.'); return; }
+  if (f >= 1){ stop(mode === 'breath' ? 'five rounds.' : 'a minute.'); return; }
   if (fade >= 0){ label = ''; note = ''; }
   rad += (target - rad) * .08;
   word.textContent = label; if (sub.innerHTML !== note) sub.innerHTML = note;
@@ -546,10 +595,12 @@ function cycDay(){ var days = {}; readLog().forEach(function(e){ if (e.cyc && e.
 function paintCyc(){
  var cur = {};
  function row(id, list, sel, one){ var box = document.getElementById(id); box.innerHTML = list.map(function(w, i){ var on = one ? sel === i : (sel || []).indexOf(w) >= 0; return '<span class="chip' + (on ? ' on' : '') + '" data-i="' + i + '" data-w="' + esc(w) + '">' + esc(w) + '</span>'; }).join('');
-  Array.prototype.forEach.call(box.children, function(c){ c.addEventListener('click', function(){ if (one){ var was = c.classList.contains('on'); Array.prototype.forEach.call(box.children, function(o){ o.classList.remove('on'); }); if (!was) c.classList.add('on'); } else c.classList.toggle('on'); paintCycState(); }); }); }
+  Array.prototype.forEach.call(box.children, function(c){ c.addEventListener('click', function(){ if (one){ var was = c.classList.contains('on'); Array.prototype.forEach.call(box.children, function(o){ o.classList.remove('on'); }); if (!was) c.classList.add('on'); } else c.classList.toggle('on'); cycKeep(); paintCycState(); }); }); }
  row('cycFlow', CYC.flow, cur.flow, true); row('cycCramp', CYC.cramp, cur.cramp, true); row('cycSx', CYC.sx, cur.sx, false);
  paintCycState();
 }
+// picked down here, it lands on today's latest check-in straight away; with none yet, it rides along with the next one
+function cycKeep(){ var t = todayStr(), log = readLog(), last = null; log.forEach(function(e){ if (dayOf(e.t) === t) last = e; }); if (!last) return; var o = cycPicked(); if (o) last.cyc = o; else delete last.cyc; writeLog(log); markDirty(); clearTimeout(cycKeep.t); cycKeep.t = setTimeout(function(){ ghPush(1); }, 1500); }
 function cycPicked(){
  var f = document.querySelector('#cycFlow .chip.on'), c = document.querySelector('#cycCramp .chip.on'), sx = [];
  Array.prototype.forEach.call(document.querySelectorAll('#cycSx .chip.on'), function(x){ sx.push(x.dataset.w); });
@@ -831,14 +882,6 @@ function trayShow(kind, node, ms){ var t = document.getElementById('tray'), b = 
 function trayHide(){ clearTimeout(trayT); trayKind = ''; document.getElementById('tray').classList.remove('show'); }
 document.getElementById('todayStrip').addEventListener('click', function(){ if (trayKind === 'saved') return; var d = document.createElement('div'); d.textContent = 'one star for each check-in today, earliest first. the colour is the energy: violet low, blue middling, green good, gold high.'; trayShow('info', d, 7000); });
 document.getElementById('trayX').addEventListener('click', function(){ if (trayKind === 'ask') askSkip = document.getElementById('tray').dataset.t || ''; trayHide(); });
-// always there, outside the experiment, nothing is logged
-document.getElementById('goNow').addEventListener('click', function(){
- var d = document.createElement('div'); d.className = 'try';
- d.innerHTML = '<span>right now</span><p>which is closer?</p><button type="button" class="opt"><b>keyed up</b>anxious, panicky, too much.</button><button type="button" class="opt"><b>stuck</b>flat, heavy, cannot get going.</button>';
- var bs = d.querySelectorAll('button'), go = function(k){ return function(){ var a = armOf(k); d.innerHTML = '<span>' + a.n + '</span><p>' + a.t + '.</p><p style="margin-top:10px;color:var(--mute)">or: ' + a.l + '.</p>'; }; };
- bs[0].addEventListener('click', go('push')); bs[1].addEventListener('click', go('nice'));
- trayShow('info', d, 0);
-});
 function tryText(tr){ var a = armOf(tr.a); return tr.len === 'l' && a.l ? a.l : tr.alt && a.alt ? a.alt : a.t; }
 function tryCard(af, e, arm){
  var d = document.createElement('div'), hd = '<span>a small experiment</span>'; d.className = 'try';
@@ -872,6 +915,418 @@ function paintTryAsk(){
 }
 function paintExp(){ document.getElementById('expBtn').textContent = expOn() ? 'Experiment on' : 'Experiment off'; }
 document.getElementById('expBtn').addEventListener('click', function(){ store.set('en-exp', expOn() ? '0' : '1'); paintExp(); paintTryAsk(); toast(expOn() ? 'after a low check-in, one small thing at random' : 'experiment paused'); });
+// ── the spectrum ─────────────────────────────────────────────────────
+// Where on the overwhelm map, a short skill for it, and where afterwards. Each visit is one event:
+// what was offered and in what order, how it was chosen and at what odds, planned and actual time,
+// the reading before, right after, and once more later. Events sit beside the check-ins in the log.
+var LV = ['not overwhelmed', 'small', 'medium', 'very', 'shut down'], LVC = ['--mint', '--ice', '--gold', '--rose', '--violet'];
+var LVP = ['a good stretch', 'small overwhelm', 'medium overwhelm', 'very overwhelmed', 'shut down'];
+var POLICY = 2, CTL_P = { 1:.25, 2:.2 }, FOLLOW = 15, ACTIVE = 6, ROT = 15;
+// plain default signs; her own wording comes from spectrum.json in the private log repo
+var SIGNS0 = [
+ ['light', 'playful', 'creative', 'grateful', 'no tension'],
+ ['losing the thread', 'distractible', 'frustrated', 'ignoring the clock', 'leaning in'],
+ ['stomach', 'chest tight', 'restless', 'picking', 'stressed thoughts', 'not eating or drinking'],
+ ['sharp stomach', 'clenching', 'dark thoughts', 'anger', 'shallow breath', 'crying', 'shaking'],
+ ['drained', 'checked out', 'numbing', 'sleeping a lot', 'cannot get up', 'frozen']];
+// ph: [words, seconds, 1 gather or 0 release], r rounds. open: no fixed end, about that many seconds. nd: never dealt, only chosen.
+// the order is the order skills come into the dealt rotation.
+// ev: 2 tested in trials, 1 some evidence, 0 worth a try.
+var SKILLS0 = [
+ { k:'push', f:'body', n:'wall push', lv:[1,2,3], ev:1, how:'push hard into a wall for five seconds, then shake it out. three rounds.', ph:[['push', 5, 1], ['shake it out', 5, 0]], r:3 },
+ { k:'sigh', f:'breath', n:'sighing breath', lv:[1,2,3], ev:2, how:'breathe in through the nose, top it up with a second sip, then one long sigh out. seven rounds.', ph:[['in', 2, 1], ['top it up', 1, 1], ['long sigh out', 6, 0]], r:7 },
+ { k:'pmr', f:'body', n:'muscle release', lv:[2,3], ev:2, scene:'body', how:'squeeze one part hard, then let it go: hands, arms, shoulders, face, belly, legs. tap a part of the figure to go straight to it.', ph:[['squeeze your hands', 5, 1], ['let go', 10, 0], ['tighten your arms', 5, 1], ['let go', 10, 0], ['shoulders up to your ears', 5, 1], ['let go', 10, 0], ['scrunch your face', 5, 1], ['let go', 10, 0], ['pull your belly in', 5, 1], ['let go', 10, 0], ['tighten your legs', 5, 1], ['let go', 10, 0]] },
+ { k:'cold', f:'sense', n:'cold water', lv:[2,3], ev:0, how:'cold water over your hands for a minute. or hold ice, or put it on your neck.', ph:[['cold on your hands or neck', 60, 1]] },
+ { k:'hands', f:'body', n:'hands and light', lv:[2,3], ev:1, scene:'light', how:'hands with some pressure where it aches. then let light fill your body. tap the figure where your hands are.', ph:[['hands where it aches, some pressure', 30, 1], ['light, in your favourite colour', 50, 0], ['let it reach everywhere', 40, 0]] },
+ { k:'press', f:'body', n:'something heavy', lv:[2,3,4], ev:1, how:'a heavy blanket on your lap or shoulders, or wrap your arms round yourself and squeeze.', open:300, cue:'heavy and held' },
+ { k:'safe', f:'image', n:'safe place', lv:[2,3], ev:0, scene:'place', how:'go to the place where nothing is asked of you. eyes closed, or stay in this one and touch the sky or the water.', ph:[['go there', 30, 0], ['what do you see', 40, 0], ['what do you hear', 40, 0], ['what is the air like', 40, 0], ['stay a little', 30, 0]] },
+ { k:'bilat', f:'music', n:'bilateral music', lv:[2,3], ev:0, how:'headphones on. music that moves from ear to ear.', open:300, cue:'left, right, left' },
+ { k:'fidget', f:'sense', n:'fidget', lv:[1,2], ev:0, how:'something for your hands. carry on with what you were doing.', open:180, cue:'hands busy' },
+ { k:'gum', f:'sense', n:'strong gum', lv:[1,2], ev:0, how:'a piece with real flavour. carry on with what you were doing.', open:300, cue:'chew' },
+ { k:'create', f:'make', n:'make something', lv:[0,1,2], ev:1, how:'ten minutes on one small, complicated thing. rough on purpose. stop when the time is up.', open:600, cue:'make the thing' },
+ { k:'breath', f:'breath', n:'slow breath', lv:[1,2,3], ev:2, how:'in for four, a soft pause for two, out for six. six rounds, five breaths a minute.', ph:[['in', 4, 1], ['hold, softly', 2, 1], ['out', 6, 0]], r:6 },
+ { k:'sour', f:'sense', n:'sour candy', lv:[2,4], ev:0, how:'the sourest one you have. stay with it all the way through.', ph:[['all the way through the sour', 60, 1]] },
+ { k:'hum', f:'voice', n:'hum or sing', lv:[2,3,4], ev:1, how:'long low hums on the out-breath, or a song you know by heart.', open:120, cue:'hum it out' },
+ { k:'brk', f:'move', n:'move break', lv:[1,2,4], ev:2, how:'stand up and move for two minutes. stairs, a lap, a stretch, a dance.', ph:[['up, and move', 120, 1]] },
+ { k:'out', f:'move', n:'outside air', lv:[1,4], ev:1, how:'two minutes outside, or at an open window, in daylight if there is any.', ph:[['outside, or at the open window', 120, 0]] },
+ { k:'tiny', f:'start', n:'five minutes of it', lv:[4], ev:0, how:'pick the smallest piece of the thing. do only the first five minutes. you may stop when it ends.', ph:[['only the first five minutes', 300, 1]] },
+ { k:'rest', f:'rest', n:'real rest', lv:[4], ev:1, how:'ten minutes lying down, eyes closed, no screen. this counts as doing something.', ph:[['eyes closed. nothing to do', 600, 0]] },
+ { k:'rock', f:'body', n:'slow rocking', lv:[2,3], ev:1, how:'rock or sway slowly, sitting or standing, about one sway every few seconds.', open:300, cue:'slow, side to side' },
+ { k:'jaw', f:'body', n:'jaw and hands', lv:[2,3], ev:0, how:'unclench your jaw, open your hands, shake them out, let your shoulders drop.', ph:[['jaw loose', 15, 0], ['open your fists wide', 10, 1], ['shake out your hands', 15, 0], ['shoulders down', 10, 0]] },
+ { k:'dive', f:'sense', n:'cold face', lv:[3], ev:1, how:'a cold wet cloth over eyes and cheeks. hold your breath while it is on. three rounds. skip this one with a heart condition.', ph:[['breathe', 8, 0], ['cold on your face, hold', 15, 1]], r:3 },
+ { k:'scent', f:'sense', n:'a scent', lv:[2,3,4], ev:1, how:'lavender or a smell you love to settle. mint to wake up. slow breaths through the nose.', ph:[['breathe it in, slowly', 60, 0]] },
+ { k:'name', f:'mind', n:'name it', lv:[1,2], ev:1, how:'say what this is, out loud, in a few plain words. "this is ..."', ph:[['say it: this is ...', 30, 0]] },
+ { k:'dist', f:'mind', n:'by your own name', lv:[2], ev:2, how:'talk to yourself by name, as you would to a friend. what is going on, and what would you tell her?', ph:[['use your name. what is going on?', 30, 0], ['what would you tell a friend?', 30, 0]] },
+ { k:'park', f:'mind', n:'park the threads', lv:[1], ev:1, how:'write every open thread down. circle one. the rest are parked, not lost.', open:120, cue:'all of them, on paper' },
+ { k:'ifthen', f:'mind', n:'one if-then', lv:[1], ev:1, how:'one sentence: "if I catch myself drifting, then I ..." say it once, out loud.', ph:[['if I drift, then I ...', 40, 0]] },
+ { k:'noise', f:'sense', n:'steady noise', lv:[1], ev:1, how:'pink or white noise in headphones while you work.', open:600, cue:'one thing, with the noise on' },
+ { k:'far', f:'rest', n:'look far away', lv:[1,2], ev:0, how:'eyes off the screen. find the furthest thing you can see and rest on it.', ph:[['the furthest thing you can see', 20, 0]] },
+ { k:'fact', f:'mind', n:'write it down', lv:[2], ev:1, how:'write the thought down, just as it is. nothing else to do with it.', open:120, cue:'the thought, on paper' },
+ { k:'room', f:'move', n:'change rooms', lv:[3,4], ev:0, how:'leave the screen where it is. another room, or lie down, for three minutes.', ph:[['away from the screen', 180, 0]] },
+ { k:'shower', f:'sense', n:'warm water', lv:[4], ev:0, how:'a warm shower, or warm water over your hands and face.', open:300, cue:'warm water' },
+ { k:'song', f:'music', n:'one song', lv:[0,4], ev:1, how:'one song you love, start to finish. move if it moves you.', open:210, cue:'the whole song' },
+ { k:'reach', f:'people', n:'reach someone', lv:[0,4], ev:0, how:'a heart or one line to someone you like.', open:60, cue:'one line is enough' },
+ { k:'savor', f:'good', n:'savour it', lv:[0], ev:2, how:'stay with the good thing for a moment. where is it in your body?', ph:[['stay with the good thing', 45, 0]] },
+ { k:'thanks', f:'good', n:'one thank-you', lv:[0], ev:1, how:'write down one thing you are glad of, and why.', open:60, cue:'one thing, and why' },
+ { k:'share', f:'people', n:'tell someone', lv:[0], ev:1, how:'tell one person the good thing.', open:60, cue:'tell them' },
+ { k:'sipbite', f:'fuel', nd:1, n:'water and a bite', lv:[1,2,4], ev:0, how:'a glass of water and a few bites of something with protein.', open:90, cue:'drink, then eat' },
+ { k:'near', f:'people', nd:1, n:'near someone', lv:[3,4], ev:0, how:'sit near someone you trust. no talking needed.', open:300, cue:'just near' }];
+var EVW = ['worth a try', 'some evidence', 'tested in trials'];
+function prof(){ try { var p = JSON.parse(store.get('en-prof') || 'null'); return p && typeof p === 'object' ? p : {}; } catch(e){ return {}; } }
+function signsOf(lv){ var p = prof().signs; return p && Array.isArray(p[lv]) && p[lv].length ? p[lv] : SIGNS0[lv]; }
+function skills(){ var x = (prof().skills || []).filter(function(s){ return s && s.k && s.n && Array.isArray(s.lv) && (s.open || s.ph) && !SKILLS0.some(function(o){ return o.k === s.k; }); }); return SKILLS0.concat(x); }
+function skillOf(k){ return skills().filter(function(s){ return s.k === k; })[0]; }
+function planOf(s){ if (s.open) return s.open; var n = 0; s.ph.forEach(function(p){ n += p[1]; }); return n * (s.r || 1); }
+function clock(s){ s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + pad(s % 60); }
+function durW(s){ s = Math.round(s); return s < 60 ? s + ' s' : +(s / 60).toFixed(s % 60 >= 15 && s < 300 ? 1 : 0) + ' min'; }
+function rnd01(){ try { var u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] / 4294967296; } catch(_){ return Math.random(); } }
+function rgbOf(n){ var h = css(n); return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)]; }
+function lvOf(x){ return Math.min(4, Math.max(0, Math.floor(x * 5))); }
+
+var _ev = null;
+function readEv(){ if (_ev) return _ev; try { var a = JSON.parse(store.get('en-ev') || '[]'); _ev = Array.isArray(a) ? a : []; } catch(e){ _ev = []; } return _ev; }
+function writeEv(a){ a.sort(byAt); _ev = a; if (!store.set('en-ev', JSON.stringify(a))) toast('not saved: storage is full or blocked'); }
+function okEv(e){ return !!e && typeof e.t === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(e.t) && (e.k === 'sk' || e.k === 'ow') && typeof e.e !== 'number'; }
+function mergeEv(rem){ var loc = readEv(), seen = {}, n = 0; loc.forEach(function(e){ seen[e.k + e.t] = e; });
+ rem.forEach(function(e){ var m = seen[e.k + e.t]; if (!m){ loc.push(e); seen[e.k + e.t] = e; n++; } else ['post', 'f'].forEach(function(k){ if (m[k] == null && e[k] != null){ m[k] = e[k]; n++; } }); });
+ if (n) writeEv(loc); return n; }
+function saveEv(e){ var a = readEv(); if (a.indexOf(e) < 0) a.push(e); writeEv(a); markDirty(); ghPush(1); }
+
+// the map itself: one strip of weather, calm on the left, storm on the right, fog at the far end. drag or tap to say where you are.
+function owStrip(c, onSet){
+ var x = c.getContext('2d'), W = 0, H = 0, sel = null, ghost = null, live = true, N = 380, P = [], seed = 11, cols = LVC.map(rgbOf);
+ function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+ for (var i = 0; i < N; i++) P.push({ u:rnd(), v:rnd(), a:rnd() * 6.283, b:rnd() * 6.283, k:rnd() });
+ var A = [9, 10, 13, 20, 2.5], F = [.5, 1.3, 2.9, 6.2, .18], S = [0, .12, .45, 1, 0], AL = [.7, .78, .85, .95, .42], SINK = [0, 0, 0, 0, 1];
+ function mix(arr, z){ var i = Math.floor(z), f = z - i; return i >= 4 ? arr[4] : arr[i] + (arr[i + 1] - arr[i]) * f; }
+ function size(){ W = c.clientWidth; H = c.clientHeight; var r = dpr(); c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); x.fillStyle = '#0a0118'; x.fillRect(0, 0, W, H); }
+ function frame(now){
+  if (!live) return; if (!c.isConnected){ live = false; return; }
+  if (c.clientWidth !== W) size();
+  var t = now / 1000; x.fillStyle = 'rgba(10,1,24,.2)'; x.fillRect(0, 0, W, H);
+  for (var i = 0; i < N; i++){
+   var p = P[i], z = Math.max(0, Math.min(4, p.u * 5 - .5)), zi = Math.min(3, Math.floor(z)), zf = z - zi, a = mix(A, z), f = mix(F, z), s = mix(S, z), sk = mix(SINK, z);
+   var c0 = cols[zi], c1 = cols[zi + 1], cr = c0[0] + (c1[0] - c0[0]) * zf | 0, cg = c0[1] + (c1[1] - c0[1]) * zf | 0, cb = c0[2] + (c1[2] - c0[2]) * zf | 0;
+   var hy = (p.v * (1 - sk) + (.62 + .36 * p.v) * sk) * H;
+   var px = p.u * W + a * (Math.sin(t * f + p.a) + s * .55 * Math.sin(t * f * 3.7 + p.b)), py = hy + a * (Math.cos(t * f * .9 + p.b) + s * .55 * Math.cos(t * f * 4.3 + p.a));
+   var near = sel === null ? .55 : Math.max(0, 1 - Math.abs(p.u - sel) / .14), al = mix(AL, z) * (sel === null ? .6 : .34 + .66 * near), sz = near > .6 && sel !== null ? 2.4 : 1.5;
+   x.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + al.toFixed(2) + ')'; x.fillRect(px, py, sz, sz);
+  }
+  if (ghost !== null){ x.strokeStyle = 'rgba(240,234,255,.5)'; x.setLineDash([2, 5]); x.lineWidth = 1; x.beginPath(); x.moveTo(ghost * W, 8); x.lineTo(ghost * W, H - 8); x.stroke(); x.setLineDash([]); }
+  if (sel !== null){ var lv = lvOf(sel), cc = cols[lv], wob = [2, 3, 5, 9, 1][lv]; dotStar(x, sel * W + Math.sin(t * F[lv] * 2) * wob * .4, H / 2 + Math.cos(t * F[lv] * 1.7) * wob, 15, t * (lv === 4 ? .05 : .5), 'rgb(' + cc.join(',') + ')', 1); }
+  requestAnimationFrame(frame);
+ }
+ function pt(e){ var r = c.getBoundingClientRect(); set(Math.max(.01, Math.min(.99, (e.clientX - r.left) / r.width)), true); }
+ function set(v, tell){ var was = sel === null ? -1 : lvOf(sel); sel = v; if (tell){ if (navigator.vibrate && lvOf(v) !== was) navigator.vibrate(5); onSet(v); } }
+ var down = false;
+ c.addEventListener('pointerdown', function(e){ down = true; try { c.setPointerCapture(e.pointerId); } catch(_){} pt(e); });
+ c.addEventListener('pointermove', function(e){ if (down) pt(e); });
+ c.addEventListener('pointerup', function(){ down = false; }); c.addEventListener('pointercancel', function(){ down = false; });
+ size(); requestAnimationFrame(frame);
+ return { set:set, ghost:function(v){ ghost = v; }, stop:function(){ live = false; } };
+}
+
+// a guided run of one skill: a ring that gathers on the effort and lets go on the release, timed off the wall clock
+var actx = null;
+function blip(f, d){ if (store.get('en-snd') === '0') return; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); var o = actx.createOscillator(), g = actx.createGain(), n = actx.currentTime; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.1, n + .03); g.gain.exponentialRampToValueAtTime(.0001, n + d); o.connect(g); g.connect(actx.destination); o.start(n); o.stop(n + d + .05); } catch(_){} }
+var ses = (function(){
+ var box = document.getElementById('ses'), c = document.getElementById('sesC'), x = c.getContext('2d'), word = document.getElementById('sesWord'), sub = document.getElementById('sesSub'), btn = document.getElementById('sesEnd');
+ var N = 640, P = [], seed = 3, on = false, W = 0, H = 0, t0 = 0, sk = null, seq = null, starts = [], total = 0, idx = -1, rang = false, sc = 1, thick = .3, rgb = [189,166,255], cb = null, wl = null, tR = 0;
+ var FIG = null, ST = [], FF = [], org = [0, .36], rip = [], lan = [], lastRip = 0, MINT = [33,246,188], taps = 0;
+ function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+ for (var i = 0; i < N; i++) P.push({ a:rnd() * 6.283, k:rnd(), j:rnd() * 6.283 });
+ for (i = 0; i < 150; i++) ST.push({ u:rnd(), v:rnd(), k:rnd(), j:rnd() * 6.283 });
+ for (i = 0; i < 26; i++) FF.push({ u:.08 + rnd() * .84, v:rnd(), k:rnd(), j:rnd() * 6.283 });
+ // a figure made of points, in six parts that can each tighten and let go: hands, arms, shoulders, face, belly, legs
+ function fig(){
+  if (FIG) return FIG; var pts = [];
+  function blob(g, cx, cy, rx, ry, n){ for (var q = 0; q < n; q++){ var a = rnd() * 6.283, d = Math.sqrt(rnd()); pts.push({ g:g, x:cx + Math.cos(a) * rx * d, y:cy + Math.sin(a) * ry * d, cx:cx, cy:cy, k:rnd(), j:rnd() * 6.283 }); } }
+  function limb(g, x1, y1, x2, y2, w, n){ for (var q = 0; q < n; q++){ var t = rnd(), a = rnd() * 6.283, d = Math.sqrt(rnd()) * w; pts.push({ g:g, x:x1 + (x2 - x1) * t + Math.cos(a) * d, y:y1 + (y2 - y1) * t + Math.sin(a) * d, cx:(x1 + x2) / 2, cy:(y1 + y2) / 2, k:rnd(), j:rnd() * 6.283 }); } }
+  blob(3, 0, .085, .068, .082, 120); limb(2, 0, .165, 0, .215, .026, 22); limb(2, -.185, .235, .185, .235, .046, 140);
+  blob(4, 0, .33, .145, .085, 130); blob(4, 0, .455, .13, .1, 170);
+  [-1, 1].forEach(function(s){ limb(1, s * .225, .25, s * .265, .42, .034, 70); limb(1, s * .265, .42, s * .295, .575, .029, 60); blob(0, s * .305, .625, .034, .046, 60);
+   limb(5, s * .08, .56, s * .098, .765, .05, 115); limb(5, s * .098, .765, s * .104, .955, .04, 95); blob(5, s * .118, .982, .05, .018, 26); });
+  FIG = pts; return pts;
+ }
+ function geo(){ var s = Math.min(H * .56, W * 1.35); return { s:s, x0:W / 2, y0:(H - s) / 2 + 4 }; }
+ function size(){ W = innerWidth; H = innerHeight; var r = dpr(); c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); }
+ function cue(kind){ blip(kind === 2 ? 880 : kind ? 587 : 392, kind === 2 ? 1.2 : .5); if (kind === 2) setTimeout(function(){ blip(1175, 1.4); }, 180); if (navigator.vibrate) navigator.vibrate(kind === 2 ? [40, 60, 40] : 12); }
+ function ring(el, kind, frac){
+  var tt = kind === 1 ? .07 : .3; thick += (tt - thick) * .09;
+  var cx = W / 2, cy = H / 2, R = Math.min(W, H, 520) * .33, Ro = R * 1.32, col = rgb.join(',');
+  x.lineWidth = 1; x.strokeStyle = 'rgba(189,166,255,.14)'; x.beginPath(); x.arc(cx, cy, Ro, 0, 6.2832); x.stroke();
+  x.lineWidth = 2; x.lineCap = 'round'; x.strokeStyle = 'rgba(' + col + ',.9)'; x.beginPath(); x.arc(cx, cy, Ro, -1.5708, -1.5708 + frac * 6.2832); x.stroke();
+  for (var q = 0; q < N; q++){ var p = P[q], rr = R * sc * (1 + (p.k - .5) * thick) + Math.sin(el * 1.3 + p.j) * 3, an = p.a + el * (.06 + p.k * .07);
+   x.fillStyle = 'rgba(' + col + ',' + (.2 + .7 * p.k * (kind === 1 ? 1 : .8)).toFixed(2) + ')'; x.fillRect(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, p.k > .8 ? 2.2 : 1.6, p.k > .8 ? 2.2 : 1.6); }
+ }
+ // the part being worked pulls in tight and trembles; on the let-go it loosens and turns mint, and stays lit
+ function body(el, i, kind, u){
+  var g = Math.floor(i / 2), G = geo(), F = fig();
+  for (var q = 0; q < F.length; q++){ var p = F[q], s = p.g < g ? 2 : p.g > g ? 0 : kind === 1 ? 1 : 3, k = s === 1 ? sc : s === 3 ? sc + .05 * u : 1, tr = s === 1 ? 1.4 : 0;
+   var sx = G.x0 + (p.cx + (p.x - p.cx) * k) * G.s + Math.sin(el * .9 + p.j) * 1.1 + (tr ? Math.sin(el * 41 + p.j * 3) * tr : 0), sy = G.y0 + (p.cy + (p.y - p.cy) * k) * G.s + Math.cos(el * .8 + p.j) * 1.1 + (tr ? Math.cos(el * 37 + p.j * 5) * tr : 0), col, al, sz = 1.6;
+   if (s === 0){ col = [189,166,255]; al = .2 + .24 * p.k; }
+   else if (s === 1){ col = rgb; al = .5 + .5 * p.k; sz = 2.2; }
+   else if (s === 3){ col = [rgb[0] + (MINT[0] - rgb[0]) * u | 0, rgb[1] + (MINT[1] - rgb[1]) * u | 0, rgb[2] + (MINT[2] - rgb[2]) * u | 0]; al = .45 + .45 * p.k; sz = 2; }
+   else { col = MINT; al = (.26 + .34 * p.k) * (.82 + .18 * Math.sin(el * .7 + p.j)); }
+   x.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + al.toFixed(2) + ')'; x.fillRect(sx, sy, sz, sz); }
+ }
+ // light from where the hands are, spreading out through the figure in every colour
+ function light(el, i, u){
+  var G = geo(), F = fig(), rad = i === 0 ? .07 + .015 * Math.sin(el * 2) : i === 1 ? .07 + .5 * u : .57 + .75 * u;
+  for (var q = 0; q < F.length; q++){ var p = F[q], dx = p.x - org[0], dy = p.y - org[1], d = Math.sqrt(dx * dx + dy * dy), lit = d < rad;
+   var sx = G.x0 + p.x * G.s + Math.sin(el * .9 + p.j) * 1.2, sy = G.y0 + p.y * G.s + Math.cos(el * .8 + p.j) * 1.2;
+   if (lit){ var edge = Math.max(0, 1 - (rad - d) / .09); x.fillStyle = 'hsla(' + ((d * 620 - el * 46) % 360 + 360) % 360 + ',92%,' + (66 + 14 * edge) + '%,' + (.5 + .45 * p.k).toFixed(2) + ')'; x.fillRect(sx, sy, 2 + edge, 2 + edge); }
+   else { x.fillStyle = 'rgba(189,166,255,' + (.13 + .18 * p.k).toFixed(2) + ')'; x.fillRect(sx, sy, 1.6, 1.6); } }
+  var hx = G.x0 + org[0] * G.s, hy = G.y0 + org[1] * G.s; dotStar(x, hx, hy, 13 + Math.sin(el * 2) * 1.5, el * .3, '#f0eaff', .9);
+ }
+ // a quiet lake at night that fills in as the prompts go: hills, then moon and stars, then ripples, then fireflies, then the sky lights
+ function place(el, i){
+  var now = Date.now(), hz = H * .6, a0 = Math.min(1, el / 7), since = function(n){ return i >= n ? Math.min(1, (el - starts[n]) / 10) : 0; }, mA = since(1), fA = since(3), uA = i >= 4 ? since(4) : fA * .3;
+  var sA = .14 * a0 + .86 * mA, mx = W * .72, my = H * .2, mr = Math.min(W, H) * .065, q;
+  for (q = 0; q < ST.length; q++){ var s = ST[q]; x.fillStyle = 'rgba(240,234,255,' + (sA * (.3 + .7 * (.5 + .5 * Math.sin(el * (.4 + s.k) + s.j)))).toFixed(2) + ')'; x.fillRect(s.u * W, s.v * hz * .92, s.k > .85 ? 2 : 1.3, s.k > .85 ? 2 : 1.3); }
+  if (uA > 0) for (var b = 0; b < 3; b++){ var ac = b === 1 ? [134,203,254] : b === 2 ? [189,166,255] : MINT; for (q = 0; q < 96; q++){ var ax = q / 95 * W, ay = H * (.11 + .06 * b) + Math.sin(q * .09 + el * .22 + b * 2) * H * .035 + Math.sin(q * .031 - el * .12 + b) * H * .03;
+   x.fillStyle = 'rgba(' + ac.join(',') + ',' + (uA * (.1 + .22 * (.5 + .5 * Math.sin(q * .2 + el * .55 + b)))).toFixed(2) + ')'; x.fillRect(ax, ay, 2, 16 + 12 * Math.sin(q * .15 + el * .4 + b)); } }
+  if (mA > 0){ var gr = x.createRadialGradient(mx, my, 0, mx, my, mr * 3.4); gr.addColorStop(0, 'rgba(255,211,107,' + (.3 * mA).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(255,211,107,0)'); x.fillStyle = gr; x.fillRect(mx - mr * 3.4, my - mr * 3.4, mr * 6.8, mr * 6.8); x.globalAlpha = mA; x.fillStyle = '#ffe9b0'; x.beginPath(); x.arc(mx, my, mr, 0, 6.2832); x.fill(); x.globalAlpha = 1; }
+  x.globalAlpha = a0; var HC = ['#1d1142', '#170c36', '#11082b'], HB = [.13, .085, .04];
+  for (var L = 0; L < 3; L++){ x.fillStyle = HC[L]; x.beginPath(); x.moveTo(0, hz + 1); for (var X = 0; X <= W + 8; X += 8) x.lineTo(X, hz - H * HB[L] + Math.sin(X * .011 * (L + 1) + L * 2.1) * H * .03 + Math.sin(X * .027 + L) * H * .012); x.lineTo(W, hz + 1); x.closePath(); x.fill(); }
+  x.fillStyle = '#0d0522'; x.fillRect(0, hz, W, H - hz); x.globalAlpha = 1;
+  for (q = 0; q < 28; q++){ var yy = hz + 5 + q * (H * .9 - hz) / 28;
+   if (mA > 0){ var w = (7 + q * 2.3) * (.55 + .45 * Math.sin(el * 1.1 + q * .9)); x.fillStyle = 'rgba(255,211,107,' + (.5 * mA * (1 - q / 32)).toFixed(2) + ')'; x.fillRect(mx - w / 2 + Math.sin(el * .7 + q) * 3, yy, w, 1.5); }
+   var s2 = ST[q * 3]; x.fillStyle = 'rgba(134,203,254,' + (a0 * (.08 + .1 * Math.sin(el * .8 + s2.j))).toFixed(2) + ')'; x.fillRect(s2.u * W, yy + 3, 14 + s2.k * 26, 1); }
+  if (i >= 2 && now - lastRip > 3400){ lastRip = now; rip.push({ x:W * (.12 + Math.random() * .76), y:hz + 24 + Math.random() * (H * .86 - hz - 24), t:now }); }
+  rip = rip.filter(function(r){ return now - r.t < 6000; });
+  rip.forEach(function(r){ var a = (now - r.t) / 1000; for (var n = 0; n < 3; n++){ var rr = (a - n * .7) * 24; if (rr > 0){ x.strokeStyle = 'rgba(134,203,254,' + (.5 * (1 - a / 6)).toFixed(2) + ')'; x.lineWidth = 1; x.beginPath(); x.ellipse(r.x, r.y, rr * 1.7, rr * .42, 0, 0, 6.2832); x.stroke(); } } });
+  if (fA > 0) for (q = 0; q < FF.length; q++){ var f = FF[q], fx = W * (f.u + .07 * Math.sin(el * .21 * (.5 + f.k) + f.j)), fy = H * (.3 + .36 * f.v + .05 * Math.cos(el * .17 + f.j * 2)), gl = Math.pow(.5 + .5 * Math.sin(el * (.8 + f.k) + f.j), 2) * fA;
+   x.fillStyle = 'rgba(255,211,107,' + (.18 * gl).toFixed(2) + ')'; x.beginPath(); x.arc(fx, fy, 6, 0, 6.2832); x.fill(); x.fillStyle = 'rgba(255,233,176,' + gl.toFixed(2) + ')'; x.fillRect(fx - 1.2, fy - 1.2, 2.4, 2.4); }
+  lan.forEach(function(l){ var a = (now - l.t) / 1000, lx = l.x + Math.sin(a * .6 + l.j) * 14, ly = l.y - a * 11, al = Math.min(1, a * 3) * Math.max(0, 1 - a / 26); if (al <= 0 || ly < -20) return; dotStar(x, lx, ly, 9, a * .4 + l.j, 'rgb(' + rgb.join(',') + ')', al); });
+ }
+ function frame(){
+  if (!on) return;
+  var el = (Date.now() - t0) / 1000, label, note, kind, frac, i = 0, u = 0;
+  if (seq){
+   if (el >= total){ end(1); return; }
+   while (i < seq.length - 1 && el >= starts[i + 1]) i++;
+   if (i !== idx){ idx = i; cue(seq[i][2]); }
+   label = seq[i][0]; kind = seq[i][2]; frac = el / total; u = (el - starts[i]) / seq[i][1];
+   var per = sk.ph.length, rounds = sk.r || 1, left = Math.ceil(starts[i] + seq[i][1] - el);
+   note = seq.length > 1 ? left + '<i>' + (rounds > 1 ? 'round ' + (Math.floor(i / per) + 1) + ' of ' + rounds : clock(total - el) + ' left') + '</i>' : clock(total - el);
+  } else {
+   if (el >= total && !rang){ rang = true; cue(2); }
+   label = sk.cue || sk.n; kind = -1; frac = Math.min(1, el / total);
+   note = clock(el) + '<i>' + (rang ? 'that is the time. done whenever you like.' : 'about ' + durW(total)) + '</i>';
+  }
+  var tg = sk.scene === 'body' ? (kind === 1 ? .78 : 1) : kind === 1 ? .7 : kind === 0 ? 1 : .86 + .1 * Math.sin(el * .7);
+  sc += (tg - sc) * .09;
+  if (word.textContent !== label) word.textContent = label; if (sub.innerHTML !== note) sub.innerHTML = note;
+  x.clearRect(0, 0, W, H);
+  if (sk.scene === 'body') body(el, i, kind, u); else if (sk.scene === 'light') light(el, i, u); else if (sk.scene === 'place') place(el, i); else ring(el, kind, frac);
+  if (sk.scene){ x.fillStyle = 'rgba(189,166,255,.14)'; x.fillRect(0, H - 2, W, 2); x.fillStyle = 'rgb(' + rgb.join(',') + ')'; x.fillRect(0, H - 2, W * frac, 2); }
+  requestAnimationFrame(frame);
+ }
+ function end(done){
+  if (!on) return; on = false; var el = (Date.now() - tR) / 1000; if (seq && done) el = Math.min(el, total);
+  if (done && seq) cue(2);
+  box.classList.remove('show'); if (wl){ try { wl.release(); } catch(_){} wl = null; }
+  var f = cb; cb = null; if (f) f({ dur:Math.round(el), done:done ? 1 : 0, taps:taps });
+ }
+ // the scenes answer a touch: a part of the body to go to, where the light starts, a ripple or a rising star
+ c.addEventListener('pointerdown', function(e){
+  if (!on || !sk.scene) return; var px = e.clientX, py = e.clientY; taps++;
+  if (sk.scene === 'place'){ if (py > H * .6) rip.push({ x:px, y:py, t:Date.now() }); else { lan.push({ x:px, y:py, t:Date.now(), j:Math.random() * 6.283 }); if (lan.length > 40) lan.shift(); } return; }
+  var G = geo(), F = fig(), best = null, bd = 34 * 34; for (var q = 0; q < F.length; q++){ var dx = G.x0 + F[q].x * G.s - px, dy = G.y0 + F[q].y * G.s - py, d = dx * dx + dy * dy; if (d < bd){ bd = d; best = F[q]; } }
+  if (!best) return; if (navigator.vibrate) navigator.vibrate(6);
+  if (sk.scene === 'body'){ t0 = Date.now() - starts[best.g * 2] * 1000; idx = -1; } else org = [best.x, best.y];
+ });
+ btn.addEventListener('click', function(){ end(seq ? 0 : 1); });
+ addEventListener('resize', function(){ if (on) size(); });
+ document.addEventListener('visibilitychange', function(){ if (on && !document.hidden) requestAnimationFrame(frame); });
+ return { start:function(s, lv, fn){
+  sk = s; cb = fn; seq = null; starts = []; idx = -1; rang = false; sc = 1; thick = .3; total = planOf(s); org = [0, .36]; rip = []; lan = []; lastRip = 0; taps = 0;
+  if (s.ph){ seq = []; var acc = 0; for (var r = 0; r < (s.r || 1); r++) s.ph.forEach(function(p){ seq.push(p); starts.push(acc); acc += p[1]; }); }
+  rgb = rgbOf(LVC[lv]); box.style.setProperty('--lc', css(LVC[lv])); box.classList.toggle('scene', !!s.scene); document.getElementById('sesName').textContent = s.n; btn.textContent = seq ? 'stop early' : 'done'; word.textContent = ''; sub.innerHTML = '';
+  size(); box.classList.add('show'); on = true; t0 = tR = Date.now();
+  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ if (on) wl = l; else l.release(); }, function(){}); } catch(_){}
+  if (!seq) blip(587, .5);
+  requestAnimationFrame(frame);
+ }, on:function(){ return on; } };
+})();
+
+var ow = (function(){
+ var box = document.getElementById('ow'), inn = document.getElementById('owIn'), st = null, strip = null;
+ function h(s){ return esc(s); }
+ function tintLv(lv){ box.style.setProperty('--lc', lv === null ? css('--orchid') : css(LVC[lv])); }
+ function open(preset){ if (ses.on()) return; trayHide(); st = { t0:Date.now(), pre:null, signs:[], preset:preset || null }; box.classList.add('show'); document.documentElement.classList.add('owOn'); field.hide(true); tintLv(null); rate(false); box.scrollTop = 0; }
+ function close(){ if (strip){ strip.stop(); strip = null; } st = null; inn.innerHTML = ''; box.classList.remove('show'); document.documentElement.classList.remove('owOn'); field.hide(false); paintSkills(); skAsk(); }
+ document.getElementById('owX').addEventListener('click', close);
+ function heavy(k){ var n = 0, m = 0; readEv().forEach(function(e){ if (e.k === 'sk' && e.s === k && e.post){ n++; m += e.post.x - e.pre.x; } }); return n >= 3 && m / n >= .15; }
+ function pool(lv){ return skills().filter(function(s){ return s.lv.indexOf(lv) >= 0; }); }
+ // six are in play per level at a time, so each gets enough goes to mean something; one steps aside after ROT showings
+ function active(lv){ var seen = {}; readEv().forEach(function(e){ (e.offer || []).forEach(function(k){ seen[k] = (seen[k] || 0) + 1; }); });
+  var p = pool(lv).filter(function(s){ return !s.nd && !heavy(s.k); }), fresh = p.filter(function(s){ return (seen[s.k] || 0) < ROT; }), done = p.filter(function(s){ return (seen[s.k] || 0) >= ROT; });
+  return fresh.concat(done).slice(0, ACTIVE); }
+
+ // the reading: before (with the signs noticed) and after (just the map, with a mark where it started)
+ function rate(isPost){
+  var cur = null;
+  inn.innerHTML = '<p class="q">' + (isPost ? 'and now?' : 'where are you right now?') + '</p><canvas class="owStrip" id="owStrip" aria-hidden="true"></canvas>'
+   + '<div class="owLv" id="owLv" role="radiogroup" aria-label="overwhelm">' + LV.map(function(n, i){ return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '">' + n + '</button>'; }).join('') + '</div>'
+   + '<div class="word" id="owWord"></div>' + (isPost ? '' : '<p class="k" id="owK"></p><div class="chips" id="owSigns"></div><p class="owMeta" id="owPlan"></p><div class="chips" id="owCtx" hidden><span class="chip" id="owFast">nothing to eat or drink in a while</span></div>')
+   + '<button class="save" id="owGo" type="button" disabled>' + (isPost ? 'save' : 'tap or drag the map') + '</button>' + (isPost ? '' : '<div class="calm"><a id="owLog">just log it</a></div>');
+  var go = document.getElementById('owGo'), wd = document.getElementById('owWord'), t1 = Date.now();
+  function paintSigns(lv){
+   var sb = document.getElementById('owSigns'); if (!sb) return;
+   document.getElementById('owK').textContent = 'anything you notice?'; document.getElementById('owCtx').hidden = false; var pl = lv === 1 ? store.get('en-ifthen') : ''; document.getElementById('owPlan').textContent = pl ? 'your plan: if I drift, then I ' + pl : '';
+   sb.innerHTML = signsOf(lv).map(function(w){ return '<span class="chip' + (st.signs.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + h(w) + '">' + h(w) + '</span>'; }).join('');
+  }
+  function onSet(v){
+   var lv = lvOf(v), ch = !cur || cur.lv !== lv; cur = { lv:lv, x:+v.toFixed(3) }; if (!ch) return;
+   tintLv(lv); wd.textContent = LV[lv]; wd.classList.add('show');
+   Array.prototype.forEach.call(document.querySelectorAll('#owLv button'), function(b, i){ b.classList.toggle('on', i === lv); b.setAttribute('aria-checked', i === lv); });
+   paintSigns(lv); go.disabled = false; go.textContent = isPost ? 'save' : lv === 0 ? 'something to keep it going' : 'something for this';
+  }
+  if (strip) strip.stop(); strip = owStrip(document.getElementById('owStrip'), onSet);
+  document.getElementById('owLv').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) strip.set((+b.dataset.i + .5) / 5, true); });
+  var sb = document.getElementById('owSigns'); if (sb) sb.addEventListener('click', function(e){ var cp = e.target.closest('.chip'); if (!cp) return; var w = cp.dataset.w, i = st.signs.indexOf(w); if (i >= 0) st.signs.splice(i, 1); else { st.signs.push(w); spark(cp, 'body'); } cp.classList.toggle('on', i < 0); });
+  var fs = document.getElementById('owFast'); if (fs) fs.addEventListener('click', function(){ st.fast = !st.fast; fs.classList.toggle('on', !!st.fast); });
+  function take(){ var r = { lv:cur.lv, x:cur.x }; if (!isPost){ if (st.signs.length) r.signs = st.signs.slice(); if (st.fast) r.fast = 1; r.ms = Date.now() - t1; } return r; }
+  go.addEventListener('click', function(){
+   if (!cur) return;
+   if (isPost){ st.ev.post = take(); st.ev.post.m = Math.round((Date.now() - st.endAt) / 1000); st.ev.fd = FOLLOW; saveEv(st.ev); cheer(); return; }
+   st.pre = take();
+   if (st.preset){ var s = skillOf(st.preset); if (s){ st.how = 'all'; ready(s); return; } }
+   // now and then, at the mild levels only, the draw is to wait: the fair comparison for everything else
+   if (expOn() && !quietUntil() && !st.ep && (cur.lv === 1 || cur.lv === 2)){ st.ctl = { p:CTL_P[cur.lv], a:rnd01() < CTL_P[cur.lv] ? 1 : 0 }; if (st.ctl.a){ wait(); return; } }
+   if (cur.lv === 4){ branch(); return; }
+   pick();
+  });
+  var lg = document.getElementById('owLog'); if (lg) lg.addEventListener('click', function(){ if (!cur){ toast('tap the map first'); return; } st.pre = take(); saveEv(base('ow', 'log')); close(); toast('logged.'); });
+ }
+ function base(k, how){ var d = new Date(st.t0), e = { k:k, v:1, pv:POLICY, t:localISO(d), z:-d.getTimezoneOffset(), slot:SLOTS[slotFor(d)], pre:st.pre, how:how }; if (st.ctl) e.ctl = st.ctl; if (st.offer){ e.offer = st.offer; e.pool = st.pool; } if (st.dealt) e.dealt = st.dealt; if (st.ep){ e.ep = st.ep; e.step = st.step; } if (st.pin) e.pin = st.pin; if (st.fix) e.fix = 1; return e; }
+
+ // at shut down, one question first: rest is the answer to tired, a small start is the answer to stuck
+ function branch(){
+  inn.innerHTML = '<p class="q">tired, or stuck?</p><div class="owTwo"><button type="button" data-b="t">tired</button><button type="button" data-b="s">stuck</button><button type="button" data-b="u">not sure</button></div>';
+  inn.querySelector('.owTwo').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; st.pre.br = b.dataset.b; pick(); });
+ }
+ function wait(){
+  inn.innerHTML = '<p class="q">this time, let us just watch.</p><p class="owHow">carry on as you are. in fifteen minutes, tell me where you are.</p><p class="owMeta">now and then, only at small and medium. it is what lets the skills be compared with anything.</p><button class="save" id="owOk" type="button">ok, fifteen minutes</button><div class="calm"><a id="owNo">I would like one now</a></div>';
+  document.getElementById('owOk').addEventListener('click', function(){ var e = base('ow', 'wait'); e.fd = FOLLOW; saveEv(e); close(); toast('see you in fifteen.'); });
+  document.getElementById('owNo').addEventListener('click', function(){ st.ctl.over = 1; pick(); });
+ }
+
+ // three dealt at random from the ones that fit; the order shown is kept
+ function card(s, cls){ return '<button type="button" class="skc' + (cls || '') + '" data-k="' + s.k + '"><b>' + h(s.n) + '</b><em>' + durW(planOf(s)) + '</em><span>' + h(s.how) + '</span></button>'; }
+ function pick(){
+  var lv = st.pre.lv, pl = active(lv), sh = pl.slice();
+  for (var i = sh.length - 1; i > 0; i--){ var j = Math.floor(rnd01() * (i + 1)), t = sh[i]; sh[i] = sh[j]; sh[j] = t; }
+  var three = sh.slice(0, 3), pin = null;
+  if (st.pre.br === 't'){ three = ['rest', 'shower', 'press'].map(skillOf).filter(Boolean); st.fix = 1; }
+  else if (st.pre.fast && (pin = skillOf('sipbite')) && pin.lv.indexOf(lv) >= 0){ three = [pin].concat(sh.slice(0, 2)); st.pin = pin.k; }
+  st.offer = three.map(function(s){ return s.k; }); st.pool = pl.map(function(s){ return s.k; }); st.tPick = Date.now();
+  inn.innerHTML = '<p class="q">' + (lv === 0 ? 'three ways to keep it' : 'three for ' + LVP[lv]) + '</p><div id="owCards">' + three.map(function(s){ return card(s); }).join('') + '</div><div class="calm"><a id="owDeal">deal me one</a>·<a id="owAll">see all</a>·<a id="owNone">not now</a></div>';
+  box.scrollTop = 0;
+  document.getElementById('owCards').addEventListener('click', function(e){ var b = e.target.closest('.skc'); if (!b) return; st.how = 'pick'; st.p = null; ready(skillOf(b.dataset.k)); });
+  document.getElementById('owDeal').addEventListener('click', function(){ var s = pl[Math.floor(rnd01() * pl.length)]; st.how = 'deal'; st.p = +(1 / pl.length).toFixed(4); st.dealt = s.k; ready(s); });
+  document.getElementById('owAll').addEventListener('click', all);
+  document.getElementById('owNone').addEventListener('click', function(){ saveEv(base('ow', 'none')); close(); toast('logged. nothing is a fine answer.'); });
+ }
+ function all(){
+  var lv = st.pre.lv, fit = pool(lv), rest = skills().filter(function(s){ return fit.indexOf(s) < 0; });
+  inn.innerHTML = '<p class="q">all of them</p><p class="k">for ' + LVP[lv] + '</p><div id="owCards">' + fit.map(function(s){ return card(s, ' sm'); }).join('') + '<p class="k" style="margin-top:18px">the others</p>' + rest.map(function(s){ return card(s, ' sm'); }).join('') + '</div>';
+  box.scrollTop = 0;
+  document.getElementById('owCards').addEventListener('click', function(e){ var b = e.target.closest('.skc'); if (!b) return; st.how = 'all'; st.p = null; ready(skillOf(b.dataset.k)); });
+ }
+
+ function ready(s){
+  var url = (prof().links || {})[s.k], snd = store.get('en-snd') !== '0';
+  inn.innerHTML = '<p class="q">' + h(s.n) + '</p><p class="owHow">' + h(s.how) + '</p><p class="owMeta">' + (s.open ? 'about ' + durW(s.open) + ', you say when' : durW(planOf(s))) + (st.how === 'deal' ? ' · dealt' : '') + (url ? '<br><a href="' + h(url) + '" target="_blank" rel="noopener">the video for this one</a>' : '') + '</p>'
+   + (s.k === 'ifthen' ? '<input class="owIf" id="owIf" type="text" placeholder="then I ..." value="' + h(store.get('en-ifthen') || '') + '" autocomplete="off">' : '')
+   + '<button class="save" id="owStart" type="button">start</button><div class="calm"><a id="owDid">already did it</a>·<a id="owSnd">' + (snd ? 'sound on' : 'sound off') + '</a>' + (st.preset ? '' : '·<a id="owBack">back</a>') + '</div>';
+  box.scrollTop = 0;
+  function make(){ var e = base('sk', st.how); e.p = st.how === 'deal' ? st.p : null; e.s = s.k; if (s.f) e.fam = s.f; e.plan = planOf(s); if (st.tPick) e.lat = Date.now() - st.tPick; st.ev = e; return e; }
+  document.getElementById('owStart').addEventListener('click', function(){
+   var e = make(), d = new Date(); e.t1 = localISO(d);
+   ses.start(s, st.pre.lv, function(r){ if (!st) return; e.dur = r.dur; e.done = r.done; if (r.taps) e.taps = r.taps; st.endAt = Date.now(); rate(true); });
+  });
+  document.getElementById('owDid').addEventListener('click', function(){ var e = make(); e.logd = 1; e.done = 1; st.endAt = Date.now(); rate(true); });
+  document.getElementById('owSnd').addEventListener('click', function(){ var on = store.get('en-snd') === '0'; store.set('en-snd', on ? '1' : '0'); this.textContent = on ? 'sound on' : 'sound off'; if (on) blip(587, .4); });
+  var fi = document.getElementById('owIf'); if (fi) fi.addEventListener('input', function(){ var v = fi.value.trim().slice(0, 80); if (v) store.set('en-ifthen', v); else store.del('en-ifthen'); });
+  var bk = document.getElementById('owBack'); if (bk) bk.addEventListener('click', function(){ if (st.how === 'all') all(); else repick(); });
+ }
+ // back to the same three: the deal is not redrawn, so backing out cannot fish for a better hand
+ function repick(){
+  var lv = st.pre.lv;
+  inn.innerHTML = '<p class="q">' + (lv === 0 ? 'three ways to keep it' : 'three for ' + LVP[lv]) + '</p><div id="owCards">' + st.offer.map(function(k){ return card(skillOf(k), st.dealt === k ? ' dealt' : ''); }).join('') + '</div><div class="calm"><a id="owAll">see all</a>·<a id="owNone">not now</a></div>';
+  document.getElementById('owCards').addEventListener('click', function(e){ var b = e.target.closest('.skc'); if (!b) return; st.how = 'pick'; st.p = null; ready(skillOf(b.dataset.k)); });
+  document.getElementById('owAll').addEventListener('click', all);
+  document.getElementById('owNone').addEventListener('click', function(){ saveEv(base('ow', 'none')); close(); toast('logged. nothing is a fine answer.'); });
+ }
+
+ // saved: a burst in the colour of where she landed, the plain numbers, and the count that never resets
+ function cheer(){
+  var e = st.ev, s = skillOf(e.s), all = readEv().filter(function(o){ return o.k === 'sk'; }), mine = all.filter(function(o){ return o.s === e.s; }).length, found = {}; all.forEach(function(o){ found[o.s] = 1; });
+  var d = e.post.x - e.pre.x, mv = e.pre.lv === e.post.lv ? (Math.abs(d) < .03 ? 'still ' + LV[e.post.lv] : d < 0 ? LV[e.post.lv] + ', a little lighter' : LV[e.post.lv] + ', a little heavier') : LV[e.pre.lv] + ' to ' + LV[e.post.lv];
+  tintLv(e.post.lv);
+  inn.innerHTML = '<canvas class="owFx" id="owFx" aria-hidden="true"></canvas><p class="q">' + mv + '.</p><p class="owSum">' + h(s ? s.n : e.s) + (e.dur != null ? ' · ' + (e.dur < 90 ? e.dur + ' s' : clock(e.dur)) : '') + ' · saved<br>' + (mine === 1 ? '<b>first time with this one.</b> ' + Object.keys(found).length + ' of ' + skills().length + ' found.' : 'that is ' + mine + ' times for this one, ' + all.length + ' in all.') + '</p><div class="owTwo"><button type="button" id="owDone">done</button><button type="button" id="owMore">another</button></div>';
+  box.scrollTop = 0; burst(document.getElementById('owFx'), rgbOf(LVC[e.post.lv]), mine === 1);
+  blip(784, .9); setTimeout(function(){ blip(1175, 1.2); }, 140);
+  document.getElementById('owDone').addEventListener('click', close);
+  document.getElementById('owMore').addEventListener('click', function(){ var p = { lv:e.post.lv, x:e.post.x, from:'post' }; st = { t0:Date.now(), pre:p, signs:[], preset:null, ep:e.ep || e.t, step:(e.step || 1) + 1 }; pick(); });
+ }
+ function burst(c, rgb, big){
+  var x = c.getContext('2d'), W = c.clientWidth, H = c.clientHeight, r = dpr(), t0 = performance.now(), n = big ? 34 : 20, S = [];
+  c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0);
+  for (var i = 0; i < n; i++){ var a = Math.random() * 6.283, v = 40 + Math.random() * 150; S.push({ a:a, v:v, r:4 + Math.random() * 9, w:(Math.random() - .5) * 3, d:Math.random() * .25 }); }
+  (function f(now){ if (!c.isConnected) return; var t = (now - t0) / 1000; x.clearRect(0, 0, W, H);
+   S.forEach(function(s){ var u = Math.max(0, t - s.d), k = 1 - Math.exp(-u * 1.6), al = Math.max(.22, 1 - u / 3.2); dotStar(x, W / 2 + Math.cos(s.a) * s.v * k, H / 2 + Math.sin(s.a) * s.v * k * .55 + u * u * 2, s.r, u * s.w + s.a, 'rgb(' + rgb.join(',') + ')', u > 0 ? al : 0); });
+   dotStar(x, W / 2, H / 2, 20 + Math.sin(t * 2) * 1.5, t * .4, 'rgb(' + rgb.join(',') + ')', 1);
+   requestAnimationFrame(f); })(t0);
+ }
+ return { open:open, close:close };
+})();
+document.getElementById('goNow').addEventListener('click', function(){ ow.open(); });
+document.getElementById('goPmr').addEventListener('click', function(){ ow.open('pmr'); });
+document.getElementById('goSafe').addEventListener('click', function(){ ow.open('safe'); });
+
+// later, once: where are you now? the delay was drawn when the skill was saved
+var skSkip = '';
+function skAsk(){
+ if (trayKind && trayKind !== 'ask2') return; if (document.getElementById('ow').classList.contains('show')) return;
+ var a = readEv(), p = null, now = Date.now();
+ for (var i = a.length - 1; i >= 0 && i >= a.length - 4; i--){ var e = a[i]; if (e.f == null && e.fd && (e.k === 'ow' || e.post)){ var due = Math.max(at(e) + e.fd * 6e4, e.t1 ? Date.parse(e.t1) + ((e.dur || 0) + 300) * 1000 : 0); if (now >= due && now <= due + 3 * 36e5 && skSkip !== e.t){ p = e; } break; } }
+ if (!p){ if (trayKind === 'ask2') trayHide(); return; }
+ if (trayKind === 'ask2') return;
+ var d = document.createElement('div'), s = p.s ? skillOf(p.s) : null; d.className = 'try';
+ d.innerHTML = '<span>' + (s ? 'a while after ' + esc(s.n) : 'after the wait') + '</span>how are you now?<div class="lv5">' + LV.map(function(n){ return '<button type="button">' + n + '</button>'; }).join('') + '</div>';
+ Array.prototype.forEach.call(d.querySelectorAll('button'), function(b, lv){ b.addEventListener('click', function(){ p.f = { lv:lv, m:Math.round((Date.now() - at(p)) / 6e4) }; saveEv(p); trayHide(); paintSkills(); toast('thanks.'); }); });
+ document.getElementById('tray').dataset.t2 = p.t; trayShow('ask2', d, 0);
+}
+document.getElementById('trayX').addEventListener('click', function(){ var t = document.getElementById('tray').dataset.t2; if (t) skSkip = t; });
+
+// the shelf of skills on the front page: what has been tried, how often, and the average move once there are enough
+function paintSkills(){
+ var box = document.getElementById('skBox'), stt = document.getElementById('skState'); if (!box) return;
+ var ev = readEv().filter(function(e){ return e.k === 'sk' && e.post; }), by = {}, MIN = 5;
+ ev.forEach(function(e){ (by[e.s] = by[e.s] || []).push(e); });
+ var used = Object.keys(by).sort(function(a, b){ return by[b].length - by[a].length; }), all = skills();
+ stt.textContent = used.length ? used.length + ' of ' + all.length + ' found' : '';
+ var secs = 0; ev.forEach(function(e){ secs += e.dur || 0; });
+ var h = '<p class="lead">' + (ev.length ? '<b>' + ev.length + '</b> ' + (ev.length === 1 ? 'time' : 'times') + ' you reached for something' + (secs >= 60 ? ', <b>' + Math.round(secs / 60) + '</b> minutes in all.' : '.') : 'nothing here yet. the first one is a tap away.') + '</p>';
+ var wk = Date.now() - 7 * 864e5, first = {}, tal = {}; readEv().forEach(function(e){ var sg = e.pre && e.pre.signs; if (sg && sg.length && at(e) >= wk && !first[dayOf(e.t)]){ first[dayOf(e.t)] = 1; sg.forEach(function(w){ tal[w] = (tal[w] || 0) + 1; }); } });
+ var fs = Object.keys(tal).sort(function(a, b){ return tal[b] - tal[a]; }).slice(0, 3); if (fs.length) h += '<p class="foot" style="margin-top:-6px">first signs this week: ' + fs.map(esc).join(', ') + '</p>';
+ used.forEach(function(k){ var s = skillOf(k), a = by[k], n = a.length, m = 0; a.forEach(function(e){ m += (e.post.x - e.pre.x) * 5; }); m /= n;
+  var dots = ''; for (var i = 0; i < Math.min(n, 14); i++) dots += '<i></i>';
+  h += '<div class="wr" data-k="' + esc(k) + '" style="--c:' + css(m <= 0 ? '--mint' : '--violet') + '"><span>' + esc(s ? s.n : k) + '</span><span class="tal">' + dots + '</span><span class="at">' + (n >= MIN ? '<b>' + (m <= 0 ? '−' : '+') + Math.abs(m).toFixed(1) + '</b> steps' : (MIN - n) + ' more to see') + '</span></div>'; });
+ var un = all.filter(function(s){ return !by[s.k]; });
+ if (un.length) h += '<h4>not tried yet</h4><div class="pls">' + un.map(function(s){ return '<button type="button" class="pl" data-k="' + s.k + '">' + esc(s.n) + '</button>'; }).join('') + '</div>';
+ if (used.length) h += '<p class="foot">steps are levels on the map, right after against right before, shown once a skill has ' + MIN + ' goes. the ones you choose on rough days start further out, so the dealt ones and the waits are the fair comparison. that reading is done off the phone.</p>';
+ box.innerHTML = h;
+}
+document.getElementById('skBox').addEventListener('click', function(e){ var b = e.target.closest('[data-k]'); if (b) ow.open(b.dataset.k); });
+
+// her own signs, links and extra skills: one small file in the private log repo, read on sync, never in this page
+function ghProf(c){ return fetch(GH_API + '/repos/' + c.repo + '/contents/spectrum.json', { headers:ghHead(c), cache:'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j || !j.content) return; var p = JSON.parse(b64dec(j.content)); if (p && typeof p === 'object') store.set('en-prof', JSON.stringify(p)); }).catch(function(){}); }
+
 // the same part of day a week back, else yesterday. silent when there is nothing to say.
 function whisper(d){
  var sl = slotFor(d), log = readLog(), f = function(back){ var x = new Date(d); x.setDate(x.getDate() - back); var ds = localISO(x).slice(0,10), m = log.filter(function(e){ return dayOf(e.t) === ds && slotOf(e) === sl; }); return m.length ? { v:m[m.length-1].e, x:x } : null; };
@@ -883,7 +1338,8 @@ function whisper(d){
 // ── save ─────────────────────────────────────────────────────────────
 document.getElementById('save').addEventListener('click', function(){
  if (val === null) return;
- var d = new Date(), e = { t:localISO(d), slot:SLOTS[slotFor(d)], z:-d.getTimezoneOffset(), e:val };
+ var d = new Date(), e = { t:localISO(d), slot:SLOTS[slotFor(d)], z:-d.getTimezoneOffset(), e:val }, an = anchOf(d);
+ e.src = anchDone(an.day)[an.w] ? 'x' : 'a'; if (VIA){ e.via = VIA; VIA = ''; }
  var nt = document.getElementById('jot').value.trim(); if (nt) e.note = nt;
  var dc = picked('drain'), ac = picked('add'), bc = picked('body');
  if (dc.length) e.drainChips = dc; if (ac.length) e.addChips = ac; if (bc.length) e.body = bc;
@@ -1053,7 +1509,8 @@ function paintGlance(log){
  var by = {}; rec.forEach(function(e){ var k = slotName(e); (by[k] = by[k] || []).push(e.e); });
  var parts = SLOTS.filter(function(k){ return by[k] && by[k].length >= 2; }).map(function(k){ var a = by[k]; return k + 's <b>' + (a.reduce(function(x, y){ return x + y; }, 0) / a.length).toFixed(1) + '</b>'; });
  var days = {}; rec.forEach(function(e){ days[dayOf(e.t)] = 1; });
- box.innerHTML = 'last seven days · ' + rec.length + ' check-ins over ' + Object.keys(days).length + ' days' + (parts.length ? ' · ' + parts.join(' · ') : '');
+ var c30 = new Date(); c30.setDate(c30.getDate() - 30); var d30 = {}; log.forEach(function(e){ if (new Date(e.t) >= c30) d30[dayOf(e.t)] = 1; });
+ box.innerHTML = 'last seven days · ' + rec.length + ' check-ins over ' + Object.keys(days).length + ' days' + (parts.length ? ' · ' + parts.join(' · ') : '') + ' · <b>' + Object.keys(d30).length + '</b> of the last 30 days';
 }
 function paintInsight(log){
  var box = document.getElementById('insight'), cut = new Date(); cut.setDate(cut.getDate() - 28);
@@ -1110,7 +1567,7 @@ addEventListener('resize', function(){ paintDial(); paintSky(); });
 
 // ── export ───────────────────────────────────────────────────────────
 document.getElementById('exportBtn').addEventListener('click', function(){
- var b = new Blob([JSON.stringify(readLog(), null, 1)], { type:'application/json' }), u = URL.createObjectURL(b), a = document.createElement('a');
+ var b = new Blob([JSON.stringify(readLog().concat(readEv()), null, 1)], { type:'application/json' }), u = URL.createObjectURL(b), a = document.createElement('a');
  a.href = u; a.download = 'energy-' + todayStr() + '.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); }, 500);
 });
 
@@ -1145,12 +1602,13 @@ function markDirty(){ dirtySeq++; store.set('en-dirty', String(dirtySeq)); }
 function okEntry(e){ return e && typeof e.t === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(e.t) && typeof e.e === 'number'; }
 function strays(){ try { var a = JSON.parse(store.get('en-stray') || '[]'); return Array.isArray(a) ? a : []; } catch(_){ return []; } }
 function merge(remote){
- var loc = readLog(), seen = {}, added = 0, st = []; loc.forEach(function(e){ seen[e.t] = e; });
- (Array.isArray(remote) ? remote : []).forEach(function(e){ if (!okEntry(e)){ st.push(e); return; } var m = seen[e.t];
+ var loc = readLog(), seen = {}, added = 0, st = [], evs = []; loc.forEach(function(e){ seen[e.t] = e; });
+ (Array.isArray(remote) ? remote : []).forEach(function(e){ if (!okEntry(e)){ if (okEv(e)) evs.push(e); else st.push(e); return; } var m = seen[e.t];
   if (!m){ loc.push(e); seen[e.t] = e; added++; }
-  else if (e.try && m.try && e.try.a === m.try.a){ ['ok', 'did', 'alt', 'len', 'f'].forEach(function(k){ if (m.try[k] == null && e.try[k] != null){ m.try[k] = e.try[k]; added++; } }); } });
+  else if (!m.cyc && e.cyc){ m.cyc = e.cyc; added++; }
+  if (m && e.try && m.try && e.try.a === m.try.a){ ['ok', 'did', 'alt', 'len', 'f'].forEach(function(k){ if (m.try[k] == null && e.try[k] != null){ m.try[k] = e.try[k]; added++; } }); } });
  if (Array.isArray(remote)){ if (st.length) store.set('en-stray', JSON.stringify(st)); else store.del('en-stray'); }
- if (added) writeLog(loc); return added;
+ if (added) writeLog(loc); return added + mergeEv(evs);
 }
 function ghPull(quiet){
  var c = readGH(); if (!c) return Promise.resolve(false);
@@ -1168,14 +1626,14 @@ function ghPull(quiet){
  }).catch(function(e){ if (offline(e)) return false; var cc = readGH(); if (cc) ghErr(cc, e.message); if (!quiet) toast(e.message); return false; });
  function pulled(j){
   var data = null; try { data = JSON.parse(b64dec(j.content)); } catch(e){ throw new Error('log.json in the repo is not valid JSON.'); }
-  var n = merge(data); if (n){ paintHead(); if (!document.querySelector('.chip input')) paintChips(); paintCyc(); paintDial(); paintSky(); } paintGH(); return n;
+  var n = merge(data); if (n){ paintHead(); if (!document.querySelector('.chip input')) paintChips(); paintCyc(); paintDial(); paintSky(); paintSkills(); } paintGH(); ghProf(readGH()); return n;
  }
 }
 var busy = null;
 function ghPush(quiet, retried){
  var c = readGH(); if (!c) return Promise.resolve(false);
  if (busy && !retried) return busy;
- var body = JSON.stringify(readLog().concat(strays())), seq = dirtySeq;
+ var body = JSON.stringify(readLog().concat(readEv(), strays())), seq = dirtySeq;
  var p = fetch(ghUrl(c), { method:'PUT', headers:ghHead(c), keepalive:body.length < 50000, body:JSON.stringify({ message:'log', content:b64enc(body), sha:c.sha }) }).then(function(r){
   if ((r.status === 409 || r.status === 422) && !retried) return ghPull(1).then(function(){ return ghPush(quiet, 1); });
   if (r.status === 404) throw new Error(no404(c));
@@ -1192,10 +1650,10 @@ function ghPush(quiet, retried){
  busy = p; return p.then(function(x){ busy = null; return x; });
 }
 function flush(){ var c = readGH(); if (c && store.get('en-dirty') && !c.err) ghPush(1); }
-document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); else { paintHead(); paintDial(); paintSky(); ghPull(1).then(flush); } });
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); else { paintHead(); paintDial(); paintSky(); skAsk(); ghPull(1).then(flush); } });
 // the clock moves on without a save: the day name and slot follow it
 var _hk = todayStr() + slotFor(new Date());
-setInterval(function(){ if (document.hidden) return; var k = todayStr() + slotFor(new Date()); if (k !== _hk){ _hk = k; paintHead(); paintCyc(); paintSky(); } else paintTryAsk(); }, 60000);
+setInterval(function(){ if (document.hidden) return; var k = todayStr() + slotFor(new Date()); if (k !== _hk){ _hk = k; paintHead(); paintCyc(); paintSky(); } else { paintTryAsk(); skAsk(); } }, 60000);
 document.getElementById('syncDot').addEventListener('click', function(){ var b = document.getElementById('ghBox'); b.open = true; b.scrollIntoView({ behavior:'smooth' }); });
 window.addEventListener('pagehide', flush);
 window.addEventListener('online', flush);
@@ -1215,9 +1673,19 @@ document.getElementById('ghNow').addEventListener('click', function(){ if (!read
 document.getElementById('ghOff').addEventListener('click', function(){ if (!readGH()) return; if (!confirm('Forget the token on this device? Everything already synced stays in the repo.')) return; writeGH(null); paintGH(); toast('Forgotten'); });
 
 dirtySeq = +(store.get('en-dirty') || 0);
-paintHead(); paintChips(); paintCyc(); paintDial(); paintSky(); paintGH(); paintExp();
+paintHead(); paintChips(); paintCyc(); paintDial(); paintSky(); paintGH(); paintExp(); paintSkills(); skAsk();
 addEventListener('pageshow', function(e){ if (e.persisted){ document.getElementById('jot').value = ''; document.getElementById('noteState').textContent = ''; } });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ paintDial(); paintSky(); });
+(function(){
+ var log = readLog(); if (!log.length || trayKind) return; var gap = (Date.now() - at(log[log.length - 1])) / 864e5, d = document.createElement('div');
+ if (gap >= 3){ d.textContent = 'good to see you. nothing to catch up on, just now.'; trayShow('info', d, 7000); return; }
+ var asked = +store.get('en-useful') || 0, age = (Date.now() - at(log[0])) / 864e5;
+ if (age < 60 || Date.now() - asked < 90 * 864e5) return;
+ d.className = 'try'; d.innerHTML = '<span>every few months</span>is this still worth the taps?<div><button type="button">yes</button><button type="button">lighter for a week</button></div>';
+ var bs = d.querySelectorAll('button'), done = function(){ store.set('en-useful', String(Date.now())); trayHide(); };
+ bs[0].addEventListener('click', done); bs[1].addEventListener('click', function(){ store.set('en-quiet', String(Date.now() + 7 * 864e5)); paintQuiet(); done(); toast('just the number for a week.'); });
+ trayShow('info', d, 0);
+})();
 if (readGH()) ghPull(1).then(function(){ flush(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
