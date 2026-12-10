@@ -278,6 +278,28 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 var store = { get:function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
  set:function(k,v){ try { localStorage.setItem(k,v); return true; } catch(e){ return false; } }, del:function(k){ try { localStorage.removeItem(k); } catch(e){} } };
 var _log = null;
+// ── the trace ────────────────────────────────────────────────────────
+// Every touch and every screen the page shows, with its millisecond, kept apart from the log:
+// rows of [ms, session, code, a, b]. One file a month per device in the private repo, under trace/.
+// Typed text is never traced. This is the raw material for a model of what happens between entries.
+var VER = 61, SID = Date.now().toString(36), TRQ = null, trT = 0;
+function trDev(){ var d = store.get('en-dev'); if (!d){ d = Math.random().toString(36).slice(2, 8); store.set('en-dev', d); } return d; }
+function trLoad(){ if (TRQ) return TRQ; try { TRQ = JSON.parse(store.get('en-tr') || 'null'); } catch(_){ TRQ = null; } if (!TRQ || !Array.isArray(TRQ.rows)) TRQ = { m:'', rows:[], n:0 }; return TRQ; }
+function trKeep(){ if (!store.set('en-tr', JSON.stringify(TRQ))){ TRQ.rows = TRQ.rows.slice(-4000); store.set('en-tr', JSON.stringify(TRQ)); } }
+function tr(c, a, b){ var q = trLoad(), m = localISO(new Date()).slice(0, 7); if (q.m !== m){ if (q.m && q.rows.length) (q.old = q.old || []).push({ m:q.m, rows:q.rows }); q.m = m; q.rows = []; q.n = 0; delete q.sha; }
+ var r = [Date.now(), SID, c]; if (a != null || b != null) r.push(a == null ? '' : a); if (b != null) r.push(b); q.rows.push(r); clearTimeout(trT); trT = setTimeout(trKeep, 1500); }
+function trPut(c, m, rows, sha){ var u = GH_API + '/repos/' + c.repo + '/contents/trace/' + m + '-' + trDev() + '.json', body = { message:'trace', content:b64enc(JSON.stringify(rows)) }; if (sha) body.sha = sha;
+ return fetch(u, { method:'PUT', headers:ghHead(c), body:JSON.stringify(body) }).then(function(r){ if (r.status === 409 || r.status === 422) return fetch(u, { headers:ghHead(c), cache:'no-store' }).then(function(g){ return g.ok ? g.json() : null; }).then(function(j){ if (!j) return null; body.sha = j.sha; return fetch(u, { method:'PUT', headers:ghHead(c), body:JSON.stringify(body) }).then(function(r2){ return r2.ok ? r2.json() : null; }); }); return r.ok ? r.json() : null; }).then(function(j){ return j && j.content ? j.content.sha : null; }); }
+var trBusy = false;
+function trPush(){ var c = readGH(), q = trLoad(); if (!c || c.err || trBusy || !navigator.onLine) return; trKeep();
+ var old = (q.old || [])[0], m = old ? old.m : q.m, rows = old ? old.rows : q.rows, n = rows.length; if (!n || (!old && q.n === n)) return; trBusy = true;
+ trPut(c, m, rows, old ? old.sha : q.sha).then(function(sha){ trBusy = false; if (!sha) return; if (old){ q.old.shift(); trKeep(); trPush(); } else { q.sha = sha; q.n = n; trKeep(); } }).catch(function(){ trBusy = false; }); }
+function trDesc(t){ var d = t.dataset || {}, v = d.k || d.w || d.i || d.b || d.go; return (t.id ? '#' + t.id : String(t.className || t.tagName).split(' ')[0]) + (v != null ? '[' + v + ']' : !t.id ? ':' + (t.textContent || '').trim().slice(0, 24) : ''); }
+document.addEventListener('click', function(e){ var t = e.target.closest ? e.target.closest('button, a, .chip, summary, canvas, .sync, .wr, .dots') || e.target : e.target; tr('tap', trDesc(t)); }, true);
+document.addEventListener('toggle', function(e){ if (e.target.id) tr('fold', e.target.id, e.target.open ? 1 : 0); }, true);
+document.addEventListener('visibilitychange', function(){ tr('vis', document.hidden ? 0 : 1); if (document.hidden){ trKeep(); trPush(); } });
+addEventListener('pagehide', function(){ tr('hide'); trKeep(); });
+
 function readLog(){ if (_log) return _log; var raw = store.get('en-log') || '[]'; try { var a = JSON.parse(raw); _log = Array.isArray(a) ? a : []; } catch(e){ store.set('en-log-bad', raw); _log = []; } return _log; }
 function at(e){ if (typeof e.z === 'number'){ var s = e.t.slice(0, 19); if (s.length === 16) s += ':00'; var u = Date.parse(s + 'Z'); if (!isNaN(u)) return u - e.z * 6e4; } return +new Date(e.t); }
 function byAt(x, y){ return at(x) - at(y) || (x.t < y.t ? -1 : 1); }
@@ -288,7 +310,7 @@ function dayOf(t){ return t.slice(0,10); }
 function todayStr(){ return localISO(new Date()).slice(0,10); }
 function hourOf(t){ return +t.slice(11,13) + (+t.slice(14,16)) / 60; }
 var _toastT;
-function toast(m){ var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(_toastT); _toastT = setTimeout(function(){ t.classList.remove('show'); }, 2200); }
+function toast(m){ tr('toast', String(m).slice(0, 40)); var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(_toastT); _toastT = setTimeout(function(){ t.classList.remove('show'); }, 2200); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch]; }); }
 function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 function dpr(){ return Math.min(3, devicePixelRatio || 1); }
@@ -568,6 +590,7 @@ function setVal(v, quiet){
  v = Math.max(0, Math.min(10, v)); if (v === val) return; val = v;
  dots.classList.add('set'); document.getElementById('dFill').style.width = (v * 10) + '%'; document.getElementById('dThumb').style.left = (v * 10) + '%';
  tint(v);
+ tr('val', v);
  var num = document.getElementById('num'); num.textContent = v; num.classList.remove('none');
  var wd = document.getElementById('word'); wd.textContent = WORDS[v]; wd.classList.add('show');
  stars.set(v);
@@ -878,8 +901,8 @@ function tryPick(e){
 function trySet(t, k, v){ var x = readLog().filter(function(o){ return o.t === t; })[0]; if (!x || !x.try) return; x.try[k] = v; if (k === 'ok' && !v) x.try.did = 0; writeLog(readLog()); markDirty(); ghPush(1); }
 // one small card pinned to the bottom of the screen: it never moves the page
 var trayT = 0, trayKind = '', askSkip = '';
-function trayShow(kind, node, ms){ var t = document.getElementById('tray'), b = document.getElementById('trayIn'); clearTimeout(trayT); b.innerHTML = ''; b.appendChild(node); trayKind = kind; t.classList.add('show'); if (ms) trayT = setTimeout(trayHide, ms); }
-function trayHide(){ clearTimeout(trayT); trayKind = ''; document.getElementById('tray').classList.remove('show'); }
+function trayShow(kind, node, ms){ tr('tray', kind, (node.textContent || '').slice(0, 40)); var t = document.getElementById('tray'), b = document.getElementById('trayIn'); clearTimeout(trayT); b.innerHTML = ''; b.appendChild(node); trayKind = kind; t.classList.add('show'); if (ms) trayT = setTimeout(trayHide, ms); }
+function trayHide(){ if (trayKind) tr('trayx', trayKind); clearTimeout(trayT); trayKind = ''; document.getElementById('tray').classList.remove('show'); }
 document.getElementById('todayStrip').addEventListener('click', function(){ if (trayKind === 'saved') return; var d = document.createElement('div'); d.textContent = 'one star for each check-in today, earliest first. the colour is the energy: violet low, blue middling, green good, gold high.'; trayShow('info', d, 7000); });
 document.getElementById('trayX').addEventListener('click', function(){ if (trayKind === 'ask') askSkip = document.getElementById('tray').dataset.t || ''; trayHide(); });
 function tryText(tr){ var a = armOf(tr.a); return tr.len === 'l' && a.l ? a.l : tr.alt && a.alt ? a.alt : a.t; }
@@ -990,7 +1013,7 @@ function okEv(e){ return !!e && typeof e.t === 'string' && /^\d{4}-\d\d-\d\dT\d\
 function mergeEv(rem){ var loc = readEv(), seen = {}, n = 0; loc.forEach(function(e){ seen[e.k + e.t] = e; });
  rem.forEach(function(e){ var m = seen[e.k + e.t]; if (!m){ loc.push(e); seen[e.k + e.t] = e; n++; } else ['post', 'f'].forEach(function(k){ if (m[k] == null && e[k] != null){ m[k] = e[k]; n++; } }); });
  if (n) writeEv(loc); return n; }
-function saveEv(e){ var a = readEv(); if (a.indexOf(e) < 0) a.push(e); writeEv(a); markDirty(); ghPush(1); }
+function saveEv(e){ e.av = VER; tr('ev', e.k, e.t); var a = readEv(); if (a.indexOf(e) < 0) a.push(e); writeEv(a); markDirty(); ghPush(1); }
 
 // the map itself: one strip of weather, calm on the left, storm on the right, fog at the far end. drag or tap to say where you are.
 function owStrip(c, onSet){
@@ -1021,7 +1044,7 @@ function owStrip(c, onSet){
  var down = false;
  c.addEventListener('pointerdown', function(e){ down = true; try { c.setPointerCapture(e.pointerId); } catch(_){} pt(e); });
  c.addEventListener('pointermove', function(e){ if (down) pt(e); });
- c.addEventListener('pointerup', function(){ down = false; }); c.addEventListener('pointercancel', function(){ down = false; });
+ c.addEventListener('pointerup', function(){ down = false; if (sel !== null) tr('map', +sel.toFixed(3)); }); c.addEventListener('pointercancel', function(){ down = false; });
  size(); requestAnimationFrame(frame);
  return { set:set, ghost:function(v){ ghost = v; }, stop:function(){ live = false; } };
 }
@@ -1106,7 +1129,7 @@ var ses = (function(){
   if (seq){
    if (el >= total){ end(1); return; }
    while (i < seq.length - 1 && el >= starts[i + 1]) i++;
-   if (i !== idx){ idx = i; cue(seq[i][2]); }
+   if (i !== idx){ idx = i; cue(seq[i][2]); tr('ph', i, seq[i][0]); }
    label = seq[i][0]; kind = seq[i][2]; frac = el / total; u = (el - starts[i]) / seq[i][1];
    var per = sk.ph.length, rounds = sk.r || 1, left = Math.ceil(starts[i] + seq[i][1] - el);
    note = seq.length > 1 ? left + '<i>' + (rounds > 1 ? 'round ' + (Math.floor(i / per) + 1) + ' of ' + rounds : clock(total - el) + ' left') + '</i>' : clock(total - el);
@@ -1127,6 +1150,7 @@ var ses = (function(){
   if (!on) return; on = false; var el = (Date.now() - tR) / 1000; if (seq && done) el = Math.min(el, total);
   if (done && seq) cue(2);
   box.classList.remove('show'); if (wl){ try { wl.release(); } catch(_){} wl = null; }
+  tr('ses', 'end', done ? 1 : 0);
   var f = cb; cb = null; if (f) f({ dur:Math.round(el), done:done ? 1 : 0, taps:taps });
  }
  // the scenes answer a touch: a part of the body to go to, where the light starts, a ripple or a rising star
@@ -1135,12 +1159,13 @@ var ses = (function(){
   if (sk.scene === 'place'){ if (py > H * .6) rip.push({ x:px, y:py, t:Date.now() }); else { lan.push({ x:px, y:py, t:Date.now(), j:Math.random() * 6.283 }); if (lan.length > 40) lan.shift(); } return; }
   var G = geo(), F = fig(), best = null, bd = 34 * 34; for (var q = 0; q < F.length; q++){ var dx = G.x0 + F[q].x * G.s - px, dy = G.y0 + F[q].y * G.s - py, d = dx * dx + dy * dy; if (d < bd){ bd = d; best = F[q]; } }
   if (!best) return; if (navigator.vibrate) navigator.vibrate(6);
-  if (sk.scene === 'body'){ t0 = Date.now() - starts[best.g * 2] * 1000; idx = -1; } else org = [best.x, best.y];
+  if (sk.scene === 'body'){ t0 = Date.now() - starts[best.g * 2] * 1000; idx = -1; tr('jump', best.g); } else { org = [best.x, best.y]; tr('org', +best.x.toFixed(2), +best.y.toFixed(2)); }
  });
  btn.addEventListener('click', function(){ end(seq ? 0 : 1); });
  addEventListener('resize', function(){ if (on) size(); });
  document.addEventListener('visibilitychange', function(){ if (on && !document.hidden) requestAnimationFrame(frame); });
  return { start:function(s, lv, fn){
+  tr('ses', 'start', s.k);
   sk = s; cb = fn; seq = null; starts = []; idx = -1; rang = false; sc = 1; thick = .3; total = planOf(s); org = [0, .36]; rip = []; lan = []; lastRip = 0; taps = 0;
   if (s.ph){ seq = []; var acc = 0; for (var r = 0; r < (s.r || 1); r++) s.ph.forEach(function(p){ seq.push(p); starts.push(acc); acc += p[1]; }); }
   rgb = rgbOf(LVC[lv]); box.style.setProperty('--lc', css(LVC[lv])); box.classList.toggle('scene', !!s.scene); document.getElementById('sesName').textContent = s.n; btn.textContent = seq ? 'stop early' : 'done'; word.textContent = ''; sub.innerHTML = '';
@@ -1155,8 +1180,8 @@ var ow = (function(){
  var box = document.getElementById('ow'), inn = document.getElementById('owIn'), st = null, strip = null;
  function h(s){ return esc(s); }
  function tintLv(lv){ box.style.setProperty('--lc', lv === null ? css('--orchid') : css(LVC[lv])); }
- function open(preset){ if (ses.on()) return; trayHide(); st = { t0:Date.now(), pre:null, signs:[], preset:preset || null }; box.classList.add('show'); document.documentElement.classList.add('owOn'); field.hide(true); tintLv(null); rate(false); box.scrollTop = 0; }
- function close(){ if (strip){ strip.stop(); strip = null; } st = null; inn.innerHTML = ''; box.classList.remove('show'); document.documentElement.classList.remove('owOn'); field.hide(false); paintSkills(); skAsk(); }
+ function open(preset){ if (ses.on()) return; tr('ow', 'open', preset || ''); trayHide(); st = { t0:Date.now(), pre:null, signs:[], preset:preset || null }; box.classList.add('show'); document.documentElement.classList.add('owOn'); field.hide(true); tintLv(null); rate(false); box.scrollTop = 0; }
+ function close(){ tr('ow', 'close'); if (strip){ strip.stop(); strip = null; } st = null; inn.innerHTML = ''; box.classList.remove('show'); document.documentElement.classList.remove('owOn'); field.hide(false); paintSkills(); skAsk(); }
  document.getElementById('owX').addEventListener('click', close);
  function heavy(k){ var n = 0, m = 0; readEv().forEach(function(e){ if (e.k === 'sk' && e.s === k && e.post){ n++; m += e.post.x - e.pre.x; } }); return n >= 3 && m / n >= .15; }
  function pool(lv){ return skills().filter(function(s){ return s.lv.indexOf(lv) >= 0; }); }
@@ -1167,7 +1192,7 @@ var ow = (function(){
 
  // the reading: before (with the signs noticed) and after (just the map, with a mark where it started)
  function rate(isPost){
-  var cur = null;
+  var cur = null; tr('ow', isPost ? 'post' : 'pre');
   inn.innerHTML = '<p class="q">' + (isPost ? 'and now?' : 'where are you right now?') + '</p><canvas class="owStrip" id="owStrip" aria-hidden="true"></canvas>'
    + '<div class="owLv" id="owLv" role="radiogroup" aria-label="overwhelm">' + LV.map(function(n, i){ return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '">' + n + '</button>'; }).join('') + '</div>'
    + '<div class="word" id="owWord"></div>' + (isPost ? '' : '<p class="k" id="owK"></p><div class="chips" id="owSigns"></div><p class="owMeta" id="owPlan"></p><div class="chips" id="owCtx" hidden><span class="chip" id="owFast">nothing to eat or drink in a while</span></div>')
@@ -1179,7 +1204,7 @@ var ow = (function(){
    sb.innerHTML = signsOf(lv).map(function(w){ return '<span class="chip' + (st.signs.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + h(w) + '">' + h(w) + '</span>'; }).join('');
   }
   function onSet(v){
-   var lv = lvOf(v), ch = !cur || cur.lv !== lv; cur = { lv:lv, x:+v.toFixed(3) }; if (!ch) return;
+   var lv = lvOf(v), ch = !cur || cur.lv !== lv; cur = { lv:lv, x:+v.toFixed(3) }; if (!ch) return; tr('lv', lv, cur.x);
    tintLv(lv); wd.textContent = LV[lv]; wd.classList.add('show');
    Array.prototype.forEach.call(document.querySelectorAll('#owLv button'), function(b, i){ b.classList.toggle('on', i === lv); b.setAttribute('aria-checked', i === lv); });
    paintSigns(lv); go.disabled = false; go.textContent = isPost ? 'save' : lv === 0 ? 'something to keep it going' : 'something for this';
@@ -1205,10 +1230,12 @@ var ow = (function(){
 
  // at shut down, one question first: rest is the answer to tired, a small start is the answer to stuck
  function branch(){
+  tr('ow', 'branch');
   inn.innerHTML = '<p class="q">tired, or stuck?</p><div class="owTwo"><button type="button" data-b="t">tired</button><button type="button" data-b="s">stuck</button><button type="button" data-b="u">not sure</button></div>';
   inn.querySelector('.owTwo').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; st.pre.br = b.dataset.b; pick(); });
  }
  function wait(){
+  tr('ow', 'wait');
   inn.innerHTML = '<p class="q">this time, let us just watch.</p><p class="owHow">carry on as you are. in fifteen minutes, tell me where you are.</p><p class="owMeta">now and then, only at small and medium. it is what lets the skills be compared with anything.</p><button class="save" id="owOk" type="button">ok, fifteen minutes</button><div class="calm"><a id="owNo">I would like one now</a></div>';
   document.getElementById('owOk').addEventListener('click', function(){ var e = base('ow', 'wait'); e.fd = FOLLOW; saveEv(e); close(); toast('see you in fifteen.'); });
   document.getElementById('owNo').addEventListener('click', function(){ st.ctl.over = 1; pick(); });
@@ -1222,7 +1249,7 @@ var ow = (function(){
   var three = sh.slice(0, 3), pin = null;
   if (st.pre.br === 't'){ three = ['rest', 'shower', 'press'].map(skillOf).filter(Boolean); st.fix = 1; }
   else if (st.pre.fast && (pin = skillOf('sipbite')) && pin.lv.indexOf(lv) >= 0){ three = [pin].concat(sh.slice(0, 2)); st.pin = pin.k; }
-  st.offer = three.map(function(s){ return s.k; }); st.pool = pl.map(function(s){ return s.k; }); st.tPick = Date.now();
+  st.offer = three.map(function(s){ return s.k; }); st.pool = pl.map(function(s){ return s.k; }); st.tPick = Date.now(); tr('ow', 'pick', st.offer.join(','));
   inn.innerHTML = '<p class="q">' + (lv === 0 ? 'three ways to keep it' : 'three for ' + LVP[lv]) + '</p><div id="owCards">' + three.map(function(s){ return card(s); }).join('') + '</div><div class="calm"><a id="owDeal">deal me one</a>·<a id="owAll">see all</a>·<a id="owNone">not now</a></div>';
   box.scrollTop = 0;
   document.getElementById('owCards').addEventListener('click', function(e){ var b = e.target.closest('.skc'); if (!b) return; st.how = 'pick'; st.p = null; ready(skillOf(b.dataset.k)); });
@@ -1231,6 +1258,7 @@ var ow = (function(){
   document.getElementById('owNone').addEventListener('click', function(){ saveEv(base('ow', 'none')); close(); toast('logged. nothing is a fine answer.'); });
  }
  function all(){
+  tr('ow', 'all');
   var lv = st.pre.lv, fit = pool(lv), rest = skills().filter(function(s){ return fit.indexOf(s) < 0; });
   inn.innerHTML = '<p class="q">all of them</p><p class="k">for ' + LVP[lv] + '</p><div id="owCards">' + fit.map(function(s){ return card(s, ' sm'); }).join('') + '<p class="k" style="margin-top:18px">the others</p>' + rest.map(function(s){ return card(s, ' sm'); }).join('') + '</div>';
   box.scrollTop = 0;
@@ -1238,6 +1266,7 @@ var ow = (function(){
  }
 
  function ready(s){
+  tr('ow', 'ready', s.k);
   var url = (prof().links || {})[s.k], snd = store.get('en-snd') !== '0';
   inn.innerHTML = '<p class="q">' + h(s.n) + '</p><p class="owHow">' + h(s.how) + '</p><p class="owMeta">' + (s.open ? 'about ' + durW(s.open) + ', you say when' : durW(planOf(s))) + (st.how === 'deal' ? ' · dealt' : '') + (url ? '<br><a href="' + h(url) + '" target="_blank" rel="noopener">the video for this one</a>' : '') + '</p>'
    + (s.k === 'ifthen' ? '<input class="owIf" id="owIf" type="text" placeholder="then I ..." value="' + h(store.get('en-ifthen') || '') + '" autocomplete="off">' : '')
@@ -1255,7 +1284,7 @@ var ow = (function(){
  }
  // back to the same three: the deal is not redrawn, so backing out cannot fish for a better hand
  function repick(){
-  var lv = st.pre.lv;
+  var lv = st.pre.lv; tr('ow', 'repick');
   inn.innerHTML = '<p class="q">' + (lv === 0 ? 'three ways to keep it' : 'three for ' + LVP[lv]) + '</p><div id="owCards">' + st.offer.map(function(k){ return card(skillOf(k), st.dealt === k ? ' dealt' : ''); }).join('') + '</div><div class="calm"><a id="owAll">see all</a>·<a id="owNone">not now</a></div>';
   document.getElementById('owCards').addEventListener('click', function(e){ var b = e.target.closest('.skc'); if (!b) return; st.how = 'pick'; st.p = null; ready(skillOf(b.dataset.k)); });
   document.getElementById('owAll').addEventListener('click', all);
@@ -1264,6 +1293,7 @@ var ow = (function(){
 
  // saved: a burst in the colour of where she landed, the plain numbers, and the count that never resets
  function cheer(){
+  tr('ow', 'cheer', st.ev.s);
   var e = st.ev, s = skillOf(e.s), all = readEv().filter(function(o){ return o.k === 'sk'; }), mine = all.filter(function(o){ return o.s === e.s; }).length, found = {}; all.forEach(function(o){ found[o.s] = 1; });
   var d = e.post.x - e.pre.x, mv = e.pre.lv === e.post.lv ? (Math.abs(d) < .03 ? 'still ' + LV[e.post.lv] : d < 0 ? LV[e.post.lv] + ', a little lighter' : LV[e.post.lv] + ', a little heavier') : LV[e.pre.lv] + ' to ' + LV[e.post.lv];
   tintLv(e.post.lv);
@@ -1339,7 +1369,7 @@ function whisper(d){
 document.getElementById('save').addEventListener('click', function(){
  if (val === null) return;
  var d = new Date(), e = { t:localISO(d), slot:SLOTS[slotFor(d)], z:-d.getTimezoneOffset(), e:val }, an = anchOf(d);
- e.src = anchDone(an.day)[an.w] ? 'x' : 'a'; if (VIA){ e.via = VIA; VIA = ''; }
+ e.av = VER; tr('save', e.t, val); e.src = anchDone(an.day)[an.w] ? 'x' : 'a'; if (VIA){ e.via = VIA; VIA = ''; }
  var nt = document.getElementById('jot').value.trim(); if (nt) e.note = nt;
  var dc = picked('drain'), ac = picked('add'), bc = picked('body');
  if (dc.length) e.drainChips = dc; if (ac.length) e.addChips = ac; if (bc.length) e.body = bc;
@@ -1355,7 +1385,7 @@ document.getElementById('save').addEventListener('click', function(){
  if (arm && arm.k !== 'silent') tryCard(box, e, arm);
  // nothing moves on save: open lists and folds stay as they are, only the picks clear
  field.burst(); resetForm(); paintHead(); paintChips(); paintCyc(); paintDial(); paintSky(); trayShow('saved', box, arm && arm.k !== 'nothing' && arm.k !== 'silent' ? 0 : 8000);
- markDirty(); ghPush(1);
+ markDirty(); ghPush(1); trPush();
 });
 function resetForm(){
  val = null; tint(null); dots.classList.remove('set'); document.getElementById('dFill').style.width = 0; document.getElementById('dThumb').style.left = '50%';
@@ -1686,7 +1716,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(function()
  bs[0].addEventListener('click', done); bs[1].addEventListener('click', function(){ store.set('en-quiet', String(Date.now() + 7 * 864e5)); paintQuiet(); done(); toast('just the number for a week.'); });
  trayShow('info', d, 0);
 })();
-if (readGH()) ghPull(1).then(function(){ flush(); });
+tr('open', VIA, (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'app' : 'tab') + ' v' + VER + ' ' + innerWidth + 'x' + innerHeight);
+if (readGH()) ghPull(1).then(function(){ flush(); trPush(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
