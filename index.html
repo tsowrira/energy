@@ -173,7 +173,26 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 .owHow{ font:300 20px/1.5 var(--serif); margin:0 0 14px; } .owMeta{ color:var(--mute); font-size:13px; line-height:1.7; margin:0 0 8px; } .owMeta a{ color:var(--orchid); text-underline-offset:3px; }
 .owFx{ width:100%; height:190px; } .owSum{ color:var(--mute); font-size:14px; line-height:1.7; margin:-4px 0 18px; } .owSum b{ color:var(--lc); font-weight:400; }
 .owTwo{ display:flex; gap:8px; } .owTwo button{ flex:1; padding:15px; border:1px solid var(--line); border-radius:6px; background:none; color:var(--ink); font:inherit; font-size:15px; cursor:pointer; } .owTwo button:first-child{ border-color:var(--lc); }
-.owIf{ margin:0 0 16px; } .anch{ display:flex; gap:14px; margin-top:6px; font-size:12px; letter-spacing:.06em; color:var(--mute); } .anch span{ opacity:.55; } .anch span.done{ opacity:1; color:var(--mint); } .anch span.now{ opacity:1; color:var(--ink); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--orchid); }
+.owIf{ margin:0 0 16px; } .top > div:first-child{ flex:1; min-width:0; }
+.anch{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px; max-width:330px; }
+.anch span{ border-top:2px solid var(--line2); padding-top:7px; font-size:12.5px; line-height:1.3; color:var(--mute); transition:border-color .4s, color .4s; }
+.anch span i{ display:block; font-style:normal; font-size:11px; opacity:.75; }
+.anch span.done{ border-top-color:var(--mint); color:var(--ink); } .anch span.done i{ color:var(--mint); opacity:1; }
+.anch span.now{ border-top-color:var(--orchid); color:var(--ink); } .anch span.now i{ color:var(--orchid); opacity:1; }
+/* a wide screen gets its own layout: the check-in on the left, the sky and everything learned on the right */
+@media (min-width:1000px){
+ body{ max-width:1280px; padding:44px 56px 64px; display:grid; grid-template-columns:minmax(400px,470px) minmax(0,1fr); column-gap:72px; align-items:start; }
+ .colA{ position:sticky; top:28px; max-height:calc(100vh - 56px); overflow-y:auto; padding-right:14px; scrollbar-width:thin; scrollbar-color:var(--line2) transparent; }
+ .colB .sky{ margin-top:6px; } h1{ font-size:34px; }
+ .tray, .note{ left:56px; margin:0; width:470px; max-width:470px; } .toast{ left:291px; }
+ .chip:hover, .skc:hover, .owTwo button:hover, .sk .pl:hover{ border-color:var(--orchid); } .sk .wr:hover{ background:rgba(189,166,255,.08); } .calm a:hover, .now:hover{ color:var(--ink); }
+ .owIn{ max-width:940px; padding-top:calc(72px + env(safe-area-inset-top)); } .owIn > .q{ font-size:32px; } .owStrip{ height:250px; } .owLv button{ font-size:14px; padding:14px 4px; }
+ .owIn > .save, .owIn > .owTwo, .owIn > .owIf, .owIn > .owHow, .owIn > .owMeta, .owIn > .owSum{ max-width:520px; } .owHow{ font-size:23px; }
+ #owCards{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:stretch; } #owCards .skc{ margin:0; } #owCards > .k{ grid-column:1 / -1; margin:14px 0 0 !important; }
+ .ow .calm{ text-align:left; } .owFx{ height:260px; max-width:520px; }
+ .sesWord{ font-size:28px; width:min(46vmin,320px); } .ses.scene .sesWord{ font-size:30px; }
+ .sk .pls{ gap:8px; } .insight, .sk{ max-width:720px; }
+}
 .ses{ position:fixed; inset:0; z-index:21; background:var(--bg); display:none; --lc:var(--orchid); } .ses.show{ display:block; }
 #sesC{ position:absolute; inset:0; width:100%; height:100%; }
 .sesName{ position:absolute; left:0; right:0; top:calc(24px + env(safe-area-inset-top)); text-align:center; color:var(--mute); font-size:13px; letter-spacing:.06em; }
@@ -195,6 +214,7 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 <canvas id="stars" aria-hidden="true"></canvas>
 <canvas id="fieldBg" aria-hidden="true"></canvas>
 
+<div class="colA">
 <div class="top">
  <div><div class="when" id="when">—</div><h1 id="slot">energy</h1><canvas class="today" id="todayStrip" width="1" height="1" aria-label="check-ins today"></canvas><div class="anch" id="anch" aria-label="today's three check-ins"></div></div>
  <div class="sync" id="syncDot"><svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" id="ringBg"/><circle cx="17" cy="17" r="15" id="ringFg"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 L12.4 7.6 L18.9 7.9 L13.8 12 L15.5 18.3 L10 14.8 L4.5 18.3 L6.2 12 L1.1 7.9 L7.6 7.6 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.6 2.2" stroke-linecap="round"/></svg><i></i><i></i></div>
@@ -235,6 +255,8 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 <div class="calm"><a id="goBreath">breathe</a>·<a id="goStill">a minute of nothing</a>·<a id="goPmr">muscle release</a>·<a id="goSafe">safe place</a></div>
 <div class="br" id="br"><canvas id="brC"></canvas><div class="brWord" id="brWord"></div><div class="brSub" id="brSub"></div><div class="brX">tap anywhere to stop</div></div>
 
+</div>
+<div class="colB">
 <div class="sky">
  <p class="k">the sky</p>
  <div class="nav"><button id="prev">‹ earlier</button><div class="ttl" id="skyTtl"></div><button id="next" disabled>later ›</button></div>
@@ -265,8 +287,10 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
  </form>
  <div class="row"><button id="exportBtn" type="button">Export file</button><button id="reportBtn" type="button" hidden>A report to share</button></div>
  <div class="row"><button id="quietBtn" type="button">Quiet week</button><button id="expBtn" type="button">Experiment</button></div>
+ <div class="row"><button id="pushBtn" type="button">Reminders off</button></div>
  <div class="st" id="ghNote"></div>
 </details>
+</div>
 
 <div class="ow" id="ow" role="dialog" aria-label="the overwhelm spectrum"><button class="owX" id="owX" type="button" aria-label="close">×</button><div class="owIn" id="owIn"></div></div>
 <div class="ses" id="ses"><canvas id="sesC"></canvas><div class="sesName" id="sesName"></div><div class="sesWord" id="sesWord"></div><div class="sesSub" id="sesSub"></div><div class="sesBar"><button id="sesEnd" type="button">done</button></div></div>
@@ -282,7 +306,7 @@ var _log = null;
 // Every touch and every screen the page shows, with its millisecond, kept apart from the log:
 // rows of [ms, session, code, a, b]. One file a month per device in the private repo, under trace/.
 // Typed text is never traced. This is the raw material for a model of what happens between entries.
-var VER = 61, SID = Date.now().toString(36), TRQ = null, trT = 0;
+var VER = 62, SID = Date.now().toString(36), TRQ = null, trT = 0;
 function trDev(){ var d = store.get('en-dev'); if (!d){ d = Math.random().toString(36).slice(2, 8); store.set('en-dev', d); } return d; }
 function trLoad(){ if (TRQ) return TRQ; try { TRQ = JSON.parse(store.get('en-tr') || 'null'); } catch(_){ TRQ = null; } if (!TRQ || !Array.isArray(TRQ.rows)) TRQ = { m:'', rows:[], n:0 }; return TRQ; }
 function trKeep(){ if (!store.set('en-tr', JSON.stringify(TRQ))){ TRQ.rows = TRQ.rows.slice(-4000); store.set('en-tr', JSON.stringify(TRQ)); } }
@@ -388,12 +412,13 @@ var stars = (function(){
 
 // ── header ───────────────────────────────────────────────────────────
 // three anchors a day: morning, afternoon, evening. the small hours belong to the evening before.
-var ANCH = ['morning', 'afternoon', 'evening'], VIA = (function(){ try { return (new URLSearchParams(location.search).get('via') || '').slice(0, 12); } catch(_){ return ''; } })();
+var ANCH = ['morning', 'afternoon', 'evening'], QS = function(k){ try { return (new URLSearchParams(location.search).get(k) || '').slice(0, 24); } catch(_){ return ''; } }, VIA = QS('via'), CTX = QS('ctx');
 function anchOf(d){ var h = d.getHours(), x = new Date(d); if (h < 5) x.setDate(x.getDate() - 1); return { day:localISO(x).slice(0, 10), w:h < 5 ? 2 : h < 12 ? 0 : h < 20 ? 1 : 2 }; }
 function anchDone(day){ var got = [0, 0, 0]; readLog().forEach(function(e){ var a = anchOf(new Date(e.t)); if (a.day === day) got[a.w] = 1; }); return got; }
 function paintAnch(){
  var a = anchOf(new Date()), got = anchDone(a.day);
- document.getElementById('anch').innerHTML = ANCH.map(function(n, i){ return '<span class="' + (got[i] ? 'done' : i === a.w ? 'now' : '') + '">' + n + '</span>'; }).join('');
+ var RNG = ['until noon', 'noon to 8', 'after 8'];
+ document.getElementById('anch').innerHTML = ANCH.map(function(n, i){ return '<span class="' + (got[i] ? 'done' : i === a.w ? 'now' : '') + '">' + n + '<i>' + (got[i] ? 'logged' : i === a.w ? 'open now' : RNG[i]) + '</i></span>'; }).join('');
  try { if (got[a.w]){ if (navigator.clearAppBadge) navigator.clearAppBadge(); } else if (navigator.setAppBadge) navigator.setAppBadge(1); } catch(_){}
 }
 function paintHead(){ paintTryAsk(); paintAnch();
@@ -949,7 +974,7 @@ var POLICY = 2, CTL_P = { 1:.25, 2:.2 }, FOLLOW = 15, ACTIVE = 6, ROT = 15;
 var SIGNS0 = [
  ['light', 'playful', 'creative', 'grateful', 'no tension'],
  ['losing the thread', 'distractible', 'frustrated', 'ignoring the clock', 'leaning in'],
- ['stomach', 'chest tight', 'restless', 'picking', 'stressed thoughts', 'not eating or drinking'],
+ ['stomach', 'chest tight', 'restless', 'picking', 'stressed thoughts'],
  ['sharp stomach', 'clenching', 'dark thoughts', 'anger', 'shallow breath', 'crying', 'shaking'],
  ['drained', 'checked out', 'numbing', 'sleeping a lot', 'cannot get up', 'frozen']];
 // ph: [words, seconds, 1 gather or 0 release], r rounds. open: no fixed end, about that many seconds. nd: never dealt, only chosen.
@@ -1011,9 +1036,9 @@ function readEv(){ if (_ev) return _ev; try { var a = JSON.parse(store.get('en-e
 function writeEv(a){ a.sort(byAt); _ev = a; if (!store.set('en-ev', JSON.stringify(a))) toast('not saved: storage is full or blocked'); }
 function okEv(e){ return !!e && typeof e.t === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(e.t) && (e.k === 'sk' || e.k === 'ow') && typeof e.e !== 'number'; }
 function mergeEv(rem){ var loc = readEv(), seen = {}, n = 0; loc.forEach(function(e){ seen[e.k + e.t] = e; });
- rem.forEach(function(e){ var m = seen[e.k + e.t]; if (!m){ loc.push(e); seen[e.k + e.t] = e; n++; } else ['post', 'f'].forEach(function(k){ if (m[k] == null && e[k] != null){ m[k] = e[k]; n++; } }); });
+ rem.forEach(function(e){ var m = seen[e.k + e.t]; if (!m){ loc.push(e); seen[e.k + e.t] = e; n++; } else ['post', 'f', 'r'].forEach(function(k){ if (m[k] == null && e[k] != null){ m[k] = e[k]; n++; } }); });
  if (n) writeEv(loc); return n; }
-function saveEv(e){ e.av = VER; tr('ev', e.k, e.t); var a = readEv(); if (a.indexOf(e) < 0) a.push(e); writeEv(a); markDirty(); ghPush(1); }
+function saveEv(e){ e.av = VER; if (CTX && !e.ctx) e.ctx = CTX; tr('ev', e.k, e.t); var a = readEv(); if (a.indexOf(e) < 0) a.push(e); writeEv(a); markDirty(); ghPush(1); }
 
 // the map itself: one strip of weather, calm on the left, storm on the right, fog at the far end. drag or tap to say where you are.
 function owStrip(c, onSet){
@@ -1183,6 +1208,8 @@ var ow = (function(){
  function open(preset){ if (ses.on()) return; tr('ow', 'open', preset || ''); trayHide(); st = { t0:Date.now(), pre:null, signs:[], preset:preset || null }; box.classList.add('show'); document.documentElement.classList.add('owOn'); field.hide(true); tintLv(null); rate(false); box.scrollTop = 0; }
  function close(){ tr('ow', 'close'); if (strip){ strip.stop(); strip = null; } st = null; inn.innerHTML = ''; box.classList.remove('show'); document.documentElement.classList.remove('owOn'); field.hide(false); paintSkills(); skAsk(); }
  document.getElementById('owX').addEventListener('click', close);
+ document.addEventListener('keydown', function(e){ if (!st || ses.on() || /INPUT|TEXTAREA/.test(e.target.tagName)) return; var go = document.getElementById('owGo');
+  if (e.key === 'Escape') close(); else if (go && strip && e.key >= '1' && e.key <= '5') strip.set((+e.key - .5) / 5, true); else if (e.key === 'Enter' && go && !go.disabled) go.click(); });
  function heavy(k){ var n = 0, m = 0; readEv().forEach(function(e){ if (e.k === 'sk' && e.s === k && e.post){ n++; m += e.post.x - e.pre.x; } }); return n >= 3 && m / n >= .15; }
  function pool(lv){ return skills().filter(function(s){ return s.lv.indexOf(lv) >= 0; }); }
  // six are in play per level at a time, so each gets enough goes to mean something; one steps aside after ROT showings
@@ -1318,12 +1345,21 @@ document.getElementById('goNow').addEventListener('click', function(){ ow.open()
 document.getElementById('goPmr').addEventListener('click', function(){ ow.open('pmr'); });
 document.getElementById('goSafe').addEventListener('click', function(){ ow.open('safe'); });
 
+function back(p){
+ if (trayKind === 'ask2') return;
+ var d = document.createElement('div'), s = p.s ? skillOf(p.s) : null, dt = new Date(p.t), days = Math.round((new Date(todayStr() + 'T12:00:00') - new Date(dayOf(p.t) + 'T12:00:00')) / 864e5);
+ var wh = (days === 0 ? 'earlier today' : days === 1 ? 'yesterday' : dt.toLocaleDateString(undefined, { weekday:'long' }).toLowerCase()) + ', ' + dt.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' }).toLowerCase();
+ d.className = 'try'; d.innerHTML = '<span>' + wh + '</span>' + (s ? 'you did ' + esc(s.n) + '. looking back, did it help?' : 'you waited it out. looking back, how did it go?') + '<div class="lv5" style="grid-template-columns:repeat(4,1fr)">' + (s ? ['helped', 'no change', 'worse', 'not sure'] : ['eased', 'the same', 'worse', 'not sure']).map(function(n){ return '<button type="button">' + n + '</button>'; }).join('') + '</div>';
+ Array.prototype.forEach.call(d.querySelectorAll('button'), function(b, v){ b.addEventListener('click', function(){ p.r = { v:v, h:+((Date.now() - at(p)) / 36e5).toFixed(1) }; saveEv(p); trayHide(); toast('thanks.'); setTimeout(skAsk, 600); }); });
+ document.getElementById('tray').dataset.t2 = p.t; trayShow('ask2', d, 0);
+}
 // later, once: where are you now? the delay was drawn when the skill was saved
 var skSkip = '';
 function skAsk(){
  if (trayKind && trayKind !== 'ask2') return; if (document.getElementById('ow').classList.contains('show')) return;
  var a = readEv(), p = null, now = Date.now();
  for (var i = a.length - 1; i >= 0 && i >= a.length - 4; i--){ var e = a[i]; if (e.f == null && e.fd && (e.k === 'ow' || e.post)){ var due = Math.max(at(e) + e.fd * 6e4, e.t1 ? Date.parse(e.t1) + ((e.dur || 0) + 300) * 1000 : 0); if (now >= due && now <= due + 3 * 36e5 && skSkip !== e.t){ p = e; } break; } }
+ if (!p){ for (i = a.length - 1; i >= 0 && i >= a.length - 8; i--){ e = a[i]; if (e.f == null && e.r == null && e.fd && (e.k === 'ow' || e.post) && skSkip !== e.t && now > at(e) + e.fd * 6e4 + 3 * 36e5 && now < at(e) + 7 * 864e5){ back(e); return; } } }
  if (!p){ if (trayKind === 'ask2') trayHide(); return; }
  if (trayKind === 'ask2') return;
  var d = document.createElement('div'), s = p.s ? skillOf(p.s) : null; d.className = 'try';
@@ -1369,7 +1405,7 @@ function whisper(d){
 document.getElementById('save').addEventListener('click', function(){
  if (val === null) return;
  var d = new Date(), e = { t:localISO(d), slot:SLOTS[slotFor(d)], z:-d.getTimezoneOffset(), e:val }, an = anchOf(d);
- e.av = VER; tr('save', e.t, val); e.src = anchDone(an.day)[an.w] ? 'x' : 'a'; if (VIA){ e.via = VIA; VIA = ''; }
+ e.av = VER; tr('save', e.t, val); e.src = anchDone(an.day)[an.w] ? 'x' : 'a'; if (VIA){ e.via = VIA; VIA = ''; } if (CTX) e.ctx = CTX;
  var nt = document.getElementById('jot').value.trim(); if (nt) e.note = nt;
  var dc = picked('drain'), ac = picked('add'), bc = picked('body');
  if (dc.length) e.drainChips = dc; if (ac.length) e.addChips = ac; if (bc.length) e.body = bc;
@@ -1702,6 +1738,35 @@ document.getElementById('ghForm').addEventListener('submit', function(ev){
 document.getElementById('ghNow').addEventListener('click', function(){ if (!readGH()){ toast('Connect first'); return; } ghPull().then(function(){ var c = readGH(); if (c && !c.err){ store.set('en-dirty', '1'); return ghPush(); } }); });
 document.getElementById('ghOff').addEventListener('click', function(){ if (!readGH()) return; if (!confirm('Forget the token on this device? Everything already synced stays in the repo.')) return; writeGH(null); paintGH(); toast('Forgotten'); });
 
+
+// ── reminders ────────────────────────────────────────────────────────
+// Three nudges a day, sent by a scheduled job in the private log repo, never by this page. The job only
+// knows this device's push address, kept in push.json there; the message itself says nothing personal.
+var PUSH_KEY = 'BNFtCYtawY9bAIv0PhD7CEzUIWJLsAV6WjCd64DCrWzw8CKMziCmqLn3xciMnozNAhKCBBZKx5dgha3OsA4MBOA';
+function pushOn(){ return store.get('en-push') === '1'; }
+function paintPush(){ document.getElementById('pushBtn').textContent = pushOn() ? 'Reminders on' : 'Reminders off'; }
+function pushFile(c, change){ var u = GH_API + '/repos/' + c.repo + '/contents/push.json';
+ return fetch(u, { headers:ghHead(c), cache:'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+  var cur = { subs:[] }; if (j && j.content){ try { cur = JSON.parse(b64dec(j.content)); } catch(_){} } if (!Array.isArray(cur.subs)) cur.subs = [];
+  change(cur); try { cur.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch(_){}
+  var body = { message:'push', content:b64enc(JSON.stringify(cur, null, 1)) }; if (j && j.sha) body.sha = j.sha;
+  return fetch(u, { method:'PUT', headers:ghHead(c), body:JSON.stringify(body) }).then(function(r){ if (!r.ok) throw new Error('GitHub said ' + r.status); }); }); }
+document.getElementById('pushBtn').addEventListener('click', function(){
+ var c = readGH(); if (!c){ toast('Connect sync first'); return; }
+ if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)){ toast('Add this to the Home Screen first, then try from there'); return; }
+ var key = function(){ var b = atob((PUSH_KEY + '===='.slice(PUSH_KEY.length % 4 || 4)).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
+ if (pushOn()){
+  navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(sub){ var ep = sub ? sub.endpoint : ''; return (sub ? sub.unsubscribe() : Promise.resolve()).then(function(){ return pushFile(c, function(cur){ cur.subs = cur.subs.filter(function(x){ return x.endpoint !== ep; }); }); }); })
+   .then(function(){ store.del('en-push'); paintPush(); toast('Reminders off'); }).catch(function(e){ toast(e.message || 'Could not turn off'); });
+  return;
+ }
+ Notification.requestPermission().then(function(ok){ if (ok !== 'granted') throw new Error('Notifications are blocked for this app'); return navigator.serviceWorker.ready; })
+  .then(function(reg){ return reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:key() }); })
+  .then(function(sub){ var js = sub.toJSON(); return pushFile(c, function(cur){ cur.subs = cur.subs.filter(function(x){ return x.endpoint !== js.endpoint; }); cur.subs.push({ endpoint:js.endpoint, keys:js.keys, dev:trDev(), at:localISO(new Date()) }); }); })
+  .then(function(){ store.set('en-push', '1'); paintPush(); toast('Reminders on'); }).catch(function(e){ toast(e.message || 'Could not turn on'); });
+});
+paintPush();
+
 dirtySeq = +(store.get('en-dirty') || 0);
 paintHead(); paintChips(); paintCyc(); paintDial(); paintSky(); paintGH(); paintExp(); paintSkills(); skAsk();
 addEventListener('pageshow', function(e){ if (e.persisted){ document.getElementById('jot').value = ''; document.getElementById('noteState').textContent = ''; } });
@@ -1716,7 +1781,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(function()
  bs[0].addEventListener('click', done); bs[1].addEventListener('click', function(){ store.set('en-quiet', String(Date.now() + 7 * 864e5)); paintQuiet(); done(); toast('just the number for a week.'); });
  trayShow('info', d, 0);
 })();
-tr('open', VIA, (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'app' : 'tab') + ' v' + VER + ' ' + innerWidth + 'x' + innerHeight);
+tr('open', VIA + (CTX ? ' ' + CTX : ''), (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'app' : 'tab') + ' v' + VER + ' ' + innerWidth + 'x' + innerHeight);
 if (readGH()) ghPull(1).then(function(){ flush(); trPush(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
