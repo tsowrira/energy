@@ -200,6 +200,11 @@ html.quiet .owS{ display:none; }
 .sk .wr{ display:grid; grid-template-columns:minmax(0,40%) 1fr auto; gap:10px; align-items:center; padding:9px 6px; margin:0 -6px; font-size:14px; border-radius:6px; cursor:pointer; } .sk .wr:active{ background:rgba(189,166,255,.08); }
 .sk .wr .tal{ display:flex; gap:3.5px; align-items:center; overflow:hidden; } .sk .wr .tal i{ flex:none; width:5.5px; height:5.5px; border-radius:50%; background:var(--c); } .sk .wr .at{ font-size:12px; color:var(--mute); white-space:nowrap; } .sk .wr .at b{ font-weight:400; color:var(--mint); }
 .sk h4{ font:inherit; color:var(--mute); font-size:12px; letter-spacing:.06em; margin:22px 0 8px; } .sk .pls{ display:flex; flex-wrap:wrap; gap:6px; } .sk .pl{ border:1px solid var(--line); border-radius:999px; padding:7px 12px; font-size:13px; background:none; color:#cdc4e6; font-family:inherit; cursor:pointer; }
+.sk h5{ font:italic 300 17px/1.3 var(--serif); color:var(--ink); margin:20px 0 4px; }
+.sk .sr{ display:grid; grid-template-columns:1fr auto; gap:2px 12px; width:100%; text-align:left; padding:11px 8px; margin:0 -8px; width:calc(100% + 16px); border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; cursor:pointer; border-radius:0; }
+.sk h5 + .sr{ border-top:0; } .sk .sr:hover, .sk .sr:active{ background:rgba(189,166,255,.07); }
+.sk .sr b{ font-weight:400; font-size:14.5px; } .sk .sr em{ font-style:normal; font-size:12px; color:var(--mute); } .sk .sr span{ grid-column:1; color:var(--mute); font-size:13px; line-height:1.5; }
+.sk .sr i{ grid-column:2; grid-row:2; display:flex; gap:3px; align-self:start; justify-content:flex-end; padding-top:6px; } .sk u{ display:inline-block; width:6px; height:6px; border-radius:50%; text-decoration:none; } .sk u.key{ vertical-align:1px; }
 .sk .foot{ color:var(--mute); font-size:12px; line-height:1.6; margin:18px 0 6px; }
 .try div.lv5{ display:grid; grid-template-columns:repeat(5,1fr); gap:5px; } .try div.lv5 button{ padding:10px 2px; border-radius:6px; font-size:11.5px; line-height:1.2; border-color:var(--line); }
 /* a wide screen is its own page: a header across the top, the check-in on the left, the sky and what it has taught on the right */
@@ -342,7 +347,7 @@ var _log = null;
 // Every touch and every screen the page shows, with its millisecond, kept apart from the log:
 // rows of [ms, session, code, a, b]. One file a month per device in the private repo, under trace/.
 // Typed text is never traced. This is the raw material for a model of what happens between entries.
-var VER = 63, SID = Date.now().toString(36), TRQ = null, trT = 0;
+var VER = 64, SID = Date.now().toString(36), TRQ = null, trT = 0;
 function trDev(){ var d = store.get('en-dev'); if (!d){ d = Math.random().toString(36).slice(2, 8); store.set('en-dev', d); } return d; }
 function trLoad(){ if (TRQ) return TRQ; try { TRQ = JSON.parse(store.get('en-tr') || 'null'); } catch(_){ TRQ = null; } if (!TRQ || !Array.isArray(TRQ.rows)) TRQ = { m:'', rows:[], n:0 }; return TRQ; }
 function trKeep(){ if (!store.set('en-tr', JSON.stringify(TRQ))){ TRQ.rows = TRQ.rows.slice(-4000); store.set('en-tr', JSON.stringify(TRQ)); } }
@@ -1493,7 +1498,12 @@ function paintSkills(){
   var dots = ''; for (var i = 0; i < Math.min(n, 14); i++) dots += '<i></i>';
   h += '<div class="wr" data-k="' + esc(k) + '" style="--c:' + css(m <= 0 ? '--mint' : '--violet') + '"><span>' + esc(s ? s.n : k) + '</span><span class="tal">' + dots + '</span><span class="at">' + (n >= MIN ? '<b>' + (m <= 0 ? '−' : '+') + Math.abs(m).toFixed(1) + '</b> steps' : (MIN - n) + ' more to see') + '</span></div>'; });
  var un = all.filter(function(s){ return !by[s.k]; });
- if (un.length) h += '<h4>not tried yet</h4><div class="pls">' + un.map(function(s){ return '<button type="button" class="pl" data-k="' + s.k + '">' + esc(s.n) + '</button>'; }).join('') + '</div>';
+ if (un.length){ h += '<h4>not tried yet. tap one to start it</h4>';
+  var GR = [['with your body', ['body', 'move']], ['breath and voice', ['breath', 'voice']], ['through the senses', ['sense', 'fuel']], ['sound and pictures', ['music', 'image']], ['for a busy head', ['mind', 'start', 'make']], ['rest', ['rest']], ['good things and people', ['good', 'people']]], seen = {};
+  var row = function(s){ seen[s.k] = 1; return '<button type="button" class="sr" data-k="' + s.k + '"><b>' + esc(s.n) + '</b><em>' + durW(planOf(s)) + '</em><span>' + esc(s.how || '') + '</span><i>' + (s.lv || []).map(function(l){ return '<u style="background:' + css(LVC[l]) + '" title="' + LV[l] + '"></u>'; }).join('') + '</i></button>'; };
+  GR.forEach(function(g){ var a = un.filter(function(s){ return g[1].indexOf(s.f) >= 0; }); if (a.length) h += '<h5>' + g[0] + '</h5>' + a.map(row).join(''); });
+  var rest = un.filter(function(s){ return !seen[s.k]; }); if (rest.length) h += '<h5>other</h5>' + rest.map(row).join('');
+  h += '<p class="foot">the dots show which levels of overwhelm each one is dealt for: ' + LV.map(function(n, l){ return '<u class="key" style="background:' + css(LVC[l]) + '"></u> ' + (l ? n : 'calm'); }).join(' &nbsp;') + '</p>'; }
  if (used.length) h += '<p class="foot">steps are levels on the map, right after against right before, shown once a skill has ' + MIN + ' goes. the ones you choose on rough days start further out, so the dealt ones and the waits are the fair comparison. that reading is done off the phone.</p>';
  box.innerHTML = h;
 }
