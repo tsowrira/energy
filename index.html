@@ -151,8 +151,10 @@ html.quiet .sec, html.quiet #noteFold{ display:none; } html.quiet .fold.cyc{ mar
 .gh label{ display:block; color:var(--mute); margin:12px 0 4px; font-size:13px; letter-spacing:.06em; }
 .gh .row{ display:flex; gap:8px; margin-top:12px; }
 .gh .row button{ flex:1; padding:12px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--ink); font:inherit; font-size:15px; cursor:pointer; }
+#ghBox.con > p, #ghBox.con .how, #ghBox.con #ghForm label, #ghBox.con #ghSave{ display:none; }
+.owCue{ color:var(--mute); font-size:12.5px; line-height:1.65; margin:8px 0 12px; } .owCue:empty{ display:none; } .owCue b{ font-weight:400; color:var(--lc, var(--orchid)); margin-right:6px; }
 .gh .st{ color:var(--mute); font-size:13px; margin-top:12px; word-break:break-all; }
-.toast{ position:fixed; left:50%; bottom:calc(28px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:6px; font-size:15px; opacity:0; pointer-events:none; transition:.18s; white-space:nowrap; z-index:30; }
+.toast{ position:fixed; left:50%; bottom:calc(28px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:6px; font-size:15px; opacity:0; pointer-events:none; transition:.18s; width:max-content; max-width:calc(100vw - 36px); text-align:center; line-height:1.4; z-index:30; }
 .toast.show{ opacity:1; transform:translateX(-50%); }
 /* the spectrum: a full-screen sheet, tinted by the level picked */
 .ow{ position:fixed; inset:0; z-index:18; background:var(--bg); display:none; overflow-y:auto; -webkit-overflow-scrolling:touch; --lc:var(--orchid); }
@@ -263,6 +265,7 @@ html.quiet .owS{ display:none; }
  <p class="q">and how overwhelmed?</p>
  <canvas class="owStrip sm" id="ciStrip" aria-hidden="true"></canvas>
  <div class="owLv" id="ciLv" role="radiogroup" aria-label="overwhelm"></div>
+ <p class="owCue" id="ciCue" aria-live="polite"></p>
  <p class="k" id="ciSignsK" hidden>what are you noticing? optional</p><div class="chips" id="ciSigns"></div>
 </div>
 </div>
@@ -333,7 +336,7 @@ html.quiet .owS{ display:none; }
  <div class="row"><button id="ghSave" type="submit">Connect</button><button id="ghNow" type="button">Sync now</button><button id="ghOff" type="button">Disconnect</button></div>
  </form>
  <div class="row"><button id="exportBtn" type="button">Export file</button><button id="reportBtn" type="button" hidden>A report to share</button></div>
- <div class="row"><button id="quietBtn" type="button">Quiet week</button><button id="expBtn" type="button">Random suggestions</button></div>
+ <div class="row"><button id="quietBtn" type="button">Quiet week</button><button id="expBtn" type="button">Sometimes just wait</button></div>
  <div class="row"><button id="pushBtn" type="button">Reminders: off</button></div>
  <div class="st" id="ghNote"></div>
 </details>
@@ -354,7 +357,7 @@ var _log = null;
 // Every touch and every screen the page shows, with its millisecond, kept apart from the log:
 // rows of [ms, session, code, a, b]. One file a month per device in the private repo, under trace/.
 // Typed text is never traced. This is the raw material for a model of what happens between entries.
-var VER = 67, SID = Date.now().toString(36), TRQ = null, trT = 0;
+var VER = 68, SID = Date.now().toString(36), TRQ = null, trT = 0;
 function trDev(){ var d = store.get('en-dev'); if (!d){ d = Math.random().toString(36).slice(2, 8); store.set('en-dev', d); } return d; }
 function trLoad(){ if (TRQ) return TRQ; try { TRQ = JSON.parse(store.get('en-tr') || 'null'); } catch(_){ TRQ = null; } if (!TRQ || !Array.isArray(TRQ.rows)) TRQ = { m:'', rows:[], n:0 }; return TRQ; }
 function trKeep(){ if (!store.set('en-tr', JSON.stringify(TRQ))){ TRQ.rows = TRQ.rows.slice(-4000); store.set('en-tr', JSON.stringify(TRQ)); } }
@@ -1011,8 +1014,8 @@ function paintTryAsk(){
  }
  tr.dataset.t = t; tr.dataset.k = key; trayShow('ask', d, 0);
 }
-function paintExp(){ document.getElementById('expBtn').textContent = expOn() ? 'Random suggestions: on' : 'Random suggestions: off'; }
-document.getElementById('expBtn').addEventListener('click', function(){ store.set('en-exp', expOn() ? '0' : '1'); paintExp(); paintTryAsk(); toast(expOn() ? 'after a low check-in, one small thing at random' : 'experiment paused'); });
+function paintExp(){ document.getElementById('expBtn').textContent = expOn() ? 'Sometimes just wait: on' : 'Sometimes just wait: off'; }
+document.getElementById('expBtn').addEventListener('click', function(){ store.set('en-exp', expOn() ? '0' : '1'); paintExp(); paintTryAsk(); toast(expOn() ? 'now and then you are asked to wait, to compare' : 'you always get three things to try'); });
 // ── the spectrum ─────────────────────────────────────────────────────
 // Where on the overwhelm map, a short skill for it, and where afterwards. Each visit is one event:
 // what was offered and in what order, how it was chosen and at what odds, planned and actual time,
@@ -1075,6 +1078,11 @@ var ownSigns = {}, OWN_CHIP = '<span class="chip own" data-own="1">+ your own</s
 // turns the "+ your own" chip into a box; the word comes back once, on return or on leaving the box
 function ownAsk(c, cb){ if (c.querySelector('input')) return; c.innerHTML = '<input type="text" placeholder="your word" autocapitalize="off" enterkeyhint="done">'; var inp = c.querySelector('input'), fin = 0, done = function(){ if (fin) return; fin = 1; cb(inp.value.trim().toLowerCase().slice(0, 30)); };
  try { inp.focus({ preventScroll:true }); } catch(_){ inp.focus(); } inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter'){ ev.preventDefault(); done(); } }); inp.addEventListener('blur', done); }
+function cueOf(lv){ var p = prof().signs, own = p && Array.isArray(p[lv]) && p[lv].length ? p[lv] : null, n = {}, add = function(o){ if (o && o.lv === lv) (o.signs || []).forEach(function(w){ n[w] = (n[w] || 0) + 1; }); };
+ readEv().forEach(function(e){ add(e.pre); }); readLog().forEach(function(e){ add(e.ow); });
+ var top = Object.keys(n).sort(function(a, b){ return n[b] - n[a]; }).slice(0, 4), mine = top.length ? top : own ? own.slice(0, 4) : [];
+ if (!mine.length) return ''; var typ = SIGNS0[lv].filter(function(w){ return mine.indexOf(w) < 0; }).slice(0, 4);
+ return '<b>' + (top.length ? 'you, most often' : 'for you') + '</b>' + esc(mine.join(', ')) + (typ.length ? '<br><b>typically</b>' + esc(typ.join(', ')) : ''); }
 function signsOf(lv){ var p = prof().signs, base = p && Array.isArray(p[lv]) && p[lv].length ? p[lv] : SIGNS0[lv], cut = Date.now() - 30 * 864e5, n = {};
  var mine = (ownSigns[lv] || []).slice(), add = function(sg, t, l){ (sg || []).forEach(function(w){ n[w] = (n[w] || 0) + (t >= cut ? 4 : 1); if (l === lv && base.indexOf(w) < 0 && mine.indexOf(w) < 0) mine.push(w); }); };
  readEv().forEach(function(e){ if (e.pre) add(e.pre.signs, at(e), e.pre.lv); }); readLog().forEach(function(e){ if (e.ow) add(e.ow.signs, at(e), e.ow.lv); }); base = base.concat(mine.filter(function(w){ return base.indexOf(w) < 0; }));
@@ -1339,12 +1347,12 @@ var ow = (function(){
   var cur = null; tr('ow', isPost ? 'post' : 'pre');
   inn.innerHTML = '<p class="q">' + (isPost ? 'and how overwhelmed now?' : 'how overwhelmed are you right now?') + '</p>' + (isPost ? '' : '<p class="owMeta" style="margin:-6px 0 10px">tap a level and you get three things to try.</p>') + '<canvas class="owStrip" id="owStrip" aria-hidden="true"></canvas>'
    + '<div class="owLv" id="owLv" role="radiogroup" aria-label="overwhelm">' + LV.map(function(n, i){ return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '">' + n + '</button>'; }).join('') + '</div>'
-   + '<div class="word" id="owWord"></div>' + (isPost ? '' : '<p class="k" id="owK"></p><div class="chips" id="owSigns"></div><p class="owMeta" id="owPlan"></p><div class="chips" id="owCtx" hidden><span class="chip" id="owFast">nothing to eat or drink in a while</span></div>')
+   + '<div class="word" id="owWord"></div>' + (isPost ? '' : '<p class="owCue" id="owCue"></p><p class="k" id="owK"></p><div class="chips" id="owSigns"></div><p class="owMeta" id="owPlan"></p><div class="chips" id="owCtx" hidden><span class="chip" id="owFast">nothing to eat or drink in a while</span></div>')
    + '<button class="save" id="owGo" type="button" disabled>' + 'tap a level first</button>' + (isPost ? '' : '<div class="calm"><a id="owLog">just log it, nothing needed</a></div>');
   var go = document.getElementById('owGo'), wd = document.getElementById('owWord'), t1 = Date.now();
   function paintSigns(lv){
    var sb = document.getElementById('owSigns'); if (!sb) return;
-   document.getElementById('owK').textContent = 'what are you noticing? tap any, or none'; document.getElementById('owCtx').hidden = false; var pl = lv === 1 ? store.get('en-ifthen') : ''; document.getElementById('owPlan').textContent = pl ? 'your plan: if I drift, then I ' + pl : '';
+   document.getElementById('owK').textContent = 'what are you noticing? tap any, or none'; document.getElementById('owCue').innerHTML = cueOf(lv); document.getElementById('owCtx').hidden = false; var pl = lv === 1 ? store.get('en-ifthen') : ''; document.getElementById('owPlan').textContent = pl ? 'your plan: if I drift, then I ' + pl : '';
    sb.innerHTML = signsOf(lv).map(function(w){ return '<span class="chip' + (st.signs.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + h(w) + '">' + h(w) + '</span>'; }).join('') + OWN_CHIP;
   }
   function onSet(v){
@@ -1461,8 +1469,9 @@ var owIn = (function(){
  lvB.innerHTML = LV.map(function(n, i){ return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '">' + n + '</button>'; }).join('');
  function paint(){ var lv = cur ? cur.lv : -1; sec.style.setProperty('--lc', lv < 0 ? css('--orchid') : css(LVC[lv]));
   Array.prototype.forEach.call(lvB.children, function(b, i){ b.classList.toggle('on', i === lv); b.setAttribute('aria-checked', i === lv); });
-  document.getElementById('ciSignsK').hidden = lv < 0; sgB.innerHTML = lv < 0 ? '' : signsOf(lv).map(function(w){ return '<span class="chip' + (sg.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + esc(w) + '">' + esc(w) + '</span>'; }).join('') + OWN_CHIP; }
+  document.getElementById('ciSignsK').hidden = lv < 0; document.getElementById('ciCue').innerHTML = lv < 0 ? '' : cueOf(lv); sgB.innerHTML = lv < 0 ? '' : signsOf(lv).map(function(w){ return '<span class="chip' + (sg.indexOf(w) >= 0 ? ' on' : '') + '" data-w="' + esc(w) + '">' + esc(w) + '</span>'; }).join('') + OWN_CHIP; }
  var strip = owStrip(document.getElementById('ciStrip'), function(v){ var lv = lvOf(v), ch = !cur || cur.lv !== lv; cur = { lv:lv, x:+v.toFixed(3) }; if (ch){ tr('ci-lv', lv, cur.x); paint(); } });
+ lvB.addEventListener('mouseover', function(e){ var b = e.target.closest('button'); if (b) document.getElementById('ciCue').innerHTML = cueOf(+b.dataset.i); }); lvB.addEventListener('mouseleave', function(){ document.getElementById('ciCue').innerHTML = cur ? cueOf(cur.lv) : ''; });
  lvB.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; if (cur && cur.lv === +b.dataset.i){ clear(); return; } strip.set((+b.dataset.i + .5) / 5, true); });
  sgB.addEventListener('click', function(e){ var c = e.target.closest('.chip'); if (!c) return; if (c.dataset.own){ ownAsk(c, function(w){ if (w){ (ownSigns[cur.lv] = ownSigns[cur.lv] || []).push(w); if (sg.indexOf(w) < 0) sg.push(w); } paint(); }); return; } var w = c.dataset.w, i = sg.indexOf(w); if (i >= 0) sg.splice(i, 1); else { sg.push(w); spark(c, 'body'); } c.classList.toggle('on', i < 0); });
  function clear(){ cur = null; sg = []; strip.clear(); paint(); }
@@ -1545,7 +1554,7 @@ document.getElementById('save').addEventListener('click', function(){
  if (dc.length) e.drainChips = dc; if (ac.length) e.addChips = ac; if (bc.length) e.body = bc;
  var cy = cycPicked(); if (cy) e.cyc = cy;
  var owv = owIn.get(); if (owv) e.ow = owv;
- var wh = whisper(d), arm = tryPick(e); if (arm) e.try = { a:arm.k, p:tryPick.p, v:5, s:tryPick.s };
+ var wh = whisper(d), arm = null; if (arm) e.try = { a:arm.k, p:tryPick.p, v:5, s:tryPick.s };
  var a = readLog(), lt = a[a.length - 1], gap = lt ? (Date.now() - at(lt)) / 6e4 : 0; if (lt && lt.try && lt.try.f == null && gap >= 30 && gap <= 240) lt.try.f = { e:val, m:Math.round(gap), ci:1 };
  if (owv){ var due = skDue(); if (due){ due.f = { lv:owv.lv, m:Math.round((Date.now() - at(due)) / 6e4), ci:1 }; saveEv(due); if (trayKind === 'ask2') trayHide(); } }
  a.push(e); writeLog(a); this.disabled = true;
@@ -1792,7 +1801,7 @@ function no404(c){ return 'Cannot see ' + c.repo + '. Check the name, and that t
 
 function paintGH(){
  var c = readGH(), st = document.getElementById('ghState'), n = document.getElementById('ghNote');
- var dot = document.getElementById('syncDot'); document.getElementById('reportBtn').hidden = !c;
+ var dot = document.getElementById('syncDot'); document.getElementById('reportBtn').hidden = !c; document.getElementById('ghBox').classList.toggle('con', !!c && !c.err);
  dot.className = 'sync ' + (!c ? 'off' : c.err ? 'err' : store.get('en-dirty') ? 'wait' : 'on');
  if (!c){ st.textContent = 'not connected'; n.textContent = ''; return; }
  if (c.err){ st.textContent = 'needs attention'; n.textContent = c.err; return; }
@@ -1897,7 +1906,7 @@ function pushFile(c, change){ var u = GH_API + '/repos/' + c.repo + '/contents/p
   return fetch(u, { method:'PUT', headers:ghHead(c), body:JSON.stringify(body) }).then(function(r){ if (!r.ok) throw new Error('GitHub said ' + r.status); }); }); }
 document.getElementById('pushBtn').addEventListener('click', function(){
  var c = readGH(); if (!c){ toast('Connect sync first'); return; }
- if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)){ toast('Add this to the Home Screen first, then try from there'); return; }
+ if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)){ toast('Reminders need the Home Screen app. Share, then Add to Home Screen.'); return; }
  var key = function(){ var b = atob((PUSH_KEY + '===='.slice(PUSH_KEY.length % 4 || 4)).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
  if (pushOn()){
   navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(sub){ var ep = sub ? sub.endpoint : ''; return (sub ? sub.unsubscribe() : Promise.resolve()).then(function(){ return pushFile(c, function(cur){ cur.subs = cur.subs.filter(function(x){ return x.endpoint !== ep; }); }); }); })
